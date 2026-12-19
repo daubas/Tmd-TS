@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#9a3412" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="吉他彈唱" />
+  <title>TMD 吉他彈唱本</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div style="display:flex;align-items:center;gap:6px;min-width:0;">
+      <button type="button" class="icon-btn hidden" id="back-btn">← 歌單</button>
+      <a class="brand" href="#/"><span class="brand-dot"></span><span class="brand-text">TMD 吉他彈唱本</span></a>
+    </div>
+    <div class="topbar-actions">
+      <button type="button" class="icon-btn hidden" id="bars-btn" title="顯示/隱藏小節號">小節</button>
+      <button type="button" class="icon-btn hidden" id="wrap-btn" title="切換單行不折行 / 自動折行">單行</button>
+      <button type="button" class="icon-btn hidden" id="notation-btn" title="切換和弦 / 級數 / 雙顯">和弦</button>
+      <button type="button" class="icon-btn hidden" id="wake-btn" title="螢幕恆亮">恆亮</button>
+      <button type="button" class="icon-btn hidden" id="fs-btn" title="全螢幕模式">全螢幕</button>
+      <button type="button" class="icon-btn" id="theme-btn">深色</button>
+      <a class="icon-btn studio-link" href="../" title="開啟 Tmd-TS Web Studio">Studio</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Song List View -->
+    <section id="list-view">
+      <div id="setlist-banner" class="setlist-banner hidden"></div>
+      <div class="search-row">
+        <input id="search-input" class="search-input" type="search" placeholder="搜尋歌名、編號或調性（例：天使、F、24）" />
+      </div>
+      <div class="chip-row" id="tag-row"></div>
+      <div class="list-meta">
+        <span id="list-count">載入中...</span>
+        <span>來源：scores/worship/*.tmd</span>
+      </div>
+      <div class="song-list" id="song-list"></div>
+    </section>
+
+    <!-- Single Song View -->
+    <section id="song-view" class="hidden">
+      <div class="song-header" id="song-header"></div>
+
+      <details class="chord-panel" id="chord-panel" open>
+        <summary>
+          <span id="chord-summary-title">和弦指法表</span>
+          <span style="font-size:12px;color:var(--muted);">點擊收合</span>
+        </summary>
+        <div class="chord-strip" id="chord-strip"></div>
+      </details>
+
+      <div class="lyrics-sheet" id="lyrics-sheet" title="點擊歌詞可暫停自動捲動"></div>
+    </section>
+  </main>
+
+  <!-- Floating exit button shown only in fullscreen mode -->
+  <button type="button" class="fs-exit-btn hidden" id="fs-exit-btn" title="退出全螢幕">✕ 退出</button>
+
+  <!-- Mobile Sticky Thumb Bar -->
+  <nav class="bottom-bar hidden" id="bottom-bar" aria-label="彈唱控制列">
+    <div class="bar-group">
+      <button type="button" class="bar-btn" id="capo-minus" title="降 Capo">C-</button>
+      <span class="bar-val" id="capo-val">原調</span>
+      <button type="button" class="bar-btn" id="capo-plus" title="升 Capo">C+</button>
+    </div>
+    <div class="bar-group">
+      <button type="button" class="bar-btn" id="font-minus" title="縮小字體">A-</button>
+      <button type="button" class="bar-btn" id="font-plus" title="放大字體">A+</button>
+    </div>
+    <div class="bar-group">
+      <button type="button" class="bar-btn" id="scroll-btn">捲動</button>
+      <input type="range" class="scroll-speed" id="scroll-speed" min="10" max="80" value="28" aria-label="自動捲動速度" />
+    </div>
+  </nav>
+
+  <div class="toast" id="toast"></div>
+  <script src="./app.js"></script>
+</body>
+</html>

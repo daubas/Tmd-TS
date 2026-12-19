@@ -1,0 +1,1446 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>TMD Studio - Timebase Mark Down Editor &amp; Player</title>
+    <meta name="description" content="Online editor, multi-format exporter, and synthesizer for the TMD (Timebase Mark Down) music markup language." />
+    <meta name="keywords" content="TMD, Timebase Mark Down, aguai, numbered musical notation, jianpu, sheet music, music markup language, MIDI export, MusicXML, LilyPond, ABC notation, AI music, score editor" />
+    <meta name="author" content="zonble" />
+    <meta name="theme-color" content="#0d1117" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="TMD Studio" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="canonical" href="https://tmdlang.github.io/Tmd-TS/" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://tmdlang.github.io/Tmd-TS/" />
+    <meta property="og:title" content="TMD Studio - Timebase Mark Down Editor &amp; Player" />
+    <meta property="og:description" content="Online editor, multi-format exporter, and synthesizer for the TMD (Timebase Mark Down) music markup language." />
+    <meta property="og:site_name" content="TMD Studio" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="zh_TW" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:url" content="https://tmdlang.github.io/Tmd-TS/" />
+    <meta name="twitter:title" content="TMD Studio - Timebase Mark Down Editor &amp; Player" />
+    <meta name="twitter:description" content="Online editor, multi-format exporter, and synthesizer for the TMD (Timebase Mark Down) music markup language." />
+
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "TMD Studio",
+      "url": "https://tmdlang.github.io/Tmd-TS/",
+      "description": "Online editor, synthesizer, and multi-format music exporter for TMD (Timebase Mark Down).",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "All",
+      "browserRequirements": "Requires JavaScript. Requires HTML5 Audio.",
+      "author": {
+        "@type": "Person",
+        "name": "zonble",
+        "url": "https://github.com/zonble"
+      }
+    }
+    </script>
+    <script>
+      (function () {
+        try {
+          if (localStorage.getItem("tmd_studio_theme") === "light") {
+            document.documentElement.setAttribute("data-theme", "light");
+          }
+        } catch (_e) {}
+      })();
+    </script>
+    <style>
+      #app-loading-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 99999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--bg-primary, #0d1117);
+        color: var(--text-primary, #c9d1d9);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        transition: opacity 0.25s ease, visibility 0.25s ease;
+      }
+      html[data-theme="light"] #app-loading-overlay {
+        background: #ffffff;
+        color: #1f2328;
+      }
+      #app-loading-overlay.is-loaded {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+      .app-loading-card {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+        padding: 32px 40px;
+        border-radius: 14px;
+        background: var(--bg-secondary, #161b22);
+        border: 1px solid var(--border-color, #30363d);
+        box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35);
+        text-align: center;
+      }
+      html[data-theme="light"] .app-loading-card {
+        background: #f6f8fa;
+        border-color: #d0d7de;
+        box-shadow: 0 12px 32px rgba(31, 35, 40, 0.12);
+      }
+      .app-loading-logo {
+        font-family: "JetBrains Mono", "Fira Code", "SF Mono", Menlo, Consolas, monospace;
+        font-size: 32px;
+        font-weight: 700;
+        color: var(--accent-blue, #58a6ff);
+        letter-spacing: -0.02em;
+      }
+      html[data-theme="light"] .app-loading-logo {
+        color: #0969da;
+      }
+      .app-loading-title {
+        font-size: 18px;
+        font-weight: 600;
+        color: var(--text-bright, #ffffff);
+        margin: 0;
+      }
+      html[data-theme="light"] .app-loading-title {
+        color: #1f2328;
+      }
+      .app-loading-spinner {
+        width: 28px;
+        height: 28px;
+        border: 3px solid rgba(88, 166, 255, 0.22);
+        border-top-color: var(--accent-blue, #58a6ff);
+        border-radius: 50%;
+        animation: tmd-app-spin 0.8s linear infinite;
+      }
+      html[data-theme="light"] .app-loading-spinner {
+        border-color: rgba(9, 105, 218, 0.2);
+        border-top-color: #0969da;
+      }
+      .app-loading-status {
+        font-size: 13px;
+        color: var(--text-secondary, #8b949e);
+        margin: 0;
+      }
+      html[data-theme="light"] .app-loading-status {
+        color: #656d76;
+      }
+      @keyframes tmd-app-spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+    </style>
+    <script type="module" crossorigin src="./assets/index-CeoAYd7u.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BRyFOLDe.css">
+  </head>
+  <body>
+    <div id="app-loading-overlay" role="status" aria-live="polite" aria-busy="true">
+      <div class="app-loading-card">
+        <div class="app-loading-logo" aria-hidden="true">{♪}</div>
+        <h1 id="app-loading-title" class="app-loading-title" data-i18n="appLoadingTitle">TMD Studio</h1>
+        <div class="app-loading-spinner" aria-hidden="true"></div>
+        <p id="app-loading-status" class="app-loading-status" data-i18n="appLoadingStatus">正在載入工作室與樂譜環境… / Loading Studio…</p>
+      </div>
+    </div>
+    <div id="app">
+      <!-- Navbar -->
+      <header class="navbar">
+        <div class="nav-left">
+          <div class="brand">
+            <span class="brand-icon">{♪}</span>
+          </div>
+
+          <!-- Library Drawer Button -->
+          <button id="btn-toggle-library" class="btn" title="Toggle score library drawer" data-i18n-title="btnLibraryTitle">
+            <span class="btn-icon">📁</span>
+            <span class="btn-text" data-i18n="btnLibrary">Library</span>
+          </button>
+
+          <!-- New Song Button -->
+          <button id="btn-new-song" class="btn" title="Start a new song with clean template" data-i18n-title="btnNewSongTitle">
+            <span class="btn-icon">➕</span>
+            <span class="btn-text" data-i18n="btnNewSong">New</span>
+          </button>
+        </div>
+
+        <div class="nav-center">
+          <!-- Play Button -->
+          <button id="btn-play" class="btn btn-primary" title="Play score in browser" data-i18n-title="btnPlayTitle">
+            <span class="btn-icon">▶</span>
+            <span class="btn-text" data-i18n="btnPlayText">Play</span>
+          </button>
+
+          <!-- Share Button -->
+          <!-- Tools Dropdown -->
+          <div class="dropdown" id="tools-dropdown">
+            <button id="btn-tools-menu" class="btn" title="Score formatting and refactoring tools" data-i18n-title="btnToolsMenuTitle">
+              <span class="btn-icon">🛠️</span>
+              <span class="btn-text" data-i18n="btnToolsText">Tools</span>
+              <span style="font-size: 10px;">▼</span>
+            </button>
+            <div class="dropdown-menu">
+              <button class="dropdown-item" id="tool-format-document">
+                <span>🪄</span> <span data-i18n="toolFormatDocument">Format Document (Cmd/Ctrl+Shift+F)</span>
+              </button>
+              <div class="dropdown-divider"></div>
+              <button class="dropdown-item" id="tool-double-grid">
+                <span>⏩</span> <span data-i18n="toolDoubleGrid">Subdivide Grid (Double Grid: &lt;4*&gt; ➔ &lt;8*&gt;)</span>
+              </button>
+              <button class="dropdown-item" id="tool-halve-grid">
+                <span>⏪</span> <span data-i18n="toolHalveGrid">Compress Grid (Halve Grid: &lt;8*&gt; ➔ &lt;4*&gt;)</span>
+              </button>
+              <button class="dropdown-item" id="tool-optimize-grid">
+                <span>⚡</span> <span data-i18n="toolOptimizeGrid">Optimize Grid Resolution</span>
+              </button>
+              <button class="dropdown-item" id="tool-transpose">
+                <span>🔄</span> <span data-i18n="toolTranspose">Transpose Score / Selection...</span>
+              </button>
+              <div class="dropdown-divider"></div>
+              <button class="dropdown-item" id="tool-duplicate-track">
+                <span>👯</span> <span data-i18n="toolDuplicateTrack">Duplicate Track...</span>
+              </button>
+              <button class="dropdown-item" id="tool-generate-harmony">
+                <span>🎶</span> <span data-i18n="toolGenerateHarmony">Generate Harmony (Parallel Intervals)...</span>
+              </button>
+              <button class="dropdown-item" id="tool-inline-orders">
+                <span>📜</span> <span data-i18n="toolInlineOrders">Inline Orders to Linear Score</span>
+              </button>
+              <div class="dropdown-divider"></div>
+              <button class="dropdown-item" id="tool-rename-instrument">
+                <span>🏷️</span> <span data-i18n="toolRenameInstrument">Rename Instrument...</span>
+              </button>
+              <button class="dropdown-item" id="tool-rename-section">
+                <span>📑</span> <span data-i18n="toolRenameSection">Rename Section...</span>
+              </button>
+              <button class="dropdown-item" id="tool-extract-instrument">
+                <span>🎼</span> <span data-i18n="toolExtractInstrument">Extract Instrument...</span>
+              </button>
+              <div class="dropdown-divider"></div>
+              <button class="dropdown-item" id="tool-insert-section">
+                <span>➕</span> <span data-i18n="toolInsertSection">Insert Section Snippet...</span>
+              </button>
+              <button class="dropdown-item" id="tool-hum-recording">
+                <span>🎤</span> <span data-i18n="toolHumToTmd">Hum to TMD Section (Basic Pitch)...</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Export Dropdown -->
+          <div class="dropdown" id="export-dropdown">
+            <button id="btn-export-menu" class="btn" title="Export / Download formats" data-i18n-title="btnExportMenuTitle">
+              <span class="btn-icon">📥</span>
+              <span class="btn-text" data-i18n="btnExportText">Export</span>
+              <span style="font-size: 10px;">▼</span>
+            </button>
+            <div class="dropdown-menu">
+              <button class="dropdown-item" id="export-tmd">
+                <span>📄</span> <span data-i18n="exportTmd">TMD Score File (.tmd)</span>
+              </button>
+              <button class="dropdown-item" id="export-library-zip">
+                <span>📦</span> <span data-i18n="exportLibraryZip">Export All Scores (.zip)</span>
+              </button>
+              <div class="dropdown-divider"></div>
+              <button class="dropdown-item" id="export-midi">
+                <span>🎹</span> <span data-i18n="exportMidi">Standard MIDI (.mid)</span>
+              </button>
+              <button class="dropdown-item" id="export-reaper">
+                <span>🎛️</span> <span data-i18n="exportReaper">REAPER Project (.rpp)</span>
+              </button>
+              <button class="dropdown-item" id="export-musicxml">
+                <span>🎼</span> <span data-i18n="exportMusicXML">MusicXML 4.0 (.musicxml)</span>
+              </button>
+              <button class="dropdown-item" id="export-lilypond">
+                <span>🪶</span> <span data-i18n="exportLilyPond">LilyPond (.ly)</span>
+              </button>
+              <button class="dropdown-item" id="export-abc">
+                <span>🔤</span> <span data-i18n="exportABC">ABC Notation (.abc)</span>
+              </button>
+              <button class="dropdown-item" id="export-chordpro">
+                <span>🎸</span> <span data-i18n="exportChordPro">ChordPro Lead Sheet (.cho)</span>
+              </button>
+              <button class="dropdown-item" id="export-braille">
+                <span>⠿</span> <span data-i18n="exportBraille">Music Braille (.brl)</span>
+              </button>
+              <button class="dropdown-item" id="preview-braille">
+                <span>🦯</span> <span data-i18n="previewBraille">Music Braille Preview (.brl / .brf)...</span>
+              </button>
+              <button class="dropdown-item" id="export-vsq">
+                <span>🎤</span> <span data-i18n="exportVsq">VOCALOID2 Project (.vsq)</span>
+              </button>
+              <button class="dropdown-item" id="export-vsqx">
+                <span>✨</span> <span data-i18n="exportVsqx">VOCALOID3/4 Project (.vsqx)</span>
+              </button>
+              <div class="dropdown-divider"></div>
+              <button class="dropdown-item" id="export-wav">
+                <span>🔊</span> <span data-i18n="exportWAV">Sine Wave WAV (.wav)</span>
+              </button>
+              <div class="dropdown-divider"></div>
+              <button class="dropdown-item" id="export-skill">
+                <span>🤖</span> <span data-i18n="exportSkill">AI Agent Skill (SKILL.md)</span>
+              </button>
+            </div>
+          </div>
+          <button id="btn-share" class="btn" title="Copy a link that contains this score" data-i18n-title="btnShareTitle">
+            <span class="btn-icon">🔗</span>
+            <span class="btn-text" data-i18n="btnShare">Share</span>
+          </button>
+        </div>
+
+        <div class="nav-right">
+          <!-- Toggle Inspector -->
+          <button id="btn-toggle-inspector" class="btn btn-icon-only" title="Toggle score inspector sidebar"
+            data-i18n-title="btnToggleInspectorTitle">
+            <span class="btn-icon">📊</span>
+          </button>
+
+          <!-- Toggle AI Assistant Drawer -->
+          <button id="btn-toggle-ai" class="btn btn-primary" title="Open AI Co-Composing Drawer" data-i18n-title="btnAiAssistantTitle">
+            <span class="btn-icon">✨</span>
+            <span class="btn-text" data-i18n="btnAiAssistant">AI</span>
+          </button>
+
+          <!-- Help Modal Button -->
+          <button id="btn-help" class="btn btn-icon-only" title="Syntax quick reference & help" data-i18n-title="btnHelpTitle">
+            <span class="btn-icon">❓</span>
+          </button>
+
+          <!-- Language Toggle Button -->
+          <button id="btn-lang-toggle" class="btn btn-icon-only" title="Switch to Traditional Chinese" data-i18n-title="langToggleTitle">
+            <span class="btn-icon">🌐</span>
+          </button>
+
+          <!-- Theme Toggle Button (Dark / Light) -->
+          <button id="btn-theme-toggle" class="btn btn-icon-only" title="Toggle Light/Dark Theme" data-i18n-title="btnThemeToggleTitle">
+            <span id="theme-toggle-icon" class="btn-icon">☀️</span>
+          </button>
+
+          <!-- GitHub Link -->
+          <a href="https://github.com/TMDLang/Tmd-TS" target="_blank" rel="noopener noreferrer" class="btn btn-icon-only" title="GitHub Repository">
+            <svg height="16" width="16" viewBox="0 0 16 16" fill="currentColor">
+              <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path>
+            </svg>
+          </a>
+        </div>
+      </header>
+
+      <!-- Main Workspace -->
+      <main class="workspace">
+        <!-- Library Drawer (Left sidebar) -->
+        <aside id="library-drawer" class="library-drawer hidden">
+          <div class="panel-header">
+            <div class="library-toolbar-actions" style="display: flex; align-items: center; gap: 4px;">
+              <button id="btn-library-new" class="btn btn-sm" title="Start a new song with clean template" data-i18n-title="btnNewSongTitle"><span class="btn-icon">➕</span><span data-i18n="btnNewSong">New</span></button>
+              <label for="input-import-tmd" class="btn btn-sm" title="Import score (.tmd, .md) from disk" data-i18n-title="btnImportTmdTitle" style="cursor: pointer; margin: 0;">
+                <span class="btn-icon">📂</span><span data-i18n="btnImportTmd">Import</span>
+                <input type="file" id="input-import-tmd" accept=".tmd,.md,.markdown,.txt" style="display: none;" />
+              </label>
+              <button id="btn-import-gist" class="btn btn-sm" title="Import score from GitHub Gist" data-i18n-title="btnImportGistTitle"><span class="btn-icon">🐙</span><span data-i18n="btnImportGist">Gist</span></button>
+              <button id="btn-backup-zip" class="btn btn-sm" title="Export all saved scores as ZIP bundle" data-i18n-title="btnBackupZipTitle"><span class="btn-icon">📦</span><span data-i18n="btnBackupZip">Backup ZIP</span></button>
+            </div>
+            <button id="btn-close-library" class="btn btn-icon-only" style="padding: 2px 6px; font-size: 11px;">✕</button>
+          </div>
+          <div class="panel-body library-drawer-body">
+            <!-- Section: My Saved Scores (IndexedDB) -->
+            <div class="library-section">
+              <div class="library-section-header">
+                <span class="card-title" data-i18n="myScoresTitle" style="margin: 0;">My Scores (Local IndexedDB)</span>
+                <span id="library-scores-count" class="library-count-badge">0</span>
+              </div>
+              <div id="library-scores-list" class="library-list">
+                <!-- Dynamically populated from IndexedDB -->
+              </div>
+            </div>
+
+            <!-- Section: Built-in Samples -->
+            <div class="library-section">
+              <div class="library-section-header">
+                <span class="card-title" data-i18n="sampleTemplatesTitle" style="margin: 0;">Samples</span>
+              </div>
+              <div id="library-samples-list" class="library-list">
+                <!-- Dynamically populated from SAMPLES -->
+              </div>
+            </div>
+
+            <!-- Section: Algorithmic Canon Generator -->
+            <div class="library-section" style="margin-top: 4px; padding-top: 8px; border-top: 1px dashed var(--border-subtle);">
+              <button id="btn-open-canon-modal" class="btn btn-sm" style="width: 100%; justify-content: center; gap: 6px; padding: 6px 10px; background: rgba(88, 166, 255, 0.1); border-color: rgba(88, 166, 255, 0.35); font-weight: 500;" title="Open Algorithmic Canon Generator" data-i18n-title="btnCanonGeneratorTitle">
+                <span>🎼</span>
+                <span data-i18n="btnCanonGenerator">Canon Generator</span>
+              </button>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Editor Workspace Column (Editor + Virtual Keyboard + Problems Panel) -->
+        <div class="editor-workspace-column">
+          <!-- Tablet-friendly TMD symbol input palette -->
+          <div id="tmd-palette" class="tmd-palette" aria-label="TMD symbol palette" data-i18n-aria-label="tmdPaletteAriaLabel">
+            <div class="tmd-palette-header">
+              <span class="tmd-palette-title" data-i18n="tmdPaletteTitle">TMD Symbols</span>
+              <span class="tmd-palette-hint" data-i18n="tmdPaletteHint">Tablet input</span>
+            </div>
+          </div>
+          <div id="editor-container" class="editor-container"></div>
+
+          <!-- Collapsible Virtual Keyboard -->
+          <div id="virtual-keyboard" class="virtual-keyboard collapsed">
+            <div class="virtual-keyboard-header">
+              <div class="virtual-keyboard-title-wrap">
+                <span class="virtual-keyboard-icon">🎹</span>
+                <span class="virtual-keyboard-title" data-i18n="virtualKeyboardTitle">Virtual Keyboard</span>
+                <span id="virtual-keyboard-key-badge" class="virtual-keyboard-key-badge">Key: C</span>
+              </div>
+              <div class="virtual-keyboard-controls">
+                <div class="keyboard-mode-toggle">
+                  <button id="btn-keyboard-mode-audition" class="btn btn-xs active" title="Audition" data-i18n="virtualKeyboardAuditionMode" data-i18n-title="virtualKeyboardAuditionMode">Audition</button>
+                  <button id="btn-keyboard-mode-insert" class="btn btn-xs" title="Insert" data-i18n="virtualKeyboardInsertMode" data-i18n-title="virtualKeyboardInsertMode">Insert</button>
+                </div>
+                <div class="keyboard-octave-controls">
+                  <button id="btn-keyboard-octave-down" class="btn btn-xs btn-icon-only" title="Octave -" data-i18n-title="virtualKeyboardOctaveDown">◀</button>
+                  <span id="virtual-keyboard-octave-display" class="keyboard-octave-display"></span>
+                  <button id="btn-keyboard-octave-up" class="btn btn-xs btn-icon-only" title="Octave +" data-i18n-title="virtualKeyboardOctaveUp">▶</button>
+                </div>
+                <button id="btn-toggle-keyboard" class="btn btn-icon-only" title="Toggle Virtual Keyboard" data-i18n-title="virtualKeyboardToggleTitle">▲</button>
+              </div>
+            </div>
+            <div id="virtual-keyboard-body" class="virtual-keyboard-body">
+              <div id="virtual-keyboard-keys" class="virtual-keyboard-keys">
+                <!-- Dynamically populated keys -->
+              </div>
+            </div>
+          </div>
+
+          <div id="problems-panel" class="problems-panel">
+            <div class="problems-panel-header">
+              <div class="problems-panel-title-wrap">
+                <span class="problems-panel-icon">⚠️</span>
+                <span class="problems-panel-title" data-i18n="problemsPanelTitle">Problems & Validation</span>
+                <span id="problems-count-badge" class="problems-badge valid">0</span>
+              </div>
+              <div style="display: flex; align-items: center; gap: 6px;">
+                <button id="btn-fix-problems-ai" class="btn btn-sm btn-fix-all-ai" style="display: none; font-size: 11px; padding: 2px 8px;" data-i18n="problemsFixAllWithAi">✨ Fix All with AI</button>
+                <button id="btn-toggle-problems" class="btn btn-icon-only" title="Toggle Problems Panel" data-i18n-title="btnToggleProblems">▼</button>
+              </div>
+            </div>
+            <div id="problems-list" class="problems-list">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+        </div>
+
+        <!-- TMD Floating Mini Player Bar (Matching zago) -->
+        <div id="tmd-player-bar" class="tmd-player-bar" style="display: none;">
+          <span class="player-icon pulse">🎵</span>
+          <div class="player-meta">
+            <span id="player-title" class="player-title">score.mid</span>
+            <span id="player-time" class="player-time">00:00 / 00:00</span>
+          </div>
+          <input type="range" id="player-progress" class="player-slider" min="0" max="100" value="0" step="0.1" title="Seek" />
+          <div class="player-synth-wrapper">
+            <label for="synth-select" style="display:none;">Synth</label>
+            <select id="synth-select" class="player-synth-select" title="Select Synthesizer / SoundFont" data-i18n-title="synthSelectTitle">
+              <option value="piano" data-i18n="synthOptionPiano">🎹 Grand Piano (FluidR3)</option>
+              <option value="tiny" data-i18n="synthOptionTiny">⚡ Tiny Synth (Chiptune)</option>
+              <option value="webmidi" data-i18n="synthOptionWebMidi">🎛 System MIDI Out</option>
+              <option value="gm" data-i18n="synthOptionGm">🎼 Multi-Track GM (FluidR3)</option>
+            </select>
+          </div>
+          <div class="player-controls">
+            <button id="player-btn-pause" class="player-ctrl-btn" title="Pause / Resume">⏸</button>
+            <button id="player-btn-close" class="player-ctrl-btn player-close-btn" title="Stop & Close">✕</button>
+          </div>
+        </div>
+
+        <!-- Inspector Sidebar -->
+        <aside id="inspector-panel" class="inspector-panel">
+          <div class="panel-header">
+            <span data-i18n="inspectorTitle">Score Inspector</span>
+            <button id="btn-close-inspector" class="btn btn-icon-only" style="padding: 2px 6px; font-size: 11px;">✕</button>
+          </div>
+          <div class="panel-body">
+            <!-- Syntax Check Status -->
+            <div class="card">
+              <div class="card-title" data-i18n="inspectorStatusTitle">Status</div>
+              <div id="inspector-status" class="status-badge success" data-i18n="statusValid">✓ Syntax Valid</div>
+            </div>
+
+            <!-- Global Overview & Metadata -->
+            <div class="card">
+              <div class="card-title" data-i18n="inspectorMetaTitle">Overview & Settings</div>
+              <div class="stat-grid">
+                <div class="stat-item">
+                  <span class="stat-label" data-i18n="statLabelTitle">Title</span>
+                  <span class="stat-value" id="stat-title">-</span>
+                </div>
+                <div class="stat-item">
+                  <span class="stat-label" data-i18n="statLabelTempo">Tempo (BPM)</span>
+                  <span class="stat-value" id="stat-tempo">-</span>
+                </div>
+                <div class="stat-item">
+                  <span class="stat-label" data-i18n="statLabelMovableDoBase">Movable-do base</span>
+                  <span class="stat-value" id="stat-key">-</span>
+                </div>
+                <div class="stat-item">
+                  <span class="stat-label" data-i18n="statLabelMeter">Meter</span>
+                  <span class="stat-value" id="stat-meter">-</span>
+                </div>
+                <div class="stat-item">
+                  <span class="stat-label" data-i18n="statLabelDuration">Duration</span>
+                  <span class="stat-value" id="stat-duration">-</span>
+                </div>
+                <div class="stat-item">
+                  <span class="stat-label" data-i18n="statLabelMeasures">Measures</span>
+                  <span class="stat-value" id="stat-measures">-</span>
+                </div>
+                <div class="stat-item" style="grid-column: span 2;">
+                  <span class="stat-label" data-i18n="statLabelDensity">Peak Density</span>
+                  <span class="stat-value" id="stat-density">-</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Vocal Range & Pitch Profile -->
+            <div class="card">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                <div class="card-title" data-i18n="inspectorPitchTitle" style="margin: 0;">Pitch Profile</div>
+                <select id="inspector-pitch-inst-select" class="form-control" style="font-size: 11px; padding: 2px 6px; height: 24px; max-width: 140px;" title="Select track to analyze" data-i18n-title="inspectorPitchSelectTitle">
+                  <!-- Dynamically populated -->
+                </select>
+              </div>
+              <div id="inspector-vocal" class="vocal-profile-container">
+                <div class="stat-grid" style="margin-bottom: 6px;">
+                  <div class="stat-item">
+                    <span class="stat-label" id="label-pitch-range" data-i18n="statLabelPitchRange">Track Range</span>
+                    <span class="stat-value" id="stat-vocal-range" style="font-size: 13px;">-</span>
+                  </div>
+                  <div class="stat-item">
+                    <span class="stat-label" data-i18n="statLabelVocalSpan">Pitch Span</span>
+                    <span class="stat-value" id="stat-vocal-span" style="font-size: 13px;">-</span>
+                  </div>
+                </div>
+                <div id="inspector-vocal-details" class="track-meta" style="font-size: 11px;"></div>
+              </div>
+            </div>
+
+            <!-- Harmony & Chords -->
+            <div class="card">
+              <div class="card-title" data-i18n="inspectorHarmonyTitle">Chords & Modulations</div>
+              <div id="inspector-harmony" class="tags-list" style="margin-bottom: 6px;">
+                <span class="stat-label" data-i18n="noChords">No chords defined</span>
+              </div>
+              <div id="inspector-modulations" class="tags-list"></div>
+            </div>
+
+            <!-- Tonality Analysis & Visualizer -->
+            <div class="card" id="inspector-tonality-card">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                <div class="card-title" data-i18n="inspectorTonalityTitle" style="margin: 0;">Tonality Analysis</div>
+                <div style="display: flex; gap: 4px;">
+                  <button type="button" id="btn-inspector-download-svg" class="btn btn-sm" style="font-size: 11px; padding: 1px 6px;" title="Download SVG Visualizer" data-i18n-title="tonalityDownloadSvg">
+                    <span>📊</span> <span data-i18n="tonalityDownloadSvg">SVG</span>
+                  </button>
+                  <button type="button" id="btn-inspector-open-html" class="btn btn-sm" style="font-size: 11px; padding: 1px 6px;" title="Open HTML Tonality Report in new window" data-i18n-title="tonalityOpenHtml">
+                    <span>📑</span> <span data-i18n="tonalityOpenHtml">Report</span>
+                  </button>
+                </div>
+              </div>
+              <div id="inspector-tonality-viz" style="width: 100%; border-radius: 6px; overflow: hidden; background: var(--bg-tertiary); border: 1px solid var(--border-subtle);">
+                <!-- SVG inserted dynamically -->
+              </div>
+            </div>
+
+            <!-- Playback Flow / Orders -->
+            <div class="card">
+              <div class="card-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                <div class="card-title" data-i18n="inspectorOrdersTitle" style="margin-bottom: 0;">Playback Order</div>
+                <button type="button" id="btn-jump-orders" class="btn btn-sm btn-jump-orders" data-i18n-title="jumpToOrdersTitle" title="Jump to editor to modify playback order" style="font-size: 11px; padding: 1px 6px;">
+                  <span>✏️</span> <span data-i18n="jumpToOrders">Edit Order</span>
+                </button>
+              </div>
+              <div id="inspector-orders" class="tags-list">
+                <span class="stat-label" data-i18n="noOrders">No playback orders defined</span>
+              </div>
+            </div>
+
+            <!-- Tracks & Instruments -->
+            <div class="card">
+              <div class="card-title" data-i18n="inspectorTracksTitle">Tracks & Instruments</div>
+              <div id="inspector-tracks" style="display: flex; flex-direction: column; gap: 6px;">
+                <span class="stat-label" data-i18n="noTracks">No tracks defined</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+        <!-- AI Assistant Drawer -->
+        <aside id="ai-drawer" class="ai-drawer hidden">
+          <div class="panel-header">
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <span style="font-size: 16px;">✨</span>
+              <span data-i18n="aiAssistantTitle" style="font-weight: 700;">AI Assistant</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <button id="btn-open-ai-settings" class="btn btn-sm btn-ai-settings" title="Settings" data-i18n-title="aiBtnSettings">
+                <span>⚙️</span>
+                <span data-i18n="aiBtnSettings">Settings</span>
+              </button>
+              <button id="btn-close-ai-drawer" class="btn btn-icon-only" style="padding: 2px 6px; font-size: 11px;">✕</button>
+            </div>
+          </div>
+          <div class="panel-body ai-drawer-body">
+            <!-- Section 1: AI Compose -->
+            <div class="ai-section">
+              <!-- Quick Preset Actions -->
+              <div class="card">
+                <div class="card-title" data-i18n="aiQuickPresetTitle">Quick Actions</div>
+                <div class="ai-quick-actions">
+                  <button class="btn btn-sm ai-preset-btn" data-mode="compose" data-i18n="aiActionCompose">🎲 Full Song Generator</button>
+                  <button class="btn btn-sm ai-preset-btn" data-mode="arrange" data-i18n="aiActionArrange">🎸 Auto-Arrangement</button>
+                  <button class="btn btn-sm ai-preset-btn" data-mode="extend" data-i18n="aiActionExtend">🎼 Motif Continuation</button>
+                  <button class="btn btn-sm ai-preset-btn" data-mode="reharm" data-i18n="aiActionReharm">🎹 Re-Harmonization</button>
+                  <button class="btn btn-sm ai-preset-btn" data-mode="debug" data-i18n="aiActionDebug">🔍 Syntax Diagnostics</button>
+                </div>
+              </div>
+
+              <!-- Prompt Input & Controls -->
+              <div class="card">
+                <textarea id="ai-prompt-input" class="ai-prompt-textarea" rows="3" data-i18n-placeholder="aiPromptPlaceholder" placeholder="Describe what you want to compose or arrange, e.g.: Write an 80 BPM City Pop verse in G major with acoustic guitar and funk bass..."></textarea>
+                <div class="ai-action-bar">
+                  <div id="ai-status-text" class="ai-status-hint" data-i18n="aiStatusIdle">Ready. Uses your own API key directly in-browser. Zero server token costs.</div>
+                  <div style="display: flex; gap: 8px;">
+                    <button id="btn-ai-stop" class="btn btn-sm" style="display: none;" data-i18n="aiBtnStop">⏹ Stop</button>
+                    <button id="btn-ai-generate" class="btn btn-sm btn-primary" data-i18n="aiBtnGenerate">✨ Generate</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Result Stream & Actions -->
+              <div id="ai-result-container" class="card" style="display: none;">
+                <!-- Validation Error Banner -->
+                <div id="ai-validation-banner" class="ai-validation-banner" style="display: none; margin-bottom: 10px; padding: 8px 12px; background: rgba(248, 81, 73, 0.12); border: 1px solid var(--accent-red, #f85149); border-radius: 6px; font-size: 12px; color: var(--accent-red, #f85149); justify-content: space-between; align-items: center; gap: 8px;">
+                  <span id="ai-validation-msg" style="word-break: break-word; line-height: 1.4;"></span>
+                  <button id="btn-ai-retry-repair" class="btn btn-sm" style="flex-shrink: 0; background: var(--accent-red, #f85149); color: #fff; border: none; font-size: 11px; padding: 4px 8px; cursor: pointer;" data-i18n="aiBtnRetryRepair">🔧 Ask AI to Fix</button>
+                </div>
+                <div class="card-title" style="display: flex; justify-content: space-between; align-items: center;">
+                  <div style="display: flex; align-items: center; gap: 8px;">
+                    <span data-i18n="aiResultPreviewTitle">Generated TMD Score (Preview)</span>
+                    <span id="ai-preview-problems-badge" class="problems-badge valid" style="display: none; cursor: pointer; font-size: 11px;">0 issues</span>
+                  </div>
+                  <div class="ai-result-btn-row">
+                    <button id="btn-ai-preview-play" class="btn btn-sm" title="Preview This" data-i18n="aiBtnPlayPreview">▶️ Preview This</button>
+                    <button id="btn-ai-copy-code" class="btn btn-sm" title="Copy Code" data-i18n="aiBtnCopyCode">Copy Code</button>
+                    <button id="btn-ai-apply-replace" class="btn btn-sm btn-primary" title="Replace Current Score" data-i18n="aiBtnApplyReplace">Replace Current Score</button>
+                    <button id="btn-ai-apply-insert" class="btn btn-sm" title="Insert at Cursor" data-i18n="aiBtnApplyInsert">Insert at Cursor</button>
+                  </div>
+                </div>
+                <!-- AI Preview Problems Dropdown / List -->
+                <div id="ai-preview-problems-list" class="problems-list" style="display: none; margin-bottom: 8px; max-height: 120px; background: rgba(0, 0, 0, 0.2); border-radius: 4px; border: 1px solid var(--border-color);"></div>
+                <pre id="ai-result-output" class="ai-code-preview"></pre>
+              </div>
+            </div>
+
+            <!-- Divider -->
+            <div class="ai-section-divider">
+              <span data-i18n="aiTabSkill">Skill & Guide</span>
+            </div>
+
+            <!-- Section 2: TMD Skill & Collaboration Guide -->
+            <div class="ai-section ai-guide-section">
+              <!-- Guide: Co-Composing Patterns -->
+              <div class="ai-step-card">
+                <h3 class="ai-step-title" data-i18n="aiGuideTitle">AI Co-Composing Patterns</h3>
+                <p class="ai-step-desc" data-i18n="aiGuideDesc">Whether generating inside this Web Studio or working with external AI tools, these 5 prompt patterns help you arrange and compose effectively:</p>
+
+                <div class="ai-patterns-grid">
+                  <!-- Pattern 1 -->
+                  <div class="ai-pattern-item">
+                    <div class="ai-pattern-title" data-i18n="aiPattern1Title">1. Lead-to-Arrangement</div>
+                    <div class="ai-pattern-desc" data-i18n="aiPattern1Desc">You compose the vocal melody in TMD; prompt the AI to generate supporting tracks (acoustic guitar chords, walking bass, and drum groove).</div>
+                    <div class="ai-prompt-box" data-i18n="aiPattern1Prompt">Prompt Example: 'Here is my vocal melody in TMD. Please arrange accompaniment: add a CHORD track with acoustic guitar chords, a Bass track with root/passing notes, and a Drums track entering at measure 2 with @|+2|.'</div>
+                  </div>
+
+                  <!-- Pattern 2 -->
+                  <div class="ai-pattern-item">
+                    <div class="ai-pattern-title" data-i18n="aiPattern2Title">2. Motif Continuation & Phrasing</div>
+                    <div class="ai-pattern-desc" data-i18n="aiPattern2Desc">Provide a 2 to 4-measure melodic hook; prompt the AI to develop it into a full 8-measure section using antecedent-consequent question-and-answer phrasing.</div>
+                    <div class="ai-prompt-box" data-i18n="aiPattern2Prompt">Prompt Example: 'Here is a 2-bar motif: 1 2 3 5 | 6 5 3 -. Please develop this into a complete 8-bar section using classical question-and-answer phrasing, resolving to the tonic on bar 8.'</div>
+                  </div>
+
+                  <!-- Pattern 3 -->
+                  <div class="ai-pattern-item">
+                    <div class="ai-pattern-title" data-i18n="aiPattern3Title">3. Re-Harmonization & Chord Exploration</div>
+                    <div class="ai-pattern-desc" data-i18n="aiPattern3Desc">Because chords in TMD are first-class tokens ([Cmaj7], [Am7], [1], [6m]), you can effortlessly ask the AI to propose diverse harmonic flavors.</div>
+                    <div class="ai-prompt-box" data-i18n="aiPattern3Prompt">Prompt Example: 'Propose two different TMD chord arrangements for this melody: 1. Standard pop 1-5-6-4; 2. Neo-Soul / Jazz progression with secondary dominants and modal interchange.'</div>
+                  </div>
+
+                  <!-- Pattern 4 -->
+                  <div class="ai-pattern-item">
+                    <div class="ai-pattern-title" data-i18n="aiPattern4Title">4. Textural Layering & Arrangement Build-Up</div>
+                    <div class="ai-pattern-desc" data-i18n="aiPattern4Desc">Use TMD's track offset syntax @|0|, @|+4| and pickup measures @|-1| to orchestrate gradual instrument entry and dynamic builds.</div>
+                    <div class="ai-prompt-box" data-i18n="aiPattern4Prompt">Prompt Example: 'Verse 1: Acoustic Guitar only; enter Bass at measure 4; add a Drum fill-in 1 bar before Chorus with @|-1|, followed by full-band tutti in Chorus.'</div>
+                  </div>
+
+                  <!-- Pattern 5 -->
+                  <div class="ai-pattern-item">
+                    <div class="ai-pattern-title" data-i18n="aiPattern5Title">5. Macro Song Structuring & Modulations</div>
+                    <div class="ai-pattern-desc" data-i18n="aiPattern5Desc">After authoring individual song sections, have the AI plan the overarching playback sequence and half-step key changes in ->.</div>
+                    <div class="ai-prompt-box" data-i18n="aiPattern5Prompt">Prompt Example: 'I have defined intro, verse, chorus, and bridge. Please design a complete -> playback flow with a half-step key modulation {?+1} for the final chorus.'</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Skill Export Card (For External AI Agents) -->
+              <div class="ai-step-card">
+                <h3 class="ai-step-title" data-i18n="aiSkillExportTitle">Export TMD Skill (For Local & External AI Tools)</h3>
+                <p class="ai-step-desc" data-i18n="aiSkillExportDesc">TMD is a text-based music notation DSL. You can export and install the TMD Skill into Claude Code, Codex, Antigravity, Gemini, or Cursor so external AI agents can understand and generate valid TMD syntax:</p>
+                <div class="ai-btn-group">
+                  <button id="ai-btn-download" class="btn btn-primary" data-i18n="aiBtnDownloadSkill">📥 Download SKILL.md</button>
+                  <button id="ai-btn-copy-skill" class="btn" data-i18n="aiBtnCopySkill">📋 Copy SKILL.md Content</button>
+                </div>
+
+                <div class="ai-paths-section">
+                  <div class="ai-paths-title" data-i18n="aiPathsTitle">Standard Skill Directories (simply place the downloaded SKILL.md inside):</div>
+                  <ul class="ai-paths-list">
+                    <li><strong data-i18n="aiPathClaude">Claude Code</strong>: <code>~/.claude/skills/tmd/SKILL.md</code></li>
+                    <li><strong data-i18n="aiPathCodex">Codex</strong>: <code>~/.codex/skills/tmd/SKILL.md</code></li>
+                    <li><strong data-i18n="aiPathGemini">Gemini / Antigravity</strong>: <code>~/.gemini/config/skills/tmd/SKILL.md</code></li>
+                    <li><strong data-i18n="aiPathCursor">Cursor / VS Code</strong>: <code>.cursor/rules/tmd.md</code> / <span data-i18n="aiPathProjectRoot">Project Root</span> <code>AGENTS.md</code></li>
+                  </ul>
+                </div>
+              </div>
+
+              <!-- Web MCP Section -->
+              <div class="ai-step-card">
+                <div class="ai-step-header">
+                  <span class="ai-step-badge">MCP</span>
+                  <h3 class="ai-step-title" data-i18n="aiWebMcpTitle" style="margin: 0;">Web MCP Service (For External AI Agents)</h3>
+                </div>
+                <p class="ai-step-desc" data-i18n="aiWebMcpDesc">This studio provides an in-browser Web MCP (Model Context Protocol) service. Any MCP-compliant client (Claude Desktop, Cursor, Local LLMs) can directly connect and utilize 5 music production tools:</p>
+
+                <div class="ai-paths-section">
+                  <div class="ai-paths-title" data-i18n="aiWebMcpToolsTitle">Exposed MCP Tools:</div>
+                  <ul class="ai-paths-list">
+                    <li><code>getTmdSkill</code>: <span data-i18n="aiMcpToolSkill">Get TMD language specification and prompt engineering skill</span></li>
+                    <li><code>parseTmd</code>: <span data-i18n="aiMcpToolParse">Validate TMD score, return key, BPM, tracks, and syntax diagnostics</span></li>
+                    <li><code>convertTmd</code>: <span data-i18n="aiMcpToolConvert">Convert TMD to MIDI (Base64), MusicXML, LilyPond, and ABC</span></li>
+                    <li><code>getCurrentScore</code>: <span data-i18n="aiMcpToolGet">Read score content currently open in the studio editor</span></li>
+                    <li><code>loadScoreToEditor</code>: <span data-i18n="aiMcpToolLoad">Push generated score into editor and optionally trigger playback</span></li>
+                  </ul>
+                </div>
+
+                <div style="margin-top: 6px; font-size: 11.5px; color: var(--text-secondary); line-height: 1.5;" data-i18n="aiWebMcpWidgetHint">💡 Click the blue widget at bottom-right to open WebMCP connection settings and pair token; native navigator.modelContext is also registered.</div>
+
+                <div style="margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border-subtle);">
+                  <a id="ai-webmcp-ask-link" href="https://www.google.com/search?q=%E6%80%8E%E6%A8%A3%E8%A8%AD%E5%AE%9A+Web+MCP&hl=zh-TW" target="_blank" rel="noopener noreferrer" class="ai-helper-link" style="color: var(--accent-green); text-decoration: none; display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 500;">
+                    <span>🤖</span>
+                    <span id="ai-webmcp-ask-text" data-i18n="aiAskWebMcpHowTo">Ask AI: How to setup and connect to Web MCP? ↗</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </main>
+
+      <!-- AI Settings Modal Dialog -->
+      <dialog id="ai-settings-modal" class="modal">
+        <div class="modal-header">
+          <h2 class="modal-title" data-i18n="aiSettingsTitle">AI Provider & Key Settings</h2>
+          <button id="btn-close-ai-settings" class="btn btn-icon-only">✕</button>
+        </div>
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="ai-settings-provider" data-i18n="aiProviderSelect">AI Provider</label>
+            <select id="ai-settings-provider" class="select-control" style="width: 100%;">
+              <option value="gemini">Gemini (Recommended)</option>
+              <option value="openai">OpenAI</option>
+              <option value="anthropic">Anthropic</option>
+              <option value="groq">Groq</option>
+              <option value="custom">Custom (DeepSeek / Ollama)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="ai-settings-model-preset" data-i18n="aiModelSelect">Model</label>
+            <select id="ai-settings-model-preset" class="select-control" style="width: 100%;">
+              <!-- populated dynamically -->
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="ai-settings-model-custom" data-i18n="aiCustomModelInput">Or Custom Model Name (Free Text)</label>
+            <input type="text" id="ai-settings-model-custom" class="text-control" data-i18n-placeholder="aiCustomModelPlaceholder" placeholder="e.g. deepseek-chat, gpt-4o, etc." autocomplete="off" autocapitalize="none" spellcheck="false" data-1p-ignore="true" />
+          </div>
+
+          <div class="form-group">
+            <label for="ai-settings-key" data-i18n="aiApiKeyLabel">API Key (Saved locally in browser, no server proxy)</label>
+            <input type="password" id="ai-settings-key" class="text-control" data-i18n-placeholder="aiApiKeyPlaceholder" placeholder="Enter your API Key..." autocomplete="new-password" />
+            <div class="ai-key-helper-links" style="margin-top: 6px; display: flex; flex-wrap: wrap; gap: 8px; font-size: 11.5px;">
+              <a id="ai-key-official-link" href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer" class="ai-helper-link" style="color: var(--accent-blue); text-decoration: none; display: inline-flex; align-items: center; gap: 4px;">
+                <span>🔗</span>
+                <span id="ai-key-official-text" data-i18n="aiGetOfficialKey">Get official API key ↗</span>
+              </a>
+              <span style="color: var(--border-color);">•</span>
+              <a id="ai-key-ask-ai-link" href="https://www.google.com/search?q=%E5%A6%82%E4%BD%95%E7%94%B3%E8%AB%8B+Google+Gemini+API+Key+%E6%AD%A5%E9%A9%9F" target="_blank" rel="noopener noreferrer" class="ai-helper-link" style="color: var(--accent-green); text-decoration: none; display: inline-flex; align-items: center; gap: 4px;">
+                <span>🤖</span>
+                <span id="ai-key-ask-ai-text" data-i18n="aiAskAiHowToGet">Ask AI how to apply ↗</span>
+              </a>
+            </div>
+          </div>
+
+          <div id="ai-settings-baseurl-group" class="form-group" style="display: none;">
+            <label for="ai-settings-baseurl" data-i18n="aiBaseUrlLabel">API Base URL (For OpenAI-compatible or local Ollama)</label>
+            <input type="text" id="ai-settings-baseurl" class="text-control" data-i18n-placeholder="aiBaseUrlPlaceholder" placeholder="https://api.deepseek.com/v1 or http://localhost:11434/v1" />
+          </div>
+        </div>
+        <form method="dialog" class="modal-footer">
+          <button id="btn-save-ai-settings" class="btn btn-primary" data-i18n="aiSaveSettings">Save Settings</button>
+          <button id="btn-dismiss-ai-settings" class="btn" data-i18n="aiCloseSettings">Close</button>
+        </form>
+      </dialog>
+
+      <!-- Bottom Status Bar -->
+      <footer class="status-bar">
+        <div class="status-left">
+          <span id="sb-status">Ready</span>
+          <span id="sb-summary"></span>
+        </div>
+        <div class="status-right">
+          <span id="sb-cursor" class="sb-cursor" title="Cursor Position (Line:Column)" data-i18n-title="sbCursorTitle">Ln 1, Col 1</span>
+          <span class="sb-divider">|</span>
+          <span data-i18n="tributeText" data-i18n-html="true">In memory of <a href="https://github.com/aguai" target="_blank" rel="noopener noreferrer" class="tribute-link">Chen, Chih-Han (阿怪, 1974–2019)</a></span>
+        </div>
+      </footer>
+
+      <!-- Help Dialog -->
+      <dialog id="help-modal" class="modal">
+        <div class="modal-header">
+          <h2 class="modal-title" data-i18n="helpTitle">TMD Quick Reference & Philosophy</h2>
+          <button id="btn-close-help" class="btn btn-icon-only">✕</button>
+        </div>
+        <div class="modal-body">
+          <p data-i18n="helpIntro">TMD (Timebase Mark Down) was designed by composer and producer aguai (阿怪). Unlike black-box audio generation (like Suno), TMD gives artists full creative agency over exact notes, chords, and arrangements. Built for creative thinking rather than sheet music printing, it is the ultimate pair-composing DSL for the AI era. Let's write music together!</p>
+          <pre><code>::SCORE::
+** Song Title **
+!= 120              /* Tempo BPM */
+?= C                /* Key signature */
+&lt;4/4&gt;               /* Time signature */
+
+/* Section:Instrument@|MeasureOffset|{ ... } */
+intro:Piano@|0|{
+  &lt;2*&gt;              /* 2 beats per unit */
+  |[1] - | [6m] - |
+}
+
+verse:Lead@|0|{
+  &lt;4*&gt;              /* 4 beats per unit */
+  | 1 2 3 1 | 5 - 3 - |
+}
+
+/* Playback order and modulation */
+-&gt; intro -&gt; verse -&gt; {?+1} -&gt; verse -&gt;#</code></pre>
+          <ul style="padding-left: 20px; font-size: 13px; display: flex; flex-direction: column; gap: 6px;">
+            <li data-i18n="helpLi1" data-i18n-html="true"><code>1</code>–<code>7</code>: Jianpu scale degrees; <code>^</code>: Octave up; <code>_</code>: Octave down.</li>
+            <li data-i18n="helpLiAccidentals" data-i18n-html="true"><code>1'</code>, <code>4'</code>: Sharp semitone; <code>2,</code>, <code>7,</code>: Flat semitone. Stackable with octaves like <code>1'^</code> or <code>7,_</code>.</li>
+            <li data-i18n="helpLi2" data-i18n-html="true"><code>[1]</code>, <code>[6m]</code>, <code>[Cmaj7]</code>: Chord symbols.</li>
+            <li data-i18n="helpLi3" data-i18n-html="true"><code>(1 2 3)%(--)</code>: Tuplets across unit groups (e.g. triplets).</li>
+            <li data-i18n="helpLiTuplets" data-i18n-html="true"><code>(1 2)%(-)</code>, <code>(1 2 3)%(-)</code>: Tuplet note subdivisions (evenly dividing notes within the duration defined in <code>%(-)</code>).</li>
+            <li data-i18n="helpLi4" data-i18n-html="true"><code>{!= 140}</code>, <code>{?+2}</code>: Dynamic tempo and key directives.</li>
+          </ul>
+          <div style="margin-top: 14px; padding: 10px 12px; background: rgba(88, 166, 255, 0.08); border-radius: 6px; font-size: 12.5px; border-left: 3px solid var(--accent-blue, #58a6ff);">
+            <span data-i18n="helpSamplesAndExtensions" data-i18n-html="true">💡 More TMD score samples and editor extensions (such as VS Code syntax highlighting) are available from the <a href="https://github.com/TMDLang/TmdSwift" target="_blank" rel="noopener noreferrer" style="color: var(--accent-blue); text-decoration: underline;">TmdSwift repository</a>.</span>
+          </div>
+        </div>
+        <form method="dialog" class="modal-footer">
+          <button id="btn-dismiss-help" class="btn btn-primary" data-i18n="btnDismissHelp">Close</button>
+        </form>
+      </dialog>
+
+      <!-- Import Gist Modal -->
+      <dialog id="import-gist-modal" class="modal">
+        <div class="modal-header">
+          <h2 class="modal-title" data-i18n="importGistModalTitle">Import Score from GitHub Gist</h2>
+          <button class="btn btn-icon-only btn-close-modal">✕</button>
+        </div>
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="input-gist-url" data-i18n="importGistPrompt">Enter GitHub Gist URL or Gist ID:</label>
+            <input type="text" id="input-gist-url" class="text-control" data-i18n-placeholder="importGistPlaceholder" placeholder="https://gist.github.com/username/id or Gist ID" />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button id="btn-confirm-import-gist" class="btn btn-primary" data-i18n="btnConfirm">Confirm</button>
+          <button class="btn btn-close-modal" data-i18n="btnCancel">Cancel</button>
+        </div>
+      </dialog>
+
+      <!-- Algorithmic Canon Generator Modal -->
+      <dialog id="canon-generator-modal" class="modal" style="max-width: 520px; width: 90%;">
+        <div class="modal-header">
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <span style="font-size: 18px;">🎼</span>
+            <h2 class="modal-title" data-i18n="canonModalTitle" style="margin: 0;">Polyphonic Canon Generator</h2>
+          </div>
+          <button class="btn btn-icon-only btn-close-modal" id="btn-close-canon-modal">✕</button>
+        </div>
+        <div class="modal-body" style="display: flex; flex-direction: column; gap: 14px; max-height: 70vh; overflow-y: auto;">
+          <p style="font-size: 12px; color: var(--text-secondary); margin: 0; line-height: 1.5;" data-i18n="canonModalDesc">
+            Generates multi-voice polyphonic canons using Chen Chih-Han's TMD S-Expressions and pentatonic/diatonic counterpoint algorithms.
+          </p>
+
+          <div class="form-group">
+            <label for="canon-param-title" data-i18n="canonLabelTitle">Score Title:</label>
+            <input type="text" id="canon-param-title" class="text-control" value="Canon in D" style="width: 100%;" />
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+            <div class="form-group">
+              <label for="canon-param-key" data-i18n="canonLabelKey">Key Signature:</label>
+              <select id="canon-param-key" class="select-control" style="width: 100%;">
+                <option value="C">C Major</option>
+                <option value="D" selected>D Major</option>
+                <option value="G">G Major</option>
+                <option value="F">F Major</option>
+                <option value="A">A Major</option>
+                <option value="E">E Major</option>
+                <option value="Am">A Minor (Am)</option>
+                <option value="Em">E Minor (Em)</option>
+                <option value="Dm">D Minor (Dm)</option>
+                <option value="Bm">B Minor (Bm)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="canon-param-tempo" data-i18n="canonLabelTempo">Tempo (BPM):</label>
+              <input type="number" id="canon-param-tempo" class="text-control" value="64" min="30" max="240" style="width: 100%;" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="canon-param-mode" data-i18n="canonLabelMode">Harmonic Framework:</label>
+            <select id="canon-param-mode" class="select-control" style="width: 100%;">
+              <option value="tonal" selected data-i18n="canonModeTonal">Diatonic Tonal (Pachelbel Romanesca / Baroque Progressions)</option>
+              <option value="pentatonic" data-i18n="canonModePentatonic">Pentatonic (Zero Dissonance / Eastern & Folk Modal)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="canon-param-type" data-i18n="canonLabelType">Canon Form:</label>
+            <select id="canon-param-type" class="select-control" style="width: 100%;">
+              <option value="standard" selected data-i18n="canonTypeStandard">Standard Staggered Canon (輪唱卡農)</option>
+              <option value="crab" data-i18n="canonTypeCrab">Crab Canon / Cancrizans (螃蟹逆行卡農)</option>
+              <option value="mirror" data-i18n="canonTypeMirror">Mirror Canon / Inversion (倒影鏡像卡農)</option>
+              <option value="table" data-i18n="canonTypeTable">Table Canon / Retrograde Inversion (桌子卡農)</option>
+            </select>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+            <div class="form-group">
+              <label for="canon-param-voices" data-i18n="canonLabelVoices">Number of Voices:</label>
+              <input type="number" id="canon-param-voices" class="text-control" value="3" min="2" max="6" style="width: 100%;" />
+            </div>
+            <div class="form-group">
+              <label for="canon-param-offset" data-i18n="canonLabelOffset">Voice Delay Offset (Bars):</label>
+              <input type="number" id="canon-param-offset" class="text-control" value="2" min="1" max="8" style="width: 100%;" />
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+            <div class="form-group">
+              <label for="canon-param-variations" data-i18n="canonLabelVariations">Variation Sections:</label>
+              <input type="number" id="canon-param-variations" class="text-control" value="3" min="1" max="10" style="width: 100%;" />
+            </div>
+            <div class="form-group">
+              <label for="canon-param-output" data-i18n="canonLabelOutputFormat">Output Format:</label>
+              <select id="canon-param-output" class="select-control" style="width: 100%;">
+                <option value="macro" selected data-i18n="canonFormatMacro">S-Expression Macro</option>
+                <option value="unrolled" data-i18n="canonFormatUnrolled">Unrolled Score</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Algorithmic Counterpoint Explanation Details -->
+          <details style="border: 1px solid var(--border-subtle); border-radius: 6px; padding: 8px 12px; background: var(--bg-secondary); font-size: 12px; line-height: 1.6; color: var(--text-secondary);">
+            <summary style="cursor: pointer; font-weight: 600; color: var(--text-primary); user-select: none;" data-i18n="canonAlgorithmTitle">
+              💡 演算法原理與對位法設計 (Counterpoint Architecture)
+            </summary>
+            <div style="margin-top: 8px; display: flex; flex-direction: column; gap: 6px;">
+              <div><strong>1. 和聲地基 (Ground Bass)：</strong><span data-i18n="canonAlgoBass">自然調式採帕海貝爾 Romanesca 進行 (I-V-vi-iii-IV-I-IV-V)；五聲調式採宮/羽調循環低音，天生避開小二度與三全音衝突。</span></div>
+              <div><strong>2. 強拍和弦音咬度 (Chord Gravity)：</strong><span data-i18n="canonAlgoChord">小節強拍（第 1、3 拍）100% 鎖定和弦內音 (Root, 3rd, 5th)，確保複音聲部縱向縱使交錯追逐仍穩固協和。</span></div>
+              <div><strong>3. 級進歌唱偏好與補償 (Voice Leading)：</strong><span data-i18n="canonAlgoMotion">選音 ~75% 走相鄰二度級進；若出現大於二度之大跳，次個音 80% 強制反向級進解決 (Gap-Fill)，保持旋律如呼吸般自然。</span></div>
+              <div><strong>4. 對稱與變奏 (Forms)：</strong><span data-i18n="canonAlgoForms">支援輪唱 (Staggered)、螃蟹逆行 (Crab)、倒影 (Mirror)、雙倒影逆行桌子卡農 (Table)，並涵蓋 Cantabile、Lilt、Flourish 等 5 種巴洛克變奏風格。</span></div>
+            </div>
+          </details>
+        </div>
+        <div class="modal-footer">
+          <button id="btn-confirm-generate-canon" class="btn btn-primary" data-i18n="canonBtnGenerate">🎲 Generate & Add to Library</button>
+          <button class="btn btn-close-modal" id="btn-cancel-canon-modal" data-i18n="btnCancel">Cancel</button>
+        </div>
+      </dialog>
+
+      <!-- Refactor Modals -->
+      <dialog id="refactor-instrument-modal" class="modal">
+        <div class="modal-header">
+          <h2 class="modal-title" data-i18n="refactorInstrumentTitle">Rename Instrument</h2>
+          <button class="btn btn-icon-only btn-close-modal">✕</button>
+        </div>
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="refactor-old-inst" data-i18n="labelOldInstrument">Original instrument:</label>
+            <select id="refactor-old-inst" class="text-control"></select>
+          </div>
+          <div class="form-group">
+            <label for="refactor-new-inst" data-i18n="labelNewInstrument">New instrument name:</label>
+            <input type="text" id="refactor-new-inst" class="text-control" placeholder="e.g. AcousticGuitar" />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button id="btn-confirm-rename-inst" class="btn btn-primary" data-i18n="btnConfirm">Confirm</button>
+          <button class="btn btn-close-modal" data-i18n="btnCancel">Cancel</button>
+        </div>
+      </dialog>
+
+      <dialog id="refactor-section-modal" class="modal">
+        <div class="modal-header">
+          <h2 class="modal-title" data-i18n="refactorSectionTitle">Rename Section</h2>
+          <button class="btn btn-icon-only btn-close-modal">✕</button>
+        </div>
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="refactor-old-sec" data-i18n="labelOldSection">Original section:</label>
+            <select id="refactor-old-sec" class="text-control"></select>
+          </div>
+          <div class="form-group">
+            <label for="refactor-new-sec" data-i18n="labelNewSection">New section name:</label>
+            <input type="text" id="refactor-new-sec" class="text-control" placeholder="e.g. verseA" />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button id="btn-confirm-rename-sec" class="btn btn-primary" data-i18n="btnConfirm">Confirm</button>
+          <button class="btn btn-close-modal" data-i18n="btnCancel">Cancel</button>
+        </div>
+      </dialog>
+
+      <dialog id="refactor-extract-modal" class="modal">
+        <div class="modal-header">
+          <h2 class="modal-title" data-i18n="refactorExtractTitle">Extract Instrument to New Score</h2>
+          <button class="btn btn-icon-only btn-close-modal">✕</button>
+        </div>
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="refactor-extract-inst" data-i18n="labelSelectInstrument">Select instrument to extract:</label>
+            <select id="refactor-extract-inst" class="text-control"></select>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button id="btn-confirm-extract" class="btn btn-primary" data-i18n="btnConfirm">Confirm</button>
+          <button class="btn btn-close-modal" data-i18n="btnCancel">Cancel</button>
+        </div>
+      </dialog>
+
+      <dialog id="refactor-duplicate-modal" class="modal">
+        <div class="modal-header">
+          <h2 class="modal-title" data-i18n="refactorDuplicateTitle">Duplicate Instrument Track</h2>
+          <button class="btn btn-icon-only btn-close-modal">✕</button>
+        </div>
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="refactor-dup-source" data-i18n="labelSourceInstrument">Source instrument track:</label>
+            <select id="refactor-dup-source" class="text-control"></select>
+          </div>
+          <div class="form-group">
+            <label for="refactor-dup-target" data-i18n="labelTargetInstrument">Target instrument name:</label>
+            <input type="text" id="refactor-dup-target" class="text-control" placeholder="e.g. Violin2" />
+          </div>
+          <div class="form-group">
+            <label for="refactor-dup-octave" data-i18n="labelOctaveShift">Octave Shift:</label>
+            <select id="refactor-dup-octave" class="text-control">
+              <option value="0">0 (No shift)</option>
+              <option value="1">+1 (Octave up ^)</option>
+              <option value="2">+2 (2 Octaves up ^^)</option>
+              <option value="-1">-1 (Octave down _)</option>
+              <option value="-2">-2 (2 Octaves down __)</option>
+            </select>
+          </div>
+          <div class="form-group" id="refactor-dup-scope-group">
+            <label data-i18n="labelScope">Scope:</label>
+            <div style="display: flex; flex-direction: column; gap: 6px; margin-top: 4px; font-size: 13px;">
+              <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                <input type="radio" name="refactor-dup-scope" id="refactor-dup-scope-section" value="section" checked />
+                <span id="refactor-dup-scope-section-label" data-i18n="scopeSectionOnly">Current section only ({section})</span>
+              </label>
+              <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                <input type="radio" name="refactor-dup-scope" id="refactor-dup-scope-global" value="global" />
+                <span data-i18n="scopeGlobal">All matching tracks in score (Global)</span>
+              </label>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button id="btn-confirm-duplicate" class="btn btn-primary" data-i18n="btnConfirm">Confirm</button>
+          <button class="btn btn-close-modal" data-i18n="btnCancel">Cancel</button>
+        </div>
+      </dialog>
+
+      <dialog id="refactor-harmony-modal" class="modal">
+        <div class="modal-header">
+          <h2 class="modal-title" data-i18n="refactorHarmonyTitle">Generate Diatonic Harmony</h2>
+          <button class="btn btn-icon-only btn-close-modal">✕</button>
+        </div>
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="refactor-harm-source" data-i18n="labelSourceInstrument">Source instrument track:</label>
+            <select id="refactor-harm-source" class="text-control"></select>
+          </div>
+          <div class="form-group">
+            <label for="refactor-harm-target" data-i18n="labelTargetInstrument">Target instrument name:</label>
+            <input type="text" id="refactor-harm-target" class="text-control" placeholder="e.g. LeadHarmony" />
+          </div>
+          <div class="form-group">
+            <label for="refactor-harm-interval" data-i18n="labelHarmonyInterval">Harmony Interval:</label>
+            <select id="refactor-harm-interval" class="text-control">
+              <option value="2" data-i18n="harmonyThirdUp">Ascending 3rd (+3rd, +2 scale degrees)</option>
+              <option value="-2" data-i18n="harmonyThirdDown">Descending 3rd (-3rd, -2 scale degrees)</option>
+              <option value="5" data-i18n="harmonySixthUp">Ascending 6th (+6th, +5 scale degrees)</option>
+              <option value="-5" data-i18n="harmonySixthDown">Descending 6th (-6th, -5 scale degrees)</option>
+            </select>
+          </div>
+          <div class="form-group" id="refactor-harm-scope-group">
+            <label data-i18n="labelScope">Scope:</label>
+            <div style="display: flex; flex-direction: column; gap: 6px; margin-top: 4px; font-size: 13px;">
+              <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                <input type="radio" name="refactor-harm-scope" id="refactor-harm-scope-section" value="section" checked />
+                <span id="refactor-harm-scope-section-label" data-i18n="scopeSectionOnly">Current section only ({section})</span>
+              </label>
+              <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                <input type="radio" name="refactor-harm-scope" id="refactor-harm-scope-global" value="global" />
+                <span data-i18n="scopeGlobal">All matching tracks in score (Global)</span>
+              </label>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button id="btn-confirm-harmony" class="btn btn-primary" data-i18n="btnConfirm">Confirm</button>
+          <button class="btn btn-close-modal" data-i18n="btnCancel">Cancel</button>
+        </div>
+      </dialog>
+
+      <!-- Transpose Modal -->
+      <dialog id="refactor-transpose-modal" class="modal">
+        <div class="modal-header">
+          <h2 class="modal-title" data-i18n="refactorTransposeTitle">Transpose Score / Selection</h2>
+          <button class="btn btn-icon-only btn-close-modal">✕</button>
+        </div>
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="refactor-transpose-semitones" data-i18n="labelTransposeSemitones">Semitones (Key Shift):</label>
+            <select id="refactor-transpose-semitones" class="text-control">
+              <option value="1">+1 semitone (half step up)</option>
+              <option value="2" selected>+2 semitones (whole step up / Major 2nd)</option>
+              <option value="3">+3 semitones (Minor 3rd)</option>
+              <option value="4">+4 semitones (Major 3rd)</option>
+              <option value="5">+5 semitones (Perfect 4th)</option>
+              <option value="7">+7 semitones (Perfect 5th)</option>
+              <option value="12">+12 semitones (Octave up)</option>
+              <option value="-1">-1 semitone (half step down)</option>
+              <option value="-2">-2 semitones (whole step down / Major 2nd)</option>
+              <option value="-3">-3 semitones (Minor 3rd)</option>
+              <option value="-4">-4 semitones (Major 3rd)</option>
+              <option value="-5">-5 semitones (Perfect 4th)</option>
+              <option value="-7">-7 semitones (Perfect 5th)</option>
+              <option value="-12">-12 semitones (Octave down)</option>
+            </select>
+          </div>
+
+          <div class="form-group" id="refactor-transpose-scope-group" style="display: none;">
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <input type="checkbox" id="refactor-transpose-selection-only" checked style="cursor: pointer; width: 16px; height: 16px; margin: 0;" />
+              <label for="refactor-transpose-selection-only" data-i18n="labelTransposeSelectionOnly" style="margin: 0; cursor: pointer; font-size: 13.5px; font-weight: normal;">Apply to current selection only</label>
+            </div>
+          </div>
+
+          <div class="form-group" id="refactor-transpose-updatekey-group">
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <input type="checkbox" id="refactor-transpose-update-key" checked style="cursor: pointer; width: 16px; height: 16px; margin: 0;" />
+              <label for="refactor-transpose-update-key" data-i18n="labelTransposeUpdateKey" style="margin: 0; cursor: pointer; font-size: 13.5px; font-weight: normal;">Update score key signature (?= ...)</label>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button id="btn-confirm-transpose" class="btn btn-primary" data-i18n="btnConfirm">Confirm</button>
+          <button class="btn btn-close-modal" data-i18n="btnCancel">Cancel</button>
+        </div>
+      </dialog>
+
+      <!-- Insert Section Modal -->
+      <dialog id="insert-section-modal" class="modal">
+        <div class="modal-header">
+          <h2 class="modal-title" data-i18n="insertSectionTitle">Insert Section Snippet</h2>
+          <button class="btn btn-icon-only btn-close-modal">✕</button>
+        </div>
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="insert-sec-name" data-i18n="labelNewSection">New section name:</label>
+            <input type="text" id="insert-sec-name" class="text-control" value="verse2" placeholder="e.g. verse2, bridge" />
+          </div>
+          <div class="form-group">
+            <label for="insert-sec-inst" data-i18n="labelNewInstrument">New instrument name:</label>
+            <input type="text" id="insert-sec-inst" class="text-control" value="Lead" placeholder="e.g. Lead, Piano, Guitar, Drums" />
+          </div>
+          <div class="form-group">
+            <label for="insert-sec-template" data-i18n="labelSectionType">Snippet Template:</label>
+            <select id="insert-sec-template" class="text-control">
+              <option value="melody" data-i18n="insertSnippetMelody">Melody Template (Lead, 4/4)</option>
+              <option value="chords" data-i18n="insertSnippetChords">Chord Progression Template (Piano, 4/4)</option>
+              <option value="drums" data-i18n="insertSnippetDrums">Pop Drum Groove (Drums - Kick & Snare)</option>
+              <option value="bass" data-i18n="insertSnippetBass">Bass Root Notes Template (Bass)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="insert-sec-measures" data-i18n="labelInsertMeasureCount">Measure Count:</label>
+            <select id="insert-sec-measures" class="text-control">
+              <option value="4" selected>4 Measures</option>
+              <option value="8">8 Measures</option>
+              <option value="2">2 Measures</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button id="btn-confirm-insert-sec" class="btn btn-primary" data-i18n="btnConfirm">Confirm</button>
+          <button class="btn btn-close-modal" data-i18n="btnCancel">Cancel</button>
+        </div>
+      </dialog>
+
+      <!-- Humming to TMD Dialog (Spotify Basic Pitch) -->
+      <dialog id="hum-modal" class="modal modal-lg">
+        <div class="modal-header">
+          <div class="modal-title" data-i18n="humModalTitle">🎤 Hum to TMD Section (Spotify Basic Pitch)</div>
+          <button class="btn-close-modal">×</button>
+        </div>
+        <div class="modal-body">
+          <p class="modal-desc" data-i18n="humModalDesc">Hum or sing a melody into your microphone. Spotify Basic Pitch model will transcribe notes and quantize them into a clean TMD Jianpu section in real-time (entirely local processing, no audio uploaded).</p>
+          
+          <div style="display: flex; gap: 12px; align-items: center; margin: 16px 0;">
+            <button id="hum-btn-record" class="btn btn-primary" style="padding: 10px 20px; font-size: 14px;">
+              <span id="hum-record-icon">🔴</span> <span id="hum-record-text" data-i18n="humBtnRecord">Start Recording</span>
+            </button>
+            <div id="hum-status-indicator" style="font-size: 13px; color: var(--text-secondary);" data-i18n="humStatusIdle">Click the button above and hum your melody (2~8 measures recommended)...</div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-bottom: 16px;">
+            <div class="form-group">
+              <label for="hum-section-name" data-i18n="humSectionName">Section Name:</label>
+              <input type="text" id="hum-section-name" class="text-control" value="hummed" />
+            </div>
+            <div class="form-group">
+              <label for="hum-instrument" data-i18n="humInstrument">Instrument:</label>
+              <input type="text" id="hum-instrument" class="text-control" value="Vocal" />
+            </div>
+            <div class="form-group">
+              <label for="hum-key" data-i18n="humKey">Expected Key:</label>
+              <select id="hum-key" class="text-control">
+                <option value="AUTO" selected data-i18n="humKeyAuto">✨ Auto-Detect Key</option>
+                <option value="C">C</option>
+                <option value="D">D</option>
+                <option value="E">E</option>
+                <option value="F">F</option>
+                <option value="G">G</option>
+                <option value="A">A</option>
+                <option value="B">B</option>
+                <option value="F#">F# / Gb</option>
+                <option value="Bb">Bb / A#</option>
+                <option value="Eb">Eb / D#</option>
+                <option value="Ab">Ab / G#</option>
+                <option value="Db">Db / C#</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="hum-bpm" data-i18n="humBpm">Reference Tempo (BPM):</label>
+              <input type="number" id="hum-bpm" class="text-control" value="120" min="40" max="240" />
+            </div>
+            <div class="form-group">
+              <label for="hum-grid" data-i18n="humGrid">Time Grid:</label>
+              <select id="hum-grid" class="text-control">
+                <option value="8" data-i18n="humGrid8" selected>8th Notes (&lt;8*&gt;)</option>
+                <option value="4" data-i18n="humGrid4">Quarter Notes (&lt;4*&gt;)</option>
+                <option value="16" data-i18n="humGrid16">16th Notes (&lt;16*&gt;)</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; text-align: left; width: 100%;">
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <input type="checkbox" id="hum-snap-scale" checked style="cursor: pointer; width: 16px; height: 16px; margin: 0; flex-shrink: 0;" />
+              <label for="hum-snap-scale" data-i18n="humSnapScale" style="margin: 0; cursor: pointer; font-size: 13.5px; font-weight: normal; color: var(--text-primary); text-align: left; user-select: none;">Snap to Natural Diatonic Scale (eliminate microtonal glitches)</label>
+            </div>
+            <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <input type="checkbox" id="hum-enable-metronome" checked style="cursor: pointer; width: 16px; height: 16px; margin: 0; flex-shrink: 0;" />
+                <label for="hum-enable-metronome" data-i18n="humEnableMetronome" style="margin: 0; cursor: pointer; font-size: 13.5px; font-weight: normal; color: var(--text-primary); user-select: none;">Enable Metronome</label>
+              </div>
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <input type="checkbox" id="hum-enable-countin" checked style="cursor: pointer; width: 16px; height: 16px; margin: 0; flex-shrink: 0;" />
+                <label for="hum-enable-countin" data-i18n="humEnableCountIn" style="margin: 0; cursor: pointer; font-size: 13.5px; font-weight: normal; color: var(--text-primary); user-select: none;">4-Beat Count-in</label>
+              </div>
+              <div style="font-size: 12px; color: var(--accent-orange, #d29922); display: flex; align-items: center; gap: 4px;">
+                <span>🎧</span> <span data-i18n="humHeadphoneHint">Headphones recommended to avoid click bleed into mic</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="hum-result-code" data-i18n="humResultCodePreview">Transcribed TMD Section Preview:</label>
+            <textarea id="hum-result-code" class="text-control" rows="7" style="font-family: var(--font-mono); font-size: 13px; line-height: 1.5; white-space: pre;" data-i18n-placeholder="humPlaceholderResult" placeholder="Transcribed TMD code will appear here after recording..."></textarea>
+          </div>
+        </div>
+        <div class="modal-footer" style="display: flex; justify-content: space-between;">
+          <div>
+            <button id="hum-btn-play-preview" class="btn" style="display: none;">
+              <span>▶️</span> <span data-i18n="humBtnPlayPreview">Preview Result</span>
+            </button>
+          </div>
+          <div style="display: flex; gap: 8px;">
+            <button id="hum-btn-apply" class="btn btn-primary" data-i18n="humBtnApply" disabled>Insert Section into Editor</button>
+            <button class="btn btn-close-modal" data-i18n="humBtnClose">Close</button>
+          </div>
+        </div>
+      </dialog>
+
+      <!-- Music Braille Preview & Export Dialog -->
+      <dialog id="braille-preview-modal" class="modal modal-lg" role="dialog" aria-modal="true" aria-labelledby="braille-modal-title">
+        <div class="modal-header">
+          <div class="modal-title" id="braille-modal-title" data-i18n="brailleModalTitle">⠿ Music Braille Preview &amp; Export (1996 International Manual)</div>
+          <button id="btn-close-braille-modal" class="btn-close-modal" aria-label="Close">×</button>
+        </div>
+        <div class="modal-body">
+          <p class="modal-desc" data-i18n="brailleModalDesc">6-dot International Music Braille Code (1996 WBU Manual / BANA 2015) optimized for single-line refreshable Braille displays (.brl Unicode U+2800–U+28FF) and Braille embossers (.brf North American Braille ASCII).</p>
+
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-bottom: 14px;">
+            <div class="form-group">
+              <label for="braille-select-layout" data-i18n="brailleLabelLayout">Score Layout:</label>
+              <select id="braille-select-layout" class="text-control">
+                <option value="partByPart" selected data-i18n="brailleLayoutPartByPart">Part-by-Part (Single-Line Braille Display, Recommended)</option>
+                <option value="barOverBar" data-i18n="brailleLayoutBarOverBar">Bar-over-Bar (Parallel Multi-Track Score)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="braille-select-encoding" data-i18n="brailleLabelEncoding">Braille Encoding:</label>
+              <select id="braille-select-encoding" class="text-control">
+                <option value="unicode" selected data-i18n="brailleEncodingUnicode">Unicode 6-Dot Braille (.brl, U+2800–U+28FF)</option>
+                <option value="ascii" data-i18n="brailleEncodingAscii">North American Braille ASCII (.brf)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="braille-select-instrument" data-i18n="brailleLabelInstrument">Instrument Filter:</label>
+              <select id="braille-select-instrument" class="text-control">
+                <option value="" selected data-i18n="brailleAllInstruments">All Instruments</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-bottom: 14px;">
+            <label for="braille-output-textarea" data-i18n="brailleOutputLabel">Refreshable Braille Display Output (Screen-Reader Live Region):</label>
+            <textarea
+              id="braille-output-textarea"
+              class="text-control"
+              rows="6"
+              readonly
+              aria-live="polite"
+              aria-label="Music Braille Output"
+              style="font-family: 'Apple Braille', 'Segoe UI Symbol', 'DejaVu Sans', var(--font-mono); font-size: 16px; line-height: 1.65; letter-spacing: 0.04em; white-space: pre;"
+            ></textarea>
+          </div>
+
+          <div class="form-group">
+            <label data-i18n="brailleSightedTitle">Synchronized Sighted Measure-by-Measure Breakdown:</label>
+            <div
+              id="braille-sighted-container"
+              role="region"
+              aria-label="Sighted Measure-by-Measure Braille Breakdown"
+              style="max-height: 240px; overflow-y: auto; border: 1px solid var(--border-color); border-radius: 6px; padding: 10px; background: var(--bg-secondary);"
+            ></div>
+          </div>
+        </div>
+        <div class="modal-footer" style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button id="btn-braille-copy" class="btn">
+              <span class="btn-icon">📋</span> <span id="btn-braille-copy-text" data-i18n="brailleBtnCopy">Copy Braille</span>
+            </button>
+            <button id="btn-braille-download-brl" class="btn btn-primary">
+              <span class="btn-icon">📥</span> <span data-i18n="brailleBtnDownloadBrl">Download .brl (Unicode)</span>
+            </button>
+            <button id="btn-braille-download-brf" class="btn">
+              <span class="btn-icon">📄</span> <span data-i18n="brailleBtnDownloadBrf">Download .brf (ASCII)</span>
+            </button>
+          </div>
+          <div>
+            <button id="btn-dismiss-braille-modal" class="btn btn-close-modal" data-i18n="humBtnClose">Close</button>
+          </div>
+        </div>
+      </dialog>
+
+      <!-- Custom Editor Context Menu -->
+      <div id="editor-context-menu" class="context-menu" style="display: none;">
+        <div id="ctx-header-info" class="context-menu-header" style="display: none;"></div>
+        <button class="context-menu-item" id="ctx-format">
+          <span>🪄</span> <span id="ctx-format-label" data-i18n="toolFormatDocument">Format Document (Cmd/Ctrl+Shift+F)</span>
+        </button>
+        <button class="context-menu-item" id="ctx-comment">
+          <span>💬</span> <span id="ctx-comment-label" data-i18n="ctxComment">Toggle Comment (Cmd+/)</span>
+        </button>
+        <div class="context-menu-divider"></div>
+        <button class="context-menu-item" id="ctx-insert-section">
+          <span>➕</span> <span data-i18n="toolInsertSection">Insert Section Snippet...</span>
+        </button>
+        <button class="context-menu-item" id="ctx-hum-recording">
+          <span>🎤</span> <span data-i18n="toolHumToTmd">Hum to TMD Section (Basic Pitch)...</span>
+        </button>
+        <div class="context-menu-divider"></div>
+        <button class="context-menu-item" id="ctx-double-grid">
+          <span>⏩</span> <span data-i18n="toolDoubleGrid">Subdivide Grid (Double Grid: &lt;4*&gt; ➔ &lt;8*&gt;)</span>
+        </button>
+        <button class="context-menu-item" id="ctx-halve-grid">
+          <span>⏪</span> <span data-i18n="toolHalveGrid">Compress Grid (Halve Grid: &lt;8*&gt; ➔ &lt;4*&gt;)</span>
+        </button>
+        <button class="context-menu-item" id="ctx-optimize-grid">
+          <span>⚡</span> <span data-i18n="toolOptimizeGrid">Optimize Grid Resolution</span>
+        </button>
+        <button class="context-menu-item" id="ctx-transpose">
+          <span>🔄</span> <span id="ctx-transpose-label" data-i18n="toolTranspose">Transpose Score / Selection...</span>
+        </button>
+        <div class="context-menu-divider"></div>
+        <button class="context-menu-item" id="ctx-duplicate-track">
+          <span>👯</span> <span data-i18n="toolDuplicateTrack">Duplicate Track...</span>
+        </button>
+        <button class="context-menu-item" id="ctx-generate-harmony">
+          <span>🎶</span> <span data-i18n="toolGenerateHarmony">Generate Harmony (Parallel Intervals)...</span>
+        </button>
+        <button class="context-menu-item" id="ctx-extract-instrument">
+          <span>🎼</span> <span data-i18n="toolExtractInstrument">Extract Instrument...</span>
+        </button>
+        <div class="context-menu-divider"></div>
+        <button class="context-menu-item" id="ctx-rename-instrument">
+          <span>🏷️</span> <span data-i18n="toolRenameInstrument">Rename Instrument...</span>
+        </button>
+        <button class="context-menu-item" id="ctx-rename-section">
+          <span>📑</span> <span data-i18n="toolRenameSection">Rename Section...</span>
+        </button>
+      </div>
+
+    </div>
+
+    <script src="./webmcp.js"></script>
+  </body>
+</html>
