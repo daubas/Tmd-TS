@@ -1,0 +1,5562 @@
+{
+  "generatedAt": "2026-12-19T08:46:36.796Z",
+  "source": "Tmd-TS feat/guitar-mode (scores/worship/*.tmd)",
+  "count": 17,
+  "songs": [
+    {
+      "id": "01",
+      "title": "從祢雙手 Out Of My Hands",
+      "key": "C",
+      "timeSig": "4/4",
+      "bpm": 80,
+      "defaultCapo": 0,
+      "tags": [
+        "敬拜"
+      ],
+      "strumVerse": "↓  ·  ↓ ↑  · ↑ ↓ ↑",
+      "strumChorus": "↓  ·  ↓ ↑  ↓ ↑ ↓ ↑",
+      "notes": "",
+      "sourceFile": "scores/worship/01-從祢雙手.tmd",
+      "chords": [
+        "C",
+        "Am7",
+        "F",
+        "G",
+        "F/A",
+        "G/B",
+        "Dm7",
+        "C/E",
+        "G/F",
+        "Em7",
+        "Am",
+        "Csus",
+        "Gm"
+      ],
+      "sections": [
+        {
+          "label": "主歌",
+          "isChorus": false,
+          "lines": [
+            [
+              {
+                "chord": "C",
+                "text": "從祢雙手 "
+              },
+              {
+                "chord": "Am7",
+                "text": "流進我心 "
+              },
+              {
+                "chord": "F",
+                "text": "賞賜所 "
+              },
+              {
+                "chord": "G",
+                "text": "有福分 "
+              },
+              {
+                "chord": "C",
+                "text": ""
+              },
+              {
+                "chord": "F/A",
+                "text": ""
+              },
+              {
+                "chord": "G/B",
+                "text": ""
+              }
+            ],
+            [
+              {
+                "chord": "C",
+                "text": "因祢真愛 "
+              },
+              {
+                "chord": "Am7",
+                "text": "不再空虛 "
+              },
+              {
+                "chord": "F",
+                "text": "當我初 "
+              },
+              {
+                "chord": "G",
+                "text": "次相信"
+              }
+            ]
+          ]
+        },
+        {
+          "label": "end1",
+          "isChorus": false,
+          "lines": [
+            [
+              {
+                "chord": "",
+                "text": "| "
+              },
+              {
+                "chord": "C",
+                "text": " "
+              },
+              {
+                "chord": "F/A",
+                "text": " "
+              },
+              {
+                "chord": "G/B",
+                "text": " |"
+              }
+            ]
+          ]
+        },
+        {
+          "label": "主歌",
+          "isChorus": false,
+          "lines": [
+            [
+              {
+                "chord": "C",
+                "text": "從祢雙手 "
+              },
+              {
+                "chord": "Am7",
+                "text": "流進我心 "
+              },
+              {
+                "chord": "F",
+                "text": "天上優 "
+              },
+              {
+                "chord": "G",
+                "text": "美音韻 "
+              },
+              {
+                "chord": "C",
+                "text": ""
+              },
+              {
+                "chord": "F/A",
+                "text": ""
+              },
+              {
+                "chord": "G/B",
+                "text": ""
+              }
+            ],
+            [
+              {
+                "chord": "C",
+                "text": "泉水湧流 "
+              },
+              {
+                "chord": "Am7",
+                "text": "醫治破口 "
+              },
+              {
+                "chord": "F",
+                "text": "心中歡 "
+              },
+              {
+                "chord": "G",
+                "text": "喜唱吟"
+              }
+            ]
+          ]
+        },
+        {
+          "label": "end2",
+          "isChorus": false,
+          "lines": [
+            [
+              {
+                "chord": "C",
+                "text": ""
+              },
+              {
+                "chord": "Dm7",
+                "text": " "
+              },
+              {
+                "chord": "C/E",
+                "text": " 人"
+              }
+            ]
+          ]
+        },
+        {
+          "label": "副歌",
+          "isChorus": true,
+          "lines": [
+            [
+              {
+                "chord": "F",
+                "text": "心永 "
+              },
+              {
+                "chord": "G/F",
+                "text": "遠無法領悟 "
+              },
+              {
+                "chord": "Em7",
+                "text": " 何 "
+              },
+              {
+                "chord": "Am",
+                "text": "等慈愛憐憫 "
+              },
+              {
+                "chord": "Dm7",
+                "text": " 願 "
+              },
+              {
+                "chord": "G",
+                "text": "上十架手 "
+              },
+              {
+                "chord": "Csus",
+                "text": ""
+              },
+              {
+                "chord": "Gm",
+                "text": "留釘 "
+              },
+              {
+                "chord": "C",
+                "text": "痕如"
+              }
+            ],
+            [
+              {
+                "chord": "F",
+                "text": "今我 "
+              },
+              {
+                "chord": "G/F",
+                "text": "存活原因 "
+              },
+              {
+                "chord": "Em7",
+                "text": "只為服事 "
+              },
+              {
+                "chord": "Am7",
+                "text": "祢 "
+              },
+              {
+                "chord": "Dm7",
+                "text": " 耶 "
+              },
+              {
+                "chord": "G",
+                "text": "穌 "
+              },
+              {
+                "chord": "Csus",
+                "text": "我主 "
+              },
+              {
+                "chord": "C",
+                "text": ""
+              }
+            ],
+            [
+              {
+                "chord": "C",
+                "text": ""
+              }
+            ]
+          ]
+        },
+        {
+          "label": "尾聲",
+          "isChorus": false,
+          "lines": [
+            [
+              {
+                "chord": "C",
+                "text": "從我雙手 "
+              },
+              {
+                "chord": "Am7",
+                "text": "回報祢心"
+              }
+            ]
+          ]
+        },
+        {
+          "label": "副歌",
+          "isChorus": true,
+          "lines": [
+            [
+              {
+                "chord": "F",
+                "text": "心永 "
+              },
+              {
+                "chord": "G/F",
+                "text": "遠無法領悟 "
+              },
+              {
+                "chord": "Em7",
+                "text": " 何 "
+              },
+              {
+                "chord": "Am",
+                "text": "等慈愛憐憫 "
+              },
+              {
+                "chord": "Dm7",
+                "text": " 願 "
+              },
+              {
+                "chord": "G",
+                "text": "上十架手 "
+              },
+              {
+                "chord": "Csus",
+                "text": ""
+              },
+              {
+                "chord": "Gm",
+                "text": "留釘 "
+              },
+              {
+                "chord": "C",
+                "text": "痕如"
+              }
+            ],
+            [
+              {
+                "chord": "F",
+                "text": "今我 "
+              },
+              {
+                "chord": "G/F",
+                "text": "存活原因 "
+              },
+              {
+                "chord": "Em7",
+                "text": "只為服事 "
+              },
+              {
+                "chord": "Am7",
+                "text": "祢 "
+              },
+              {
+                "chord": "Dm7",
+                "text": " 耶 "
+              },
+              {
+                "chord": "G",
+                "text": "穌 "
+              },
+              {
+                "chord": "Csus",
+                "text": "我主 "
+              },
+              {
+                "chord": "C",
+                "text": ""
+              }
+            ],
+            [
+              {
+                "chord": "C",
+                "text": ""
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "title": "能不能",
+      "key": "G",
+      "timeSig": "4/4",
+      "bpm": 65,
+      "defaultCapo": 0,
+      "tags": [
+        "敬拜"
+      ],
+      "strumVerse": "↓  ·  ↓ ↑  · ↑ ↓ ↑",
+      "strumChorus": "↓  ·  ↓ ↑  ↓ ↑ ↓ ↑",
+      "notes": "",
+      "sourceFile": "scores/worship/02-能不能.tmd",
+      "chords": [
+        "C/G",
+        "G",
+        "D/G",
+        "Em",
+        "Bm",
+        "C",
+        "Am",
+        "D",
+        "D/C",
+        "C/D"
+      ],
+      "sections": [
+        {
+          "label": "主歌",
+          "isChorus": false,
+          "lines": [
+            [
+              {
+                "chord": "C/G",
+                "text": " 我屬於祢 "
+              },
+              {
+                "chord": "G",
+                "text": " 祢是我 "
+              },
+              {
+                "chord": "C/G",
+                "text": "永遠的福分只想 "
+              },
+              {
+                "chord": "D/G",
+                "text": "日夜在祢殿中獻上"
+              }
+            ],
+            [
+              {
+                "chord": "G",
+                "text": "敬拜定睛 "
+              },
+              {
+                "chord": "Em",
+                "text": "在祢的榮美世上 "
+              },
+              {
+                "chord": "Bm",
+                "text": "一切變暗淡除祢以 "
+              },
+              {
+                "chord": "C",
+                "text": " 外我還 "
+              },
+              {
+                "chord": "Am",
+                "text": "能有誰"
+              }
+            ]
+          ]
+        },
+        {
+          "label": "lead",
+          "isChorus": false,
+          "lines": [
+            [
+              {
+                "chord": "D",
+                "text": " 能不"
+              }
+            ]
+          ]
+        },
+        {
+          "label": "副歌",
+          "isChorus": true,
+          "lines": [
+            [
+              {
+                "chord": "G",
+                "text": "能就讓我留在 "
+              },
+              {
+                "chord": "D",
+                "text": "祢的同在裡能不 "
+              },
+              {
+                "chord": "Em",
+                "text": "能賜我力量讓 "
+              },
+              {
+                "chord": "Bm",
+                "text": "我更多愛祢我"
+              }
+            ],
+            [
+              {
+                "chord": "C",
+                "text": "哪都不想 "
+              },
+              {
+                "chord": "D/C",
+                "text": "去只想 "
+              },
+              {
+                "chord": "Bm",
+                "text": "日夜在祢 "
+              },
+              {
+                "chord": "Em",
+                "text": "殿中獻上敬 "
+              },
+              {
+                "chord": "C",
+                "text": "拜全心全 "
+              },
+              {
+                "chord": "C/D",
+                "text": "意來愛 "
+              },
+              {
+                "chord": "G",
+                "text": "祢"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "title": "榮耀神羔羊",
+      "key": "C",
+      "timeSig": "4/4",
+      "bpm": 80,
+      "defaultCapo": 0,
+      "tags": [
+        "敬拜"
+      ],
+      "strumVerse": "↓  ·  ↓ ↑  · ↑ ↓ ↑",
+      "strumChorus": "↓  ·  ↓ ↑  ↓ ↑ ↓ ↑",
+      "notes": "",
+      "sourceFile": "scores/worship/03-榮耀神羔羊.tmd",
+      "chords": [
+        "C",
+        "G/B",
+        "F/A",
+        "Dm",
+        "Gsus",
+        "G",
+        "Dm7",
+        "G7",
+        "Fmaj7",
+        "G/F",
+        "Em7",
+        "Am7",
+        "Bb/C",
+        "C7",
+        "Bb/D",
+        "C7/E"
+      ],
+      "sections": [
+        {
+          "label": "主歌",
+          "isChorus": false,
+          "lines": [
+            [
+              {
+                "chord": "C",
+                "text": "榮耀 "
+              },
+              {
+                "chord": "G/B",
+                "text": "榮耀 "
+              },
+              {
+                "chord": "F/A",
+                "text": "榮耀 "
+              },
+              {
+                "chord": "Dm",
+                "text": "神羔 "
+              },
+              {
+                "chord": "Gsus",
+                "text": ""
+              },
+              {
+                "chord": "G",
+                "text": "羊"
+              }
+            ],
+            [
+              {
+                "chord": "C",
+                "text": "榮耀 "
+              },
+              {
+                "chord": "G/B",
+                "text": "榮耀 "
+              },
+              {
+                "chord": "Dm7",
+                "text": "榮耀 "
+              },
+              {
+                "chord": "G7",
+                "text": "神羔 "
+              },
+              {
+                "chord": "C",
+                "text": "羊惟有祂"
+              }
+            ]
+          ]
+        },
+        {
+          "label": "副歌",
+          "isChorus": true,
+          "lines": [
+            [
+              {
+                "chord": "Fmaj7",
+                "text": "是榮 "
+              },
+              {
+                "chord": "G/F",
+                "text": "耀尊 "
+              },
+              {
+                "chord": "Em7",
+                "text": "貴配得讚 "
+              },
+              {
+                "chord": "Am7",
+                "text": "美在 "
+              },
+              {
+                "chord": "Dm7",
+                "text": "寶座 "
+              },
+              {
+                "chord": "G7",
+                "text": "上的 "
+              },
+              {
+                "chord": "Bb/C",
+                "text": "真 "
+              },
+              {
+                "chord": "C7",
+                "text": "神 "
+              },
+              {
+                "chord": "Bb/D",
+                "text": "羔 "
+              },
+              {
+                "chord": "C7/E",
+                "text": "羊來"
+              }
+            ],
+            [
+              {
+                "chord": "Fmaj7",
+                "text": "敬拜 "
+              },
+              {
+                "chord": "G/F",
+                "text": "祂高 "
+              },
+              {
+                "chord": "Em7",
+                "text": "聲齊來頌 "
+              },
+              {
+                "chord": "Am7",
+                "text": "揚在 "
+              },
+              {
+                "chord": "Dm7",
+                "text": "寶座 "
+              },
+              {
+                "chord": "G",
+                "text": "上的羔 "
+              },
+              {
+                "chord": "C",
+                "text": "羊"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "title": "聖靈請你來（充滿在這地）",
+      "key": "G",
+      "timeSig": "4/4",
+      "bpm": 68,
+      "defaultCapo": 0,
+      "tags": [
+        "敬拜"
+      ],
+      "strumVerse": "↓  ·  ↓ ↑  · ↑ ↓ ↑",
+      "strumChorus": "↓  ·  ↓ ↑  ↓ ↑ ↓ ↑",
+      "notes": "",
+      "sourceFile": "scores/worship/04-聖靈請你來.tmd",
+      "chords": [
+        "G",
+        "C/G",
+        "Am7",
+        "C/D",
+        "B7",
+        "Cmaj7",
+        "A/C#",
+        "Dsus",
+        "D",
+        "Em",
+        "F#m7-5",
+        "F7-5",
+        "Em7",
+        "Bm7",
+        "C",
+        "G7"
+      ],
+      "sections": [
+        {
+          "label": "主歌",
+          "isChorus": false,
+          "lines": [
+            [
+              {
+                "chord": "G",
+                "text": " 聖靈請你 "
+              },
+              {
+                "chord": "C/G",
+                "text": " 來 "
+              },
+              {
+                "chord": "Am7",
+                "text": " 充滿 "
+              },
+              {
+                "chord": "C/D",
+                "text": "在這 "
+              },
+              {
+                "chord": "G",
+                "text": " "
+              },
+              {
+                "chord": "C/G",
+                "text": "地"
+              }
+            ],
+            [
+              {
+                "chord": "G",
+                "text": " 我渴 "
+              },
+              {
+                "chord": "B7",
+                "text": "望更 "
+              },
+              {
+                "chord": "Cmaj7",
+                "text": "認識你 "
+              },
+              {
+                "chord": "A/C#",
+                "text": " 更深的經 "
+              },
+              {
+                "chord": "Dsus",
+                "text": ""
+              },
+              {
+                "chord": "D",
+                "text": "歷"
+              }
+            ],
+            [
+              {
+                "chord": "G",
+                "text": " 聖靈 "
+              },
+              {
+                "chord": "Em",
+                "text": "請你 "
+              },
+              {
+                "chord": "Am7",
+                "text": " 來 "
+              },
+              {
+                "chord": "F#m7-5",
+                "text": " 改變 "
+              },
+              {
+                "chord": "F7-5",
+                "text": "我心 "
+              },
+              {
+                "chord": "Em7",
+                "text": "意"
+              }
+            ],
+            [
+              {
+                "chord": "Cmaj7",
+                "text": " 開我眼睛 "
+              },
+              {
+                "chord": "Bm7",
+                "text": " 開我 "
+              },
+              {
+                "chord": "Em7",
+                "text": "耳讓 "
+              },
+              {
+                "chord": "Am7",
+                "text": "我更多 "
+              },
+              {
+                "chord": "C/D",
+                "text": "認識祢 "
+              },
+              {
+                "chord": "G",
+                "text": " 我呼求"
+              }
+            ]
+          ]
+        },
+        {
+          "label": "副歌",
+          "isChorus": true,
+          "lines": [
+            [
+              {
+                "chord": "C",
+                "text": "聖潔 "
+              },
+              {
+                "chord": "Bm7",
+                "text": "聖 "
+              },
+              {
+                "chord": "Em7",
+                "text": "潔 "
+              },
+              {
+                "chord": "Am7",
+                "text": "聖潔 "
+              },
+              {
+                "chord": "C/D",
+                "text": "歸我 "
+              },
+              {
+                "chord": "G",
+                "text": "主 "
+              },
+              {
+                "chord": "G7",
+                "text": "我尊崇祢"
+              }
+            ],
+            [
+              {
+                "chord": "C",
+                "text": "榮耀 "
+              },
+              {
+                "chord": "Bm7",
+                "text": "榮 "
+              },
+              {
+                "chord": "Em7",
+                "text": "耀 "
+              },
+              {
+                "chord": "Am7",
+                "text": "榮耀 "
+              },
+              {
+                "chord": "C/D",
+                "text": "歸我 "
+              },
+              {
+                "chord": "G",
+                "text": "主"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "title": "Happy Day",
+      "key": "A",
+      "timeSig": "4/4",
+      "bpm": 132,
+      "defaultCapo": 0,
+      "tags": [
+        "敬拜"
+      ],
+      "strumVerse": "↓  ·  ↓ ↑  · ↑ ↓ ↑",
+      "strumChorus": "↓  ·  ↓ ↑  ↓ ↑ ↓ ↑",
+      "notes": "",
+      "sourceFile": "scores/worship/05-Happy day.tmd",
+      "chords": [
+        "A",
+        "D",
+        "F#m7",
+        "E",
+        "A/C#",
+        "C#m"
+      ],
+      "sections": [
+        {
+          "label": "前奏",
+          "isChorus": false,
+          "lines": [
+            [
+              {
+                "chord": "",
+                "text": "| "
+              },
+              {
+                "chord": "A",
+                "text": " | "
+              },
+              {
+                "chord": "D",
+                "text": " | "
+              },
+              {
+                "chord": "F#m7",
+                "text": " | "
+              },
+              {
+                "chord": "E",
+                "text": " |"
+              }
+            ],
+            [
+              {
+                "chord": "",
+                "text": "| "
+              },
+              {
+                "chord": "A/C#",
+                "text": " | "
+              },
+              {
+                "chord": "D",
+                "text": " | "
+              },
+              {
+                "chord": "F#m7",
+                "text": " | "
+              },
+              {
+                "chord": "E",
+                "text": " |"
+              }
+            ]
+          ]
+        },
+        {
+          "label": "主歌 1",
+          "isChorus": false,
+          "lines": [
+            [
+              {
+                "chord": "A",
+                "text": " 在最偉大的 "
+              },
+              {
+                "chord": "A",
+                "text": "那一天 "
+              },
+              {
+                "chord": "D",
+                "text": " 從死亡中祢 "
+              },
+              {
+                "chord": "D",
+                "text": " 拯救了我"
+              }
+            ],
+            [
+              {
+                "chord": "F#m7",
+                "text": " 來歡呼 "
+              },
+              {
+                "chord": "F#m7",
+                "text": "耶穌祂活著 "
+              },
+              {
+                "chord": "D",
+                "text": " "
+              },
+              {
+                "chord": "D",
+                "text": ""
+              }
+            ],
+            [
+              {
+                "chord": "A",
+                "text": " 空十字架和空 "
+              },
+              {
+                "chord": "A",
+                "text": " 墳墓 "
+              },
+              {
+                "chord": "D",
+                "text": " 勝過死亡永 "
+              },
+              {
+                "chord": "D",
+                "text": " 活的生命"
+              }
+            ],
+            [
+              {
+                "chord": "F#m7",
+                "text": " 來歡呼 "
+              },
+              {
+                "chord": "F#m7",
+                "text": "耶穌祂活著 "
+              },
+              {
+                "chord": "D",
+                "text": " "
+              },
+              {
+                "chord": "D",
+                "text": " 祂活著"
+              }
+            ],
+            [
+              {
+                "chord": "E",
+                "text": " "
+              },
+              {
+                "chord": "E",
+                "text": ""
+              }
+            ]
+          ]
+        },
+        {
+          "label": "副歌",
+          "isChorus": true,
+          "lines": [
+            [
+              {
+                "chord": "A",
+                "text": "Oh Hap- py Day "
+              },
+              {
+                "chord": "D",
+                "text": " Hap- py Day "
+              },
+              {
+                "chord": "F#m7",
+                "text": " 祢 "
+              },
+              {
+                "chord": "E",
+                "text": "洗淨我的罪"
+              }
+            ],
+            [
+              {
+                "chord": "A",
+                "text": "Oh Hap- py Day "
+              },
+              {
+                "chord": "D",
+                "text": " Hap- py Day "
+              },
+              {
+                "chord": "F#m7",
+                "text": " 生命 "
+              },
+              {
+                "chord": "E",
+                "text": " 完全改變"
+              }
+            ],
+            [
+              {
+                "chord": "A",
+                "text": " "
+              },
+              {
+                "chord": "D",
+                "text": " "
+              },
+              {
+                "chord": "F#m7",
+                "text": " 永遠 "
+              },
+              {
+                "chord": "E",
+                "text": " 不再一樣"
+              }
+            ],
+            [
+              {
+                "chord": "A/C#",
+                "text": " "
+              },
+              {
+                "chord": "D",
+                "text": " "
+              },
+              {
+                "chord": "F#m7",
+                "text": " "
+              },
+              {
+                "chord": "E",
+                "text": ""
+              }
+            ]
+          ]
+        },
+        {
+          "label": "主歌 2",
+          "isChorus": false,
+          "lines": [
+            [
+              {
+                "chord": "A",
+                "text": " 當我站在祢 "
+              },
+              {
+                "chord": "A",
+                "text": " 面前 "
+              },
+              {
+                "chord": "D",
+                "text": " 我終於 "
+              },
+              {
+                "chord": "D",
+                "text": "完全得自由"
+              }
+            ],
+            [
+              {
+                "chord": "F#m7",
+                "text": " 我屬祢 "
+              },
+              {
+                "chord": "F#m7",
+                "text": "耶穌祢屬我 "
+              },
+              {
+                "chord": "D",
+                "text": " "
+              },
+              {
+                "chord": "D",
+                "text": ""
+              }
+            ],
+            [
+              {
+                "chord": "A",
+                "text": " 止不住平安 "
+              },
+              {
+                "chord": "A",
+                "text": " 喜樂 "
+              },
+              {
+                "chord": "D",
+                "text": " 在世上 "
+              },
+              {
+                "chord": "D",
+                "text": "痛苦將過去"
+              }
+            ],
+            [
+              {
+                "chord": "F#m7",
+                "text": " 來歡呼 "
+              },
+              {
+                "chord": "F#m7",
+                "text": "耶穌祂活著 "
+              },
+              {
+                "chord": "D",
+                "text": " "
+              },
+              {
+                "chord": "D",
+                "text": " 祂活著"
+              }
+            ],
+            [
+              {
+                "chord": "E",
+                "text": " "
+              },
+              {
+                "chord": "E",
+                "text": ""
+              }
+            ]
+          ]
+        },
+        {
+          "label": "副歌",
+          "isChorus": true,
+          "lines": [
+            [
+              {
+                "chord": "A",
+                "text": "Oh Hap- py Day "
+              },
+              {
+                "chord": "D",
+                "text": " Hap- py Day "
+              },
+              {
+                "chord": "F#m7",
+                "text": " 祢 "
+              },
+              {
+                "chord": "E",
+                "text": "洗淨我的罪"
+              }
+            ],
+            [
+              {
+                "chord": "A",
+                "text": "Oh Hap- py Day "
+              },
+              {
+                "chord": "D",
+                "text": " Hap- py Day "
+              },
+              {
+                "chord": "F#m7",
+                "text": " 生命 "
+              },
+              {
+                "chord": "E",
+                "text": " 完全改變"
+              }
+            ],
+            [
+              {
+                "chord": "A",
+                "text": " "
+              },
+              {
+                "chord": "D",
+                "text": " "
+              },
+              {
+                "chord": "F#m7",
+                "text": " 永遠 "
+              },
+              {
+                "chord": "E",
+                "text": " 不再一樣"
+              }
+            ],
+            [
+              {
+                "chord": "A/C#",
+                "text": " "
+              },
+              {
+                "chord": "D",
+                "text": " "
+              },
+              {
+                "chord": "F#m7",
+                "text": " "
+              },
+              {
+                "chord": "E",
+                "text": ""
+              }
+            ]
+          ]
+        },
+        {
+          "label": "橋段",
+          "isChorus": false,
+          "lines": [
+            [
+              {
+                "chord": "F#m7",
+                "text": "喔 "
+              },
+              {
+                "chord": "F#m7",
+                "text": " 何等奇妙恩 "
+              },
+              {
+                "chord": "C#m",
+                "text": "典 "
+              },
+              {
+                "chord": "C#m",
+                "text": " 何等榮耀作"
+              }
+            ],
+            [
+              {
+                "chord": "D",
+                "text": "為 "
+              },
+              {
+                "chord": "D",
+                "text": " "
+              },
+              {
+                "chord": "A",
+                "text": "主 "
+              },
+              {
+                "chord": "E",
+                "text": "祢拯救我 "
+              },
+              {
+                "chord": "E",
+                "text": ""
+              }
+            ],
+            [
+              {
+                "chord": "F#m7",
+                "text": "喔 "
+              },
+              {
+                "chord": "F#m7",
+                "text": " 何等奇妙恩 "
+              },
+              {
+                "chord": "C#m",
+                "text": "典 "
+              },
+              {
+                "chord": "C#m",
+                "text": " 何等榮耀聖"
+              }
+            ],
+            [
+              {
+                "chord": "D",
+                "text": "明 "
+              },
+              {
+                "chord": "D",
+                "text": " 耶 "
+              },
+              {
+                "chord": "E",
+                "text": "穌 "
+              },
+              {
+                "chord": "E",
+                "text": ""
+              }
+            ]
+          ]
+        },
+        {
+          "label": "副歌",
+          "isChorus": true,
+          "lines": [
+            [
+              {
+                "chord": "A",
+                "text": "Oh Hap- py Day "
+              },
+              {
+                "chord": "D",
+                "text": " Hap- py Day "
+              },
+              {
+                "chord": "F#m7",
+                "text": " 祢 "
+              },
+              {
+                "chord": "E",
+                "text": "洗淨我的罪"
+              }
+            ],
+            [
+              {
+                "chord": "A",
+                "text": "Oh Hap- py Day "
+              },
+              {
+                "chord": "D",
+                "text": " Hap- py Day "
+              },
+              {
+                "chord": "F#m7",
+                "text": " 生命 "
+              },
+              {
+                "chord": "E",
+                "text": " 完全改變"
+              }
+            ],
+            [
+              {
+                "chord": "A",
+                "text": " "
+              },
+              {
+                "chord": "D",
+                "text": " "
+              },
+              {
+                "chord": "F#m7",
+                "text": " 永遠 "
+              },
+              {
+                "chord": "E",
+                "text": " 不再一樣"
+              }
+            ],
+            [
+              {
+                "chord": "A/C#",
+                "text": " "
+              },
+              {
+                "chord": "D",
+                "text": " "
+              },
+              {
+                "chord": "F#m7",
+                "text": " "
+              },
+              {
+                "chord": "E",
+                "text": ""
+              }
+            ]
+          ]
+        },
+        {
+          "label": "橋段",
+          "isChorus": false,
+          "lines": [
+            [
+              {
+                "chord": "F#m7",
+                "text": "喔 "
+              },
+              {
+                "chord": "F#m7",
+                "text": " 何等奇妙恩 "
+              },
+              {
+                "chord": "C#m",
+                "text": "典 "
+              },
+              {
+                "chord": "C#m",
+                "text": " 何等榮耀作"
+              }
+            ],
+            [
+              {
+                "chord": "D",
+                "text": "為 "
+              },
+              {
+                "chord": "D",
+                "text": " "
+              },
+              {
+                "chord": "A",
+                "text": "主 "
+              },
+              {
+                "chord": "E",
+                "text": "祢拯救我 "
+              },
+              {
+                "chord": "E",
+                "text": ""
+              }
+            ],
+            [
+              {
+                "chord": "F#m7",
+                "text": "喔 "
+              },
+              {
+                "chord": "F#m7",
+                "text": " 何等奇妙恩 "
+              },
+              {
+                "chord": "C#m",
+                "text": "典 "
+              },
+              {
+                "chord": "C#m",
+                "text": " 何等榮耀聖"
+              }
+            ],
+            [
+              {
+                "chord": "D",
+                "text": "明 "
+              },
+              {
+                "chord": "D",
+                "text": " 耶 "
+              },
+              {
+                "chord": "E",
+                "text": "穌 "
+              },
+              {
+                "chord": "E",
+                "text": ""
+              }
+            ]
+          ]
+        },
+        {
+          "label": "副歌",
+          "isChorus": true,
+          "lines": [
+            [
+              {
+                "chord": "A",
+                "text": "Oh Hap- py Day "
+              },
+              {
+                "chord": "D",
+                "text": " Hap- py Day "
+              },
+              {
+                "chord": "F#m7",
+                "text": " 祢 "
+              },
+              {
+                "chord": "E",
+                "text": "洗淨我的罪"
+              }
+            ],
+            [
+              {
+                "chord": "A",
+                "text": "Oh Hap- py Day "
+              },
+              {
+                "chord": "D",
+                "text": " Hap- py Day "
+              },
+              {
+                "chord": "F#m7",
+                "text": " 生命 "
+              },
+              {
+                "chord": "E",
+                "text": " 完全改變"
+              }
+            ],
+            [
+              {
+                "chord": "A",
+                "text": " "
+              },
+              {
+                "chord": "D",
+                "text": " "
+              },
+              {
+                "chord": "F#m7",
+                "text": " 永遠 "
+              },
+              {
+                "chord": "E",
+                "text": " 不再一樣"
+              }
+            ],
+            [
+              {
+                "chord": "A/C#",
+                "text": " "
+              },
+              {
+                "chord": "D",
+                "text": " "
+              },
+              {
+                "chord": "F#m7",
+                "text": " "
+              },
+              {
+                "chord": "E",
+                "text": ""
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "title": "當我進入祂的門（祂使我喜樂）",
+      "key": "F",
+      "timeSig": "4/4",
+      "bpm": 110,
+      "defaultCapo": 5,
+      "tags": [
+        "敬拜"
+      ],
+      "strumVerse": "↓  ·  ↓ ↑  · ↑ ↓ ↑",
+      "strumChorus": "↓  ·  ↓ ↑  ↓ ↑ ↓ ↑",
+      "notes": "",
+      "sourceFile": "scores/worship/06-當我進入他的門.tmd",
+      "chords": [
+        "F",
+        "Bb",
+        "Dm7",
+        "Eb",
+        "C",
+        "Am",
+        "Gm7",
+        "Am7",
+        "Gm"
+      ],
+      "sections": [
+        {
+          "label": "主歌",
+          "isChorus": false,
+          "lines": [
+            [
+              {
+                "chord": "F",
+                "text": " 當我 "
+              },
+              {
+                "chord": "F",
+                "text": "進入祂的 "
+              },
+              {
+                "chord": "Bb",
+                "text": "門我的 "
+              },
+              {
+                "chord": "F",
+                "text": "心要稱謝 "
+              },
+              {
+                "chord": "Bb",
+                "text": "祂我要 "
+              },
+              {
+                "chord": "F",
+                "text": "進入祂的 "
+              },
+              {
+                "chord": "Dm7",
+                "text": "院讚"
+              }
+            ],
+            [
+              {
+                "chord": "Eb",
+                "text": "美 "
+              },
+              {
+                "chord": "C",
+                "text": "因為 "
+              },
+              {
+                "chord": "F",
+                "text": "這是耶和華所定 "
+              },
+              {
+                "chord": "Am",
+                "text": "的日 "
+              },
+              {
+                "chord": "Dm7",
+                "text": "子我 "
+              },
+              {
+                "chord": "Gm7",
+                "text": "要歡欣因 "
+              },
+              {
+                "chord": "C",
+                "text": "祂使我喜"
+              }
+            ],
+            [
+              {
+                "chord": "F",
+                "text": "樂"
+              }
+            ]
+          ]
+        },
+        {
+          "label": "副歌",
+          "isChorus": true,
+          "lines": [
+            [
+              {
+                "chord": "F",
+                "text": "祂使我喜 "
+              },
+              {
+                "chord": "Bb",
+                "text": "樂 "
+              },
+              {
+                "chord": "Am7",
+                "text": "祂使我喜 "
+              },
+              {
+                "chord": "Dm7",
+                "text": "樂我 "
+              },
+              {
+                "chord": "Gm7",
+                "text": "要歡欣因 "
+              },
+              {
+                "chord": "C",
+                "text": "祂使我喜 "
+              },
+              {
+                "chord": "F",
+                "text": "樂 "
+              },
+              {
+                "chord": "Gm",
+                "text": " "
+              },
+              {
+                "chord": "Am",
+                "text": ""
+              }
+            ],
+            [
+              {
+                "chord": "F",
+                "text": "祂使我喜 "
+              },
+              {
+                "chord": "Bb",
+                "text": "樂 "
+              },
+              {
+                "chord": "Am7",
+                "text": "祂使我喜 "
+              },
+              {
+                "chord": "Dm7",
+                "text": "樂我 "
+              },
+              {
+                "chord": "Gm7",
+                "text": "要歡欣因 "
+              },
+              {
+                "chord": "C",
+                "text": "祂使我喜 "
+              },
+              {
+                "chord": "F",
+                "text": "樂"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "title": "興起的時刻 We Arise Today",
+      "key": "E",
+      "timeSig": "4/4",
+      "bpm": 132,
+      "defaultCapo": 0,
+      "tags": [
+        "敬拜"
+      ],
+      "strumVerse": "↓  ·  ↓ ↑  · ↑ ↓ ↑",
+      "strumChorus": "↓  ·  ↓ ↑  ↓ ↑ ↓ ↑",
+      "notes": "",
+      "sourceFile": "scores/worship/07-興起的時刻.tmd",
+      "chords": [
+        "E",
+        "A",
+        "B",
+        "C#m",
+        "A/E"
+      ],
+      "sections": [
+        {
+          "label": "前奏",
+          "isChorus": false,
+          "lines": [
+            [
+              {
+                "chord": "E",
+                "text": " 這是興"
+              }
+            ]
+          ]
+        },
+        {
+          "label": "主歌",
+          "isChorus": false,
+          "lines": [
+            [
+              {
+                "chord": "A",
+                "text": " 起的時刻 "
+              },
+              {
+                "chord": "B",
+                "text": " 你已從 "
+              },
+              {
+                "chord": "C#m",
+                "text": " 死裡復活 "
+              },
+              {
+                "chord": "C#m",
+                "text": " 我們同"
+              }
+            ],
+            [
+              {
+                "chord": "A",
+                "text": " 心來高舉 "
+              },
+              {
+                "chord": "B",
+                "text": " 祢聖名 "
+              },
+              {
+                "chord": "C#m",
+                "text": ""
+              }
+            ]
+          ]
+        },
+        {
+          "label": "turn",
+          "isChorus": false,
+          "lines": [
+            [
+              {
+                "chord": "C#m",
+                "text": " 被擄的"
+              }
+            ]
+          ]
+        },
+        {
+          "label": "主歌",
+          "isChorus": false,
+          "lines": [
+            [
+              {
+                "chord": "A",
+                "text": " 已經歸回 "
+              },
+              {
+                "chord": "B",
+                "text": " 身分已 "
+              },
+              {
+                "chord": "C#m",
+                "text": " 全然恢復 "
+              },
+              {
+                "chord": "C#m",
+                "text": " 建造教"
+              }
+            ],
+            [
+              {
+                "chord": "A",
+                "text": " 會的榮耀 "
+              },
+              {
+                "chord": "B",
+                "text": " 在此刻 "
+              },
+              {
+                "chord": "C#m",
+                "text": ""
+              }
+            ]
+          ]
+        },
+        {
+          "label": "pre",
+          "isChorus": false,
+          "lines": [
+            [
+              {
+                "chord": "A",
+                "text": " "
+              },
+              {
+                "chord": "A",
+                "text": " "
+              },
+              {
+                "chord": "A",
+                "text": "萬口都要承認 "
+              },
+              {
+                "chord": "B",
+                "text": ""
+              }
+            ],
+            [
+              {
+                "chord": "B",
+                "text": "祢是唯一君王 "
+              },
+              {
+                "chord": "C#m",
+                "text": " "
+              },
+              {
+                "chord": "C#m",
+                "text": "必要震動萬國 "
+              },
+              {
+                "chord": "B",
+                "text": ""
+              }
+            ],
+            [
+              {
+                "chord": "B",
+                "text": " 超越"
+              }
+            ]
+          ]
+        },
+        {
+          "label": "副歌",
+          "isChorus": true,
+          "lines": [
+            [
+              {
+                "chord": "A",
+                "text": " 一切 "
+              },
+              {
+                "chord": "A",
+                "text": " 勝過 "
+              },
+              {
+                "chord": "C#m",
+                "text": " 一切"
+              }
+            ]
+          ]
+        },
+        {
+          "label": "first",
+          "isChorus": false,
+          "lines": [
+            [
+              {
+                "chord": "C#m",
+                "text": " 祢的榮 "
+              },
+              {
+                "chord": "A/E",
+                "text": " 耀充滿全 "
+              },
+              {
+                "chord": "E",
+                "text": " 地祢的國 "
+              },
+              {
+                "chord": "B",
+                "text": " 度完全降"
+              }
+            ],
+            [
+              {
+                "chord": "B",
+                "text": " 臨超越"
+              }
+            ]
+          ]
+        },
+        {
+          "label": "副歌",
+          "isChorus": true,
+          "lines": [
+            [
+              {
+                "chord": "A",
+                "text": " 一切 "
+              },
+              {
+                "chord": "A",
+                "text": " 勝過 "
+              },
+              {
+                "chord": "C#m",
+                "text": " 一切"
+              }
+            ]
+          ]
+        },
+        {
+          "label": "second",
+          "isChorus": false,
+          "lines": [
+            [
+              {
+                "chord": "C#m",
+                "text": " 當剛 "
+              },
+              {
+                "chord": "A/E",
+                "text": " 強壯膽興 "
+              },
+              {
+                "chord": "E",
+                "text": " 起神教會 "
+              },
+              {
+                "chord": "B",
+                "text": ""
+              }
+            ],
+            [
+              {
+                "chord": "A",
+                "text": "We a- rise to- day "
+              },
+              {
+                "chord": "A",
+                "text": ""
+              }
+            ]
+          ]
+        },
+        {
+          "label": "前奏",
+          "isChorus": false,
+          "lines": [
+            [
+              {
+                "chord": "E",
+                "text": " 凡是流"
+              }
+            ]
+          ]
+        },
+        {
+          "label": "主歌",
+          "isChorus": false,
+          "lines": [
+            [
+              {
+                "chord": "A",
+                "text": " 淚撒種的 "
+              },
+              {
+                "chord": "B",
+                "text": " 必要歡 "
+              },
+              {
+                "chord": "C#m",
+                "text": " 呼來收割 "
+              },
+              {
+                "chord": "C#m",
+                "text": " 我們滿"
+              }
+            ],
+            [
+              {
+                "chord": "A",
+                "text": " 心的喜樂 "
+              },
+              {
+                "chord": "B",
+                "text": " 因為祢 "
+              },
+              {
+                "chord": "C#m",
+                "text": ""
+              }
+            ]
+          ]
+        },
+        {
+          "label": "turn",
+          "isChorus": false,
+          "lines": [
+            [
+              {
+                "chord": "C#m",
+                "text": " 教會就"
+              }
+            ]
+          ]
+        },
+        {
+          "label": "主歌",
+          "isChorus": false,
+          "lines": [
+            [
+              {
+                "chord": "A",
+                "text": " 是我的家 "
+              },
+              {
+                "chord": "B",
+                "text": " 你的應 "
+              },
+              {
+                "chord": "C#m",
+                "text": " 許在這裡 "
+              },
+              {
+                "chord": "C#m",
+                "text": " 我們要"
+              }
+            ],
+            [
+              {
+                "chord": "A",
+                "text": " 不斷見證 "
+              },
+              {
+                "chord": "B",
+                "text": " 祢榮耀 "
+              },
+              {
+                "chord": "C#m",
+                "text": ""
+              }
+            ]
+          ]
+        },
+        {
+          "label": "pre",
+          "isChorus": false,
+          "lines": [
+            [
+              {
+                "chord": "A",
+                "text": " "
+              },
+              {
+                "chord": "A",
+                "text": " "
+              },
+              {
+                "chord": "A",
+                "text": "萬口都要承認 "
+              },
+              {
+                "chord": "B",
+                "text": ""
+              }
+            ],
+            [
+              {
+                "chord": "B",
+                "text": "祢是唯一君王 "
+              },
+              {
+                "chord": "C#m",
+                "text": " "
+              },
+              {
+                "chord": "C#m",
+                "text": "必要震動萬國 "
+              },
+              {
+                "chord": "B",
+                "text": ""
+              }
+            ],
+            [
+              {
+                "chord": "B",
+                "text": " 超越"
+              }
+            ]
+          ]
+        },
+        {
+          "label": "副歌",
+          "isChorus": true,
+          "lines": [
+            [
+              {
+                "chord": "A",
+                "text": " 一切 "
+              },
+              {
+                "chord": "A",
+                "text": " 勝過 "
+              },
+              {
+                "chord": "C#m",
+                "text": " 一切"
+              }
+            ]
+          ]
+        },
+        {
+          "label": "first",
+          "isChorus": false,
+          "lines": [
+            [
+              {
+                "chord": "C#m",
+                "text": " 祢的榮 "
+              },
+              {
+                "chord": "A/E",
+                "text": " 耀充滿全 "
+              },
+              {
+                "chord": "E",
+                "text": " 地祢的國 "
+              },
+              {
+                "chord": "B",
+                "text": " 度完全降"
+              }
+            ],
+            [
+              {
+                "chord": "B",
+                "text": " 臨超越"
+              }
+            ]
+          ]
+        },
+        {
+          "label": "副歌",
+          "isChorus": true,
+          "lines": [
+            [
+              {
+                "chord": "A",
+                "text": " 一切 "
+              },
+              {
+                "chord": "A",
+                "text": " 勝過 "
+              },
+              {
+                "chord": "C#m",
+                "text": " 一切"
+              }
+            ]
+          ]
+        },
+        {
+          "label": "second",
+          "isChorus": false,
+          "lines": [
+            [
+              {
+                "chord": "C#m",
+                "text": " 當剛 "
+              },
+              {
+                "chord": "A/E",
+                "text": " 強壯膽興 "
+              },
+              {
+                "chord": "E",
+                "text": " 起神教會 "
+              },
+              {
+                "chord": "B",
+                "text": ""
+              }
+            ],
+            [
+              {
+                "chord": "A",
+                "text": "We a- rise to- day "
+              },
+              {
+                "chord": "A",
+                "text": ""
+              }
+            ]
+          ]
+        },
+        {
+          "label": "橋段",
+          "isChorus": false,
+          "lines": [
+            [
+              {
+                "chord": "A",
+                "text": "末後的榮耀必要 "
+              },
+              {
+                "chord": "A",
+                "text": "大過先前的榮耀 "
+              },
+              {
+                "chord": "E",
+                "text": " "
+              },
+              {
+                "chord": "E",
+                "text": ""
+              }
+            ],
+            [
+              {
+                "chord": "C#m",
+                "text": "末後的榮耀必要 "
+              },
+              {
+                "chord": "C#m",
+                "text": "大過先前的榮耀 "
+              },
+              {
+                "chord": "B",
+                "text": " "
+              },
+              {
+                "chord": "B",
+                "text": ""
+              }
+            ]
+          ]
+        },
+        {
+          "label": "副歌",
+          "isChorus": true,
+          "lines": [
+            [
+              {
+                "chord": "A",
+                "text": " 一切 "
+              },
+              {
+                "chord": "A",
+                "text": " 勝過 "
+              },
+              {
+                "chord": "C#m",
+                "text": " 一切"
+              }
+            ]
+          ]
+        },
+        {
+          "label": "first",
+          "isChorus": false,
+          "lines": [
+            [
+              {
+                "chord": "C#m",
+                "text": " 祢的榮 "
+              },
+              {
+                "chord": "A/E",
+                "text": " 耀充滿全 "
+              },
+              {
+                "chord": "E",
+                "text": " 地祢的國 "
+              },
+              {
+                "chord": "B",
+                "text": " 度完全降"
+              }
+            ],
+            [
+              {
+                "chord": "B",
+                "text": " 臨超越"
+              }
+            ]
+          ]
+        },
+        {
+          "label": "副歌",
+          "isChorus": true,
+          "lines": [
+            [
+              {
+                "chord": "A",
+                "text": " 一切 "
+              },
+              {
+                "chord": "A",
+                "text": " 勝過 "
+              },
+              {
+                "chord": "C#m",
+                "text": " 一切"
+              }
+            ]
+          ]
+        },
+        {
+          "label": "second",
+          "isChorus": false,
+          "lines": [
+            [
+              {
+                "chord": "C#m",
+                "text": " 當剛 "
+              },
+              {
+                "chord": "A/E",
+                "text": " 強壯膽興 "
+              },
+              {
+                "chord": "E",
+                "text": " 起神教會 "
+              },
+              {
+                "chord": "B",
+                "text": ""
+              }
+            ],
+            [
+              {
+                "chord": "A",
+                "text": "We a- rise to- day "
+              },
+              {
+                "chord": "A",
+                "text": ""
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "title": "來高聲唱（G調）",
+      "key": "G",
+      "timeSig": "4/4",
+      "bpm": 100,
+      "defaultCapo": 0,
+      "tags": [
+        "敬拜"
+      ],
+      "strumVerse": "↓  ·  ↓ ↑  · ↑ ↓ ↑",
+      "strumChorus": "↓  ·  ↓ ↑  ↓ ↑ ↓ ↑",
+      "notes": "",
+      "sourceFile": "scores/worship/08-來高聲唱.tmd",
+      "chords": [
+        "G",
+        "Am",
+        "C/D",
+        "D",
+        "F/G",
+        "C",
+        "D/C",
+        "Bm",
+        "Em",
+        "Bm7",
+        "E",
+        "G/B"
+      ],
+      "sections": [
+        {
+          "label": "verseA",
+          "isChorus": false,
+          "lines": [
+            [
+              {
+                "chord": "G",
+                "text": " 來高聲唱 "
+              },
+              {
+                "chord": "G",
+                "text": " "
+              },
+              {
+                "chord": "G",
+                "text": " 來高聲唱 "
+              },
+              {
+                "chord": "Am",
+                "text": ""
+              }
+            ],
+            [
+              {
+                "chord": "Am",
+                "text": " 讓我 "
+              },
+              {
+                "chord": "C/D",
+                "text": "們來讚美"
+              }
+            ]
+          ]
+        },
+        {
+          "label": "end1",
+          "isChorus": false,
+          "lines": [
+            [
+              {
+                "chord": "D",
+                "text": "尊崇大君王 "
+              },
+              {
+                "chord": "G",
+                "text": ""
+              }
+            ]
+          ]
+        },
+        {
+          "label": "verseA",
+          "isChorus": false,
+          "lines": [
+            [
+              {
+                "chord": "G",
+                "text": " 來高聲唱 "
+              },
+              {
+                "chord": "G",
+                "text": " "
+              },
+              {
+                "chord": "G",
+                "text": " 來高聲唱 "
+              },
+              {
+                "chord": "Am",
+                "text": ""
+              }
+            ],
+            [
+              {
+                "chord": "Am",
+                "text": " 讓我 "
+              },
+              {
+                "chord": "C/D",
+                "text": "們來讚美"
+              }
+            ]
+          ]
+        },
+        {
+          "label": "end2",
+          "isChorus": false,
+          "lines": [
+            [
+              {
+                "chord": "D",
+                "text": "尊崇大君 "
+              },
+              {
+                "chord": "G",
+                "text": "王"
+              }
+            ]
+          ]
+        },
+        {
+          "label": "副歌",
+          "isChorus": true,
+          "lines": [
+            [
+              {
+                "chord": "F/G",
+                "text": " 唯有祂 "
+              },
+              {
+                "chord": "C",
+                "text": "配得讚 "
+              },
+              {
+                "chord": "D/C",
+                "text": "美因祂是 "
+              },
+              {
+                "chord": "Bm",
+                "text": "主"
+              }
+            ],
+            [
+              {
+                "chord": "Em",
+                "text": " 昔 "
+              },
+              {
+                "chord": "Am",
+                "text": "在今 "
+              },
+              {
+                "chord": "D",
+                "text": "在快來君 "
+              },
+              {
+                "chord": "G",
+                "text": "王"
+              }
+            ],
+            [
+              {
+                "chord": "F/G",
+                "text": " 萬膝 "
+              },
+              {
+                "chord": "C",
+                "text": "要跪 "
+              },
+              {
+                "chord": "D/C",
+                "text": "拜萬口 "
+              },
+              {
+                "chord": "Bm7",
+                "text": "要承"
+              }
+            ],
+            [
+              {
+                "chord": "E",
+                "text": "認祂是 "
+              },
+              {
+                "chord": "Am",
+                "text": "主 "
+              },
+              {
+                "chord": "G/B",
+                "text": "耶 "
+              },
+              {
+                "chord": "C",
+                "text": "穌祂是 "
+              },
+              {
+                "chord": "Am",
+                "text": "主 "
+              },
+              {
+                "chord": "G/B",
+                "text": "耶"
+              }
+            ],
+            [
+              {
+                "chord": "C",
+                "text": "穌祂是 "
+              },
+              {
+                "chord": "Am",
+                "text": "主 "
+              },
+              {
+                "chord": "G/B",
+                "text": "耶 "
+              },
+              {
+                "chord": "C",
+                "text": "穌 "
+              },
+              {
+                "chord": "C/D",
+                "text": "基 "
+              },
+              {
+                "chord": "G",
+                "text": "督"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "09",
+      "title": "每當我瞻仰祢",
+      "key": "Bb",
+      "timeSig": "4/4",
+      "bpm": 72,
+      "defaultCapo": 3,
+      "tags": [
+        "敬拜"
+      ],
+      "strumVerse": "↓  ·  ↓ ↑  · ↑ ↓ ↑",
+      "strumChorus": "↓  ·  ↓ ↑  ↓ ↑ ↓ ↑",
+      "notes": "",
+      "sourceFile": "scores/worship/09-每當我瞻仰祢.tmd",
+      "chords": [
+        "Bb",
+        "Eb",
+        "Cm",
+        "F7",
+        "Ebmaj7",
+        "F",
+        "Dm7",
+        "Gm",
+        "Bbmaj7",
+        "Cm7"
+      ],
+      "sections": [
+        {
+          "label": "主歌",
+          "isChorus": false,
+          "lines": [
+            [
+              {
+                "chord": "",
+                "text": "每當 "
+              },
+              {
+                "chord": "Bb",
+                "text": "我瞻仰祢至聖 "
+              },
+              {
+                "chord": "Eb",
+                "text": "榮 "
+              },
+              {
+                "chord": "Cm",
+                "text": "面每當 "
+              },
+              {
+                "chord": "Bb",
+                "text": "我在愛中仰望"
+              }
+            ],
+            [
+              {
+                "chord": "Eb",
+                "text": "祢在祢 "
+              },
+              {
+                "chord": "Bb",
+                "text": "榮耀光中所有 "
+              },
+              {
+                "chord": "Cm",
+                "text": "一切都失去光 "
+              },
+              {
+                "chord": "Cm",
+                "text": ""
+              },
+              {
+                "chord": "F7",
+                "text": "彩"
+              }
+            ],
+            [
+              {
+                "chord": "F7",
+                "text": " 何等 "
+              },
+              {
+                "chord": "Bb",
+                "text": "喜樂當我進入祢 "
+              },
+              {
+                "chord": "Eb",
+                "text": "心 "
+              },
+              {
+                "chord": "Cm",
+                "text": "意我全 "
+              },
+              {
+                "chord": "Bb",
+                "text": "心成全祢愛的寶"
+              }
+            ],
+            [
+              {
+                "chord": "Eb",
+                "text": "座在祢 "
+              },
+              {
+                "chord": "Bb",
+                "text": "榮耀光中所有 "
+              },
+              {
+                "chord": "Cm",
+                "text": "一切都失去光 "
+              },
+              {
+                "chord": "Cm",
+                "text": ""
+              },
+              {
+                "chord": "F7",
+                "text": "彩"
+              }
+            ],
+            [
+              {
+                "chord": "F7",
+                "text": " 我敬拜"
+              }
+            ]
+          ]
+        },
+        {
+          "label": "副歌",
+          "isChorus": true,
+          "lines": [
+            [
+              {
+                "chord": "Ebmaj7",
+                "text": ""
+              },
+              {
+                "chord": "F",
+                "text": "祢 "
+              },
+              {
+                "chord": "Dm7",
+                "text": " "
+              },
+              {
+                "chord": "Gm",
+                "text": "我敬拜 "
+              },
+              {
+                "chord": "Cm",
+                "text": ""
+              },
+              {
+                "chord": "F7",
+                "text": "祢 "
+              },
+              {
+                "chord": "Bbmaj7",
+                "text": " 我"
+              }
+            ],
+            [
+              {
+                "chord": "Cm",
+                "text": "一生活著 "
+              },
+              {
+                "chord": "F7",
+                "text": " 為要敬拜 "
+              },
+              {
+                "chord": "Bbmaj7",
+                "text": "祢 "
+              },
+              {
+                "chord": "Cm7",
+                "text": " "
+              },
+              {
+                "chord": "Dm7",
+                "text": "我敬拜"
+              }
+            ],
+            [
+              {
+                "chord": "Ebmaj7",
+                "text": ""
+              },
+              {
+                "chord": "F",
+                "text": "祢 "
+              },
+              {
+                "chord": "Dm7",
+                "text": " "
+              },
+              {
+                "chord": "Gm",
+                "text": "我敬拜 "
+              },
+              {
+                "chord": "Cm",
+                "text": ""
+              },
+              {
+                "chord": "F7",
+                "text": "祢 "
+              },
+              {
+                "chord": "Bbmaj7",
+                "text": " 我"
+              }
+            ],
+            [
+              {
+                "chord": "Cm",
+                "text": "一生活著 "
+              },
+              {
+                "chord": "F7",
+                "text": " 為要敬拜 "
+              },
+              {
+                "chord": "Bb",
+                "text": "祢 "
+              },
+              {
+                "chord": "Bb",
+                "text": ""
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "title": "我的燈需要油",
+      "key": "D",
+      "timeSig": "4/4",
+      "bpm": 110,
+      "defaultCapo": 0,
+      "tags": [
+        "敬拜"
+      ],
+      "strumVerse": "↓  ·  ↓ ↑  · ↑ ↓ ↑",
+      "strumChorus": "↓  ·  ↓ ↑  ↓ ↑ ↓ ↑",
+      "notes": "",
+      "sourceFile": "scores/worship/10-我的燈需要油.tmd",
+      "chords": [
+        "D",
+        "G",
+        "A7",
+        "Em"
+      ],
+      "sections": [
+        {
+          "label": "主歌",
+          "isChorus": false,
+          "lines": [
+            [
+              {
+                "chord": "",
+                "text": "我的 "
+              },
+              {
+                "chord": "D",
+                "text": "燈需要 "
+              },
+              {
+                "chord": "D",
+                "text": "油求主常 "
+              },
+              {
+                "chord": "G",
+                "text": "賜下"
+              }
+            ],
+            [
+              {
+                "chord": "G",
+                "text": " 使我 "
+              },
+              {
+                "chord": "D",
+                "text": "燈永遠 "
+              },
+              {
+                "chord": "D",
+                "text": "放亮 "
+              },
+              {
+                "chord": "A7",
+                "text": "光"
+              }
+            ],
+            [
+              {
+                "chord": "A7",
+                "text": " 我的 "
+              },
+              {
+                "chord": "D",
+                "text": "燈需要 "
+              },
+              {
+                "chord": "D",
+                "text": "油求主常 "
+              },
+              {
+                "chord": "G",
+                "text": "賜下"
+              }
+            ],
+            [
+              {
+                "chord": "G",
+                "text": " 使我 "
+              },
+              {
+                "chord": "D",
+                "text": "燈發光到 "
+              },
+              {
+                "chord": "A7",
+                "text": "主作 "
+              },
+              {
+                "chord": "D",
+                "text": "王"
+              }
+            ],
+            [
+              {
+                "chord": "D",
+                "text": ""
+              }
+            ]
+          ]
+        },
+        {
+          "label": "副歌",
+          "isChorus": true,
+          "lines": [
+            [
+              {
+                "chord": "D",
+                "text": "唱和 "
+              },
+              {
+                "chord": "D",
+                "text": "散那 "
+              },
+              {
+                "chord": "G",
+                "text": "唱和 "
+              },
+              {
+                "chord": "Em",
+                "text": "散那"
+              }
+            ],
+            [
+              {
+                "chord": "A7",
+                "text": "唱和 "
+              },
+              {
+                "chord": "A7",
+                "text": "散那賀萬 "
+              },
+              {
+                "chord": "D",
+                "text": "王之 "
+              },
+              {
+                "chord": "D",
+                "text": "王"
+              }
+            ],
+            [
+              {
+                "chord": "D",
+                "text": "唱和 "
+              },
+              {
+                "chord": "D",
+                "text": "散那 "
+              },
+              {
+                "chord": "G",
+                "text": "唱和 "
+              },
+              {
+                "chord": "Em",
+                "text": "散那"
+              }
+            ],
+            [
+              {
+                "chord": "A7",
+                "text": "唱和 "
+              },
+              {
+                "chord": "A7",
+                "text": "散那賀我 "
+              },
+              {
+                "chord": "D",
+                "text": "王 "
+              },
+              {
+                "chord": "D",
+                "text": ""
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "13",
+      "title": "讓神兒子的愛圍繞你",
+      "key": "D",
+      "timeSig": "2/4",
+      "bpm": 72,
+      "defaultCapo": 0,
+      "tags": [
+        "敬拜"
+      ],
+      "strumVerse": "↓  ·  ↓ ↑  · ↑ ↓ ↑",
+      "strumChorus": "↓  ·  ↓ ↑  ↓ ↑ ↓ ↑",
+      "notes": "",
+      "sourceFile": "scores/worship/13-讓神兒子的愛圍繞你.tmd",
+      "chords": [
+        "D",
+        "G",
+        "A",
+        "F#m",
+        "Bm"
+      ],
+      "sections": [
+        {
+          "label": "主歌",
+          "isChorus": false,
+          "lines": [
+            [
+              {
+                "chord": "D",
+                "text": " 讓神的 "
+              },
+              {
+                "chord": "G",
+                "text": "兒子以祂 "
+              },
+              {
+                "chord": "A",
+                "text": "聖靈和祂 "
+              },
+              {
+                "chord": "F#m",
+                "text": "愛來圍繞"
+              }
+            ],
+            [
+              {
+                "chord": "Bm",
+                "text": "你讓祂 "
+              },
+              {
+                "chord": "G",
+                "text": "充滿你心 "
+              },
+              {
+                "chord": "A",
+                "text": "使你靈滿 "
+              },
+              {
+                "chord": "D",
+                "text": "足"
+              }
+            ],
+            [
+              {
+                "chord": "D",
+                "text": " 讓祂擔 "
+              },
+              {
+                "chord": "G",
+                "text": "負你一切 "
+              },
+              {
+                "chord": "A",
+                "text": "掛慮賞賜 "
+              },
+              {
+                "chord": "F#m",
+                "text": "平安的聖"
+              }
+            ],
+            [
+              {
+                "chord": "Bm",
+                "text": "靈降臨 "
+              },
+              {
+                "chord": "G",
+                "text": "在你生命 "
+              },
+              {
+                "chord": "A",
+                "text": "中使你完 "
+              },
+              {
+                "chord": "D",
+                "text": "全"
+              }
+            ],
+            [
+              {
+                "chord": "D",
+                "text": ""
+              }
+            ]
+          ]
+        },
+        {
+          "label": "副歌",
+          "isChorus": true,
+          "lines": [
+            [
+              {
+                "chord": "G",
+                "text": "耶 "
+              },
+              {
+                "chord": "A",
+                "text": "穌主 "
+              },
+              {
+                "chord": "F#m",
+                "text": "耶 "
+              },
+              {
+                "chord": "Bm",
+                "text": "穌"
+              }
+            ],
+            [
+              {
+                "chord": "G",
+                "text": "求充 "
+              },
+              {
+                "chord": "A",
+                "text": "滿我 "
+              },
+              {
+                "chord": "D",
+                "text": "們 "
+              },
+              {
+                "chord": "D",
+                "text": ""
+              }
+            ],
+            [
+              {
+                "chord": "G",
+                "text": "耶 "
+              },
+              {
+                "chord": "A",
+                "text": "穌主 "
+              },
+              {
+                "chord": "F#m",
+                "text": "耶 "
+              },
+              {
+                "chord": "Bm",
+                "text": "穌"
+              }
+            ],
+            [
+              {
+                "chord": "G",
+                "text": "求充 "
+              },
+              {
+                "chord": "A",
+                "text": "滿我 "
+              },
+              {
+                "chord": "D",
+                "text": "們"
+              }
+            ]
+          ]
+        },
+        {
+          "label": "主歌",
+          "isChorus": false,
+          "lines": [
+            [
+              {
+                "chord": "D",
+                "text": " 哦揚聲 "
+              },
+              {
+                "chord": "G",
+                "text": "歡呼歌唱 "
+              },
+              {
+                "chord": "A",
+                "text": "讚美讓你 "
+              },
+              {
+                "chord": "F#m",
+                "text": "心充滿喜"
+              }
+            ],
+            [
+              {
+                "chord": "Bm",
+                "text": "樂舉起 "
+              },
+              {
+                "chord": "G",
+                "text": "雙手甘願 "
+              },
+              {
+                "chord": "A",
+                "text": "順服祂的 "
+              },
+              {
+                "chord": "D",
+                "text": "名"
+              }
+            ],
+            [
+              {
+                "chord": "D",
+                "text": " 將你的 "
+              },
+              {
+                "chord": "G",
+                "text": "憂傷破碎 "
+              },
+              {
+                "chord": "A",
+                "text": "心靈痛苦 "
+              },
+              {
+                "chord": "F#m",
+                "text": "歲月交給"
+              }
+            ],
+            [
+              {
+                "chord": "Bm",
+                "text": "祂你將 "
+              },
+              {
+                "chord": "G",
+                "text": "靠著祂的 "
+              },
+              {
+                "chord": "A",
+                "text": "名進入永 "
+              },
+              {
+                "chord": "D",
+                "text": "生"
+              }
+            ],
+            [
+              {
+                "chord": "D",
+                "text": ""
+              }
+            ]
+          ]
+        },
+        {
+          "label": "副歌",
+          "isChorus": true,
+          "lines": [
+            [
+              {
+                "chord": "G",
+                "text": "耶 "
+              },
+              {
+                "chord": "A",
+                "text": "穌主 "
+              },
+              {
+                "chord": "F#m",
+                "text": "耶 "
+              },
+              {
+                "chord": "Bm",
+                "text": "穌"
+              }
+            ],
+            [
+              {
+                "chord": "G",
+                "text": "求充 "
+              },
+              {
+                "chord": "A",
+                "text": "滿我 "
+              },
+              {
+                "chord": "D",
+                "text": "們 "
+              },
+              {
+                "chord": "D",
+                "text": ""
+              }
+            ],
+            [
+              {
+                "chord": "G",
+                "text": "耶 "
+              },
+              {
+                "chord": "A",
+                "text": "穌主 "
+              },
+              {
+                "chord": "F#m",
+                "text": "耶 "
+              },
+              {
+                "chord": "Bm",
+                "text": "穌"
+              }
+            ],
+            [
+              {
+                "chord": "G",
+                "text": "求充 "
+              },
+              {
+                "chord": "A",
+                "text": "滿我 "
+              },
+              {
+                "chord": "D",
+                "text": "們"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "17",
+      "title": "祢愛永不變",
+      "key": "G",
+      "timeSig": "4/4",
+      "bpm": 66,
+      "defaultCapo": 0,
+      "tags": [
+        "敬拜"
+      ],
+      "strumVerse": "↓  ·  ↓ ↑  · ↑ ↓ ↑",
+      "strumChorus": "↓  ·  ↓ ↑  ↓ ↑ ↓ ↑",
+      "notes": "",
+      "sourceFile": "scores/worship/17-祢愛永不變.tmd",
+      "chords": [
+        "G",
+        "Bm7",
+        "Em",
+        "D",
+        "C",
+        "Em7",
+        "Am",
+        "Dm",
+        "Bm"
+      ],
+      "sections": [
+        {
+          "label": "主歌 1",
+          "isChorus": false,
+          "lines": [
+            [
+              {
+                "chord": "G",
+                "text": "祢流出寶血 "
+              },
+              {
+                "chord": "Bm7",
+                "text": "洗淨我污穢 "
+              },
+              {
+                "chord": "Em",
+                "text": "將我的生命贖 "
+              },
+              {
+                "chord": "D",
+                "text": "回祢"
+              }
+            ],
+            [
+              {
+                "chord": "C",
+                "text": "為了我的罪 "
+              },
+              {
+                "chord": "Bm7",
+                "text": "犧牲永不 "
+              },
+              {
+                "chord": "Em7",
+                "text": "悔 "
+              },
+              {
+                "chord": "Am",
+                "text": "顯明祢極大恩 "
+              },
+              {
+                "chord": "D",
+                "text": "惠"
+              }
+            ]
+          ]
+        },
+        {
+          "label": "主歌 2",
+          "isChorus": false,
+          "lines": [
+            [
+              {
+                "chord": "G",
+                "text": "我深深體會 "
+              },
+              {
+                "chord": "Bm7",
+                "text": "祢愛的寶貴 "
+              },
+              {
+                "chord": "Em",
+                "text": "獻上自己永追 "
+              },
+              {
+                "chord": "Dm",
+                "text": ""
+              },
+              {
+                "chord": "G",
+                "text": "隨或"
+              }
+            ],
+            [
+              {
+                "chord": "C",
+                "text": "傷心或氣餒或 "
+              },
+              {
+                "chord": "Bm",
+                "text": "生離或死 "
+              },
+              {
+                "chord": "Em",
+                "text": "別願 "
+              },
+              {
+                "chord": "Am",
+                "text": "剛強壯膽 "
+              },
+              {
+                "chord": "D",
+                "text": "永遠不後 "
+              },
+              {
+                "chord": "G",
+                "text": "退哦"
+              }
+            ]
+          ]
+        },
+        {
+          "label": "副歌",
+          "isChorus": true,
+          "lines": [
+            [
+              {
+                "chord": "G",
+                "text": "祢愛永不變從 "
+              },
+              {
+                "chord": "Bm",
+                "text": "今直到永遠 "
+              },
+              {
+                "chord": "Em",
+                "text": "深深澆灌我心 "
+              },
+              {
+                "chord": "Dm",
+                "text": ""
+              },
+              {
+                "chord": "G",
+                "text": "田或"
+              }
+            ],
+            [
+              {
+                "chord": "C",
+                "text": "天旋或地轉經 "
+              },
+              {
+                "chord": "Bm",
+                "text": "滄海歷桑 "
+              },
+              {
+                "chord": "Em",
+                "text": "田都 "
+              },
+              {
+                "chord": "Am",
+                "text": "不能叫我 "
+              },
+              {
+                "chord": "D",
+                "text": "與祢愛隔 "
+              },
+              {
+                "chord": "G",
+                "text": "絕"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "20",
+      "title": "每一天我需要祢 I Need You",
+      "key": "C",
+      "timeSig": "4/4",
+      "bpm": 66,
+      "defaultCapo": 0,
+      "tags": [
+        "敬拜"
+      ],
+      "strumVerse": "↓  ·  ↓ ↑  · ↑ ↓ ↑",
+      "strumChorus": "↓  ·  ↓ ↑  ↓ ↑ ↓ ↑",
+      "notes": "",
+      "sourceFile": "scores/worship/20-每一天我需要祢.tmd",
+      "chords": [
+        "C",
+        "G/B",
+        "Am",
+        "F",
+        "G",
+        "Dm",
+        "F/G",
+        "C/G",
+        "C/E"
+      ],
+      "sections": [
+        {
+          "label": "前奏",
+          "isChorus": false,
+          "lines": [
+            [
+              {
+                "chord": "",
+                "text": "| "
+              },
+              {
+                "chord": "C",
+                "text": " "
+              },
+              {
+                "chord": "G/B",
+                "text": " | "
+              },
+              {
+                "chord": "Am",
+                "text": " | "
+              },
+              {
+                "chord": "F",
+                "text": " | "
+              },
+              {
+                "chord": "G",
+                "text": " |"
+              }
+            ],
+            [
+              {
+                "chord": "",
+                "text": "| "
+              },
+              {
+                "chord": "C",
+                "text": " "
+              },
+              {
+                "chord": "G/B",
+                "text": " | "
+              },
+              {
+                "chord": "Am",
+                "text": " | "
+              },
+              {
+                "chord": "F",
+                "text": " | "
+              },
+              {
+                "chord": "G",
+                "text": " |"
+              }
+            ]
+          ]
+        },
+        {
+          "label": "主歌",
+          "isChorus": false,
+          "lines": [
+            [
+              {
+                "chord": "C",
+                "text": " 讓我坦 "
+              },
+              {
+                "chord": "G/B",
+                "text": "然無懼來 "
+              },
+              {
+                "chord": "Am",
+                "text": "到施恩座前 "
+              },
+              {
+                "chord": "F",
+                "text": " 用心靈 "
+              },
+              {
+                "chord": "Dm",
+                "text": "誠實尋求 "
+              },
+              {
+                "chord": "G",
+                "text": "祢"
+              }
+            ],
+            [
+              {
+                "chord": "C",
+                "text": " 親愛的 "
+              },
+              {
+                "chord": "G/B",
+                "text": "天父我何 "
+              },
+              {
+                "chord": "Am",
+                "text": "等地需要祢需要更多 "
+              },
+              {
+                "chord": "Dm",
+                "text": " 祢的同 "
+              },
+              {
+                "chord": "F/G",
+                "text": "在在我生 "
+              },
+              {
+                "chord": "C",
+                "text": "命"
+              }
+            ]
+          ]
+        },
+        {
+          "label": "pre",
+          "isChorus": false,
+          "lines": [
+            [
+              {
+                "chord": "C",
+                "text": "每 "
+              },
+              {
+                "chord": "G/B",
+                "text": "一 "
+              },
+              {
+                "chord": "Am",
+                "text": "天 "
+              },
+              {
+                "chord": "C/G",
+                "text": "我需要祢 "
+              },
+              {
+                "chord": "F",
+                "text": " 祢 "
+              },
+              {
+                "chord": "G",
+                "text": "話語如甘 "
+              },
+              {
+                "chord": "C",
+                "text": ""
+              },
+              {
+                "chord": "F/G",
+                "text": ""
+              },
+              {
+                "chord": "G",
+                "text": "霖"
+              }
+            ],
+            [
+              {
+                "chord": "C",
+                "text": "每 "
+              },
+              {
+                "chord": "G/B",
+                "text": "時 "
+              },
+              {
+                "chord": "Am",
+                "text": "刻 "
+              },
+              {
+                "chord": "C/G",
+                "text": "我需要祢 "
+              },
+              {
+                "chord": "F",
+                "text": " 聖 "
+              },
+              {
+                "chord": "G",
+                "text": "靈如雨降 "
+              },
+              {
+                "chord": "C",
+                "text": ""
+              },
+              {
+                "chord": "F/G",
+                "text": "臨"
+              }
+            ]
+          ]
+        },
+        {
+          "label": "副歌",
+          "isChorus": true,
+          "lines": [
+            [
+              {
+                "chord": "C",
+                "text": ""
+              },
+              {
+                "chord": "G/B",
+                "text": "這是我的禱 "
+              },
+              {
+                "chord": "Am",
+                "text": ""
+              },
+              {
+                "chord": "C/G",
+                "text": "告願我生 "
+              },
+              {
+                "chord": "F",
+                "text": "命單 "
+              },
+              {
+                "chord": "C/E",
+                "text": "單歸榮 "
+              },
+              {
+                "chord": "Dm",
+                "text": "耀給祢耶 "
+              },
+              {
+                "chord": "G",
+                "text": "穌"
+              }
+            ],
+            [
+              {
+                "chord": "C",
+                "text": ""
+              },
+              {
+                "chord": "G/B",
+                "text": "這是我的呼 "
+              },
+              {
+                "chord": "Am",
+                "text": ""
+              },
+              {
+                "chord": "C/G",
+                "text": "求每天都 "
+              },
+              {
+                "chord": "F",
+                "text": "更愛 "
+              },
+              {
+                "chord": "C/E",
+                "text": "祢永不 "
+              },
+              {
+                "chord": "Dm",
+                "text": "失去起初 "
+              },
+              {
+                "chord": "G",
+                "text": "愛祢的"
+              }
+            ],
+            [
+              {
+                "chord": "C",
+                "text": "心"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "21",
+      "title": "耶和華祝福滿滿",
+      "key": "C",
+      "timeSig": "4/4",
+      "bpm": 68,
+      "defaultCapo": 0,
+      "tags": [
+        "敬拜"
+      ],
+      "strumVerse": "↓  ·  ↓ ↑  · ↑ ↓ ↑",
+      "strumChorus": "↓  ·  ↓ ↑  ↓ ↑ ↓ ↑",
+      "notes": "",
+      "sourceFile": "scores/worship/21-耶和華祝福滿滿.tmd",
+      "chords": [
+        "C",
+        "Am",
+        "Dm",
+        "G",
+        "Em",
+        "F",
+        "G7"
+      ],
+      "sections": [
+        {
+          "label": "主歌",
+          "isChorus": false,
+          "lines": [
+            [
+              {
+                "chord": "C",
+                "text": "田中的 "
+              },
+              {
+                "chord": "Am",
+                "text": "白鷺鷥 "
+              },
+              {
+                "chord": "Dm",
+                "text": "無欠缺什 "
+              },
+              {
+                "chord": "G",
+                "text": "麼 "
+              },
+              {
+                "chord": "C",
+                "text": "山頂的 "
+              },
+              {
+                "chord": "Am",
+                "text": "百合花 "
+              },
+              {
+                "chord": "Dm",
+                "text": "春天現香 "
+              },
+              {
+                "chord": "G",
+                "text": "味總是"
+              }
+            ],
+            [
+              {
+                "chord": "Am",
+                "text": "全能的上 "
+              },
+              {
+                "chord": "Em",
+                "text": "帝每日 "
+              },
+              {
+                "chord": "F",
+                "text": "賞賜真福 "
+              },
+              {
+                "chord": "C",
+                "text": "氣使地 "
+              },
+              {
+                "chord": "Em",
+                "text": "上發芽 "
+              },
+              {
+                "chord": "Am",
+                "text": "結實顯出 "
+              },
+              {
+                "chord": "Dm",
+                "text": "愛疼 "
+              },
+              {
+                "chord": "G7",
+                "text": "的根"
+              }
+            ],
+            [
+              {
+                "chord": "C",
+                "text": "據耶和"
+              }
+            ]
+          ]
+        },
+        {
+          "label": "副歌",
+          "isChorus": true,
+          "lines": [
+            [
+              {
+                "chord": "C",
+                "text": "華祝福滿滿就 "
+              },
+              {
+                "chord": "Em",
+                "text": "像海邊土沙恩典 "
+              },
+              {
+                "chord": "F",
+                "text": "慈愛直 "
+              },
+              {
+                "chord": "G",
+                "text": "到萬世 "
+              },
+              {
+                "chord": "C",
+                "text": "代我要"
+              }
+            ],
+            [
+              {
+                "chord": "C",
+                "text": "舉手敬拜祂用 "
+              },
+              {
+                "chord": "Em",
+                "text": "歡喜的歌聲讚美 "
+              },
+              {
+                "chord": "F",
+                "text": "稱頌祂 "
+              },
+              {
+                "chord": "G7",
+                "text": "名永無 "
+              },
+              {
+                "chord": "C",
+                "text": "息"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "22",
+      "title": "The Blessing",
+      "key": "G",
+      "timeSig": "4/4",
+      "bpm": 70,
+      "defaultCapo": 0,
+      "tags": [
+        "敬拜"
+      ],
+      "strumVerse": "↓  ·  ↓ ↑  · ↑ ↓ ↑",
+      "strumChorus": "↓  ·  ↓ ↑  ↓ ↑ ↓ ↑",
+      "notes": "",
+      "sourceFile": "scores/worship/22-The Blessing.tmd",
+      "chords": [
+        "G",
+        "C",
+        "G/B",
+        "Dadd4",
+        "Em7",
+        "C2",
+        "Dsus",
+        "Cadd9",
+        "Gsus"
+      ],
+      "sections": [
+        {
+          "label": "前奏",
+          "isChorus": false,
+          "lines": [
+            [
+              {
+                "chord": "",
+                "text": "| "
+              },
+              {
+                "chord": "G",
+                "text": " | "
+              },
+              {
+                "chord": "C",
+                "text": " | "
+              },
+              {
+                "chord": "G/B",
+                "text": " | "
+              },
+              {
+                "chord": "Dadd4",
+                "text": " |"
+              }
+            ],
+            [
+              {
+                "chord": "",
+                "text": "| "
+              },
+              {
+                "chord": "Em7",
+                "text": " | "
+              },
+              {
+                "chord": "C2",
+                "text": " | "
+              },
+              {
+                "chord": "G/B",
+                "text": " "
+              },
+              {
+                "chord": "Dsus",
+                "text": " | "
+              },
+              {
+                "chord": "G",
+                "text": " |"
+              }
+            ]
+          ]
+        },
+        {
+          "label": "主歌",
+          "isChorus": false,
+          "lines": [
+            [
+              {
+                "chord": "G",
+                "text": " The Lord bless you "
+              },
+              {
+                "chord": "Cadd9",
+                "text": " and keep you "
+              },
+              {
+                "chord": "G",
+                "text": " make His face shine up- on "
+              },
+              {
+                "chord": "Dadd4",
+                "text": " you and be gra- cious to you"
+              }
+            ],
+            [
+              {
+                "chord": "Em7",
+                "text": " The Lord turn His "
+              },
+              {
+                "chord": "Cadd9",
+                "text": " face t'ward you "
+              },
+              {
+                "chord": "G",
+                "text": " and "
+              },
+              {
+                "chord": "Dadd4",
+                "text": "give you peace"
+              }
+            ]
+          ]
+        },
+        {
+          "label": "turn",
+          "isChorus": false,
+          "lines": [
+            [
+              {
+                "chord": "",
+                "text": "| "
+              },
+              {
+                "chord": "G",
+                "text": " | "
+              },
+              {
+                "chord": "Gsus",
+                "text": " |"
+              }
+            ]
+          ]
+        },
+        {
+          "label": "主歌",
+          "isChorus": false,
+          "lines": [
+            [
+              {
+                "chord": "G",
+                "text": " The Lord bless you "
+              },
+              {
+                "chord": "Cadd9",
+                "text": " and keep you "
+              },
+              {
+                "chord": "G",
+                "text": " make His face shine up- on "
+              },
+              {
+                "chord": "Dadd4",
+                "text": " you and be gra- cious to you"
+              }
+            ],
+            [
+              {
+                "chord": "Em7",
+                "text": " The Lord turn His "
+              },
+              {
+                "chord": "Cadd9",
+                "text": " face t'ward you "
+              },
+              {
+                "chord": "G",
+                "text": " and "
+              },
+              {
+                "chord": "Dadd4",
+                "text": "give you peace"
+              }
+            ]
+          ]
+        },
+        {
+          "label": "turn2",
+          "isChorus": false,
+          "lines": [
+            [
+              {
+                "chord": "",
+                "text": "| "
+              },
+              {
+                "chord": "G",
+                "text": " | "
+              },
+              {
+                "chord": "Gsus",
+                "text": " |"
+              }
+            ]
+          ]
+        },
+        {
+          "label": "amen",
+          "isChorus": false,
+          "lines": [
+            [
+              {
+                "chord": "Em7",
+                "text": "A "
+              },
+              {
+                "chord": "C2",
+                "text": "men, a- "
+              },
+              {
+                "chord": "G",
+                "text": "men, a- "
+              },
+              {
+                "chord": "Dadd4",
+                "text": "men."
+              }
+            ]
+          ]
+        },
+        {
+          "label": "amen",
+          "isChorus": false,
+          "lines": [
+            [
+              {
+                "chord": "Em7",
+                "text": "A "
+              },
+              {
+                "chord": "C2",
+                "text": "men, a- "
+              },
+              {
+                "chord": "G",
+                "text": "men, a- "
+              },
+              {
+                "chord": "Dadd4",
+                "text": "men."
+              }
+            ]
+          ]
+        },
+        {
+          "label": "amen",
+          "isChorus": false,
+          "lines": [
+            [
+              {
+                "chord": "Em7",
+                "text": "A "
+              },
+              {
+                "chord": "C2",
+                "text": "men, a- "
+              },
+              {
+                "chord": "G",
+                "text": "men, a- "
+              },
+              {
+                "chord": "Dadd4",
+                "text": "men."
+              }
+            ]
+          ]
+        },
+        {
+          "label": "amen_end",
+          "isChorus": false,
+          "lines": [
+            [
+              {
+                "chord": "Em7",
+                "text": "A "
+              },
+              {
+                "chord": "C2",
+                "text": "men, a- "
+              },
+              {
+                "chord": "G",
+                "text": "men, a- "
+              },
+              {
+                "chord": "Dadd4",
+                "text": "men."
+              }
+            ],
+            [
+              {
+                "chord": "Em7",
+                "text": " "
+              },
+              {
+                "chord": "C2",
+                "text": " "
+              },
+              {
+                "chord": "G",
+                "text": " "
+              },
+              {
+                "chord": "Dadd4",
+                "text": " May His fa-"
+              }
+            ]
+          ]
+        },
+        {
+          "label": "bridge1",
+          "isChorus": false,
+          "lines": [
+            [
+              {
+                "chord": "Em7",
+                "text": "-vor be up- on you and a thou- "
+              },
+              {
+                "chord": "C2",
+                "text": "-sand gen- er- a- tions and your fam- "
+              },
+              {
+                "chord": "G",
+                "text": "-'ly and your child- ren and their child- "
+              },
+              {
+                "chord": "Dadd4",
+                "text": "-ren and their child- ren May His fa-"
+              }
+            ]
+          ]
+        },
+        {
+          "label": "bridge1",
+          "isChorus": false,
+          "lines": [
+            [
+              {
+                "chord": "Em7",
+                "text": "-vor be up- on you and a thou- "
+              },
+              {
+                "chord": "C2",
+                "text": "-sand gen- er- a- tions and your fam- "
+              },
+              {
+                "chord": "G",
+                "text": "-'ly and your child- ren and their child- "
+              },
+              {
+                "chord": "Dadd4",
+                "text": "-ren and their child- ren May His fa-"
+              }
+            ]
+          ]
+        },
+        {
+          "label": "bridge2",
+          "isChorus": false,
+          "lines": [
+            [
+              {
+                "chord": "Dadd4",
+                "text": "you, He is for you, He is for- "
+              },
+              {
+                "chord": "Em7",
+                "text": "-you, He is for you, He is for- "
+              },
+              {
+                "chord": "C2",
+                "text": "-you, He is for you, He is for- "
+              },
+              {
+                "chord": "G",
+                "text": "-you, He is for you, He is for-"
+              }
+            ],
+            [
+              {
+                "chord": "Dadd4",
+                "text": "-you."
+              }
+            ]
+          ]
+        },
+        {
+          "label": "amen",
+          "isChorus": false,
+          "lines": [
+            [
+              {
+                "chord": "Em7",
+                "text": "A "
+              },
+              {
+                "chord": "C2",
+                "text": "men, a- "
+              },
+              {
+                "chord": "G",
+                "text": "men, a- "
+              },
+              {
+                "chord": "Dadd4",
+                "text": "men."
+              }
+            ]
+          ]
+        },
+        {
+          "label": "amen",
+          "isChorus": false,
+          "lines": [
+            [
+              {
+                "chord": "Em7",
+                "text": "A "
+              },
+              {
+                "chord": "C2",
+                "text": "men, a- "
+              },
+              {
+                "chord": "G",
+                "text": "men, a- "
+              },
+              {
+                "chord": "Dadd4",
+                "text": "men."
+              }
+            ]
+          ]
+        },
+        {
+          "label": "bridge1",
+          "isChorus": false,
+          "lines": [
+            [
+              {
+                "chord": "Em7",
+                "text": "-vor be up- on you and a thou- "
+              },
+              {
+                "chord": "C2",
+                "text": "-sand gen- er- a- tions and your fam- "
+              },
+              {
+                "chord": "G",
+                "text": "-'ly and your child- ren and their child- "
+              },
+              {
+                "chord": "Dadd4",
+                "text": "-ren and their child- ren May His fa-"
+              }
+            ]
+          ]
+        },
+        {
+          "label": "bridge2",
+          "isChorus": false,
+          "lines": [
+            [
+              {
+                "chord": "Dadd4",
+                "text": "you, He is for you, He is for- "
+              },
+              {
+                "chord": "Em7",
+                "text": "-you, He is for you, He is for- "
+              },
+              {
+                "chord": "C2",
+                "text": "-you, He is for you, He is for- "
+              },
+              {
+                "chord": "G",
+                "text": "-you, He is for you, He is for-"
+              }
+            ],
+            [
+              {
+                "chord": "Dadd4",
+                "text": "-you."
+              }
+            ]
+          ]
+        },
+        {
+          "label": "尾奏",
+          "isChorus": false,
+          "lines": [
+            [
+              {
+                "chord": "Dadd4",
+                "text": "-you. "
+              },
+              {
+                "chord": "C2",
+                "text": ""
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "23",
+      "title": "Way Maker",
+      "key": "C",
+      "timeSig": "4/4",
+      "bpm": 68,
+      "defaultCapo": 0,
+      "tags": [
+        "敬拜"
+      ],
+      "strumVerse": "↓  ·  ↓ ↑  · ↑ ↓ ↑",
+      "strumChorus": "↓  ·  ↓ ↑  ↓ ↑ ↓ ↑",
+      "notes": "",
+      "sourceFile": "scores/worship/23-Waymaker.tmd",
+      "chords": [
+        "F",
+        "C",
+        "G",
+        "Am"
+      ],
+      "sections": [
+        {
+          "label": "主歌 1",
+          "isChorus": false,
+          "lines": [
+            [
+              {
+                "chord": "",
+                "text": "You are "
+              },
+              {
+                "chord": "F",
+                "text": "here "
+              },
+              {
+                "chord": "F",
+                "text": "mo- ving in our "
+              },
+              {
+                "chord": "C",
+                "text": "midst"
+              }
+            ],
+            [
+              {
+                "chord": "C",
+                "text": " I wor- ship "
+              },
+              {
+                "chord": "G",
+                "text": "You "
+              },
+              {
+                "chord": "G",
+                "text": " I wor- ship "
+              },
+              {
+                "chord": "Am",
+                "text": "You"
+              }
+            ],
+            [
+              {
+                "chord": "Am",
+                "text": " You are "
+              },
+              {
+                "chord": "F",
+                "text": "here "
+              },
+              {
+                "chord": "F",
+                "text": "work- ing in this "
+              },
+              {
+                "chord": "C",
+                "text": "place"
+              }
+            ],
+            [
+              {
+                "chord": "C",
+                "text": " I wor- ship "
+              },
+              {
+                "chord": "G",
+                "text": "You "
+              },
+              {
+                "chord": "G",
+                "text": " I wor- ship "
+              },
+              {
+                "chord": "Am",
+                "text": "You"
+              }
+            ]
+          ]
+        },
+        {
+          "label": "副歌",
+          "isChorus": true,
+          "lines": [
+            [
+              {
+                "chord": "Am",
+                "text": " You are "
+              },
+              {
+                "chord": "F",
+                "text": " Way mak- er "
+              },
+              {
+                "chord": "F",
+                "text": "Mir- a- cle Work- er "
+              },
+              {
+                "chord": "C",
+                "text": "Pro- mise Keep- er"
+              }
+            ],
+            [
+              {
+                "chord": "C",
+                "text": "Light in the dark- ness "
+              },
+              {
+                "chord": "G",
+                "text": " My God "
+              },
+              {
+                "chord": "G",
+                "text": "that is who You "
+              },
+              {
+                "chord": "Am",
+                "text": "are"
+              }
+            ]
+          ]
+        },
+        {
+          "label": "主歌 2",
+          "isChorus": false,
+          "lines": [
+            [
+              {
+                "chord": "Am",
+                "text": " You are "
+              },
+              {
+                "chord": "F",
+                "text": "here "
+              },
+              {
+                "chord": "F",
+                "text": "touch- ing ev- ery "
+              },
+              {
+                "chord": "C",
+                "text": "heart"
+              }
+            ],
+            [
+              {
+                "chord": "C",
+                "text": " I wor- ship "
+              },
+              {
+                "chord": "G",
+                "text": "You "
+              },
+              {
+                "chord": "G",
+                "text": " I wor- ship "
+              },
+              {
+                "chord": "Am",
+                "text": "You"
+              }
+            ],
+            [
+              {
+                "chord": "Am",
+                "text": " You are "
+              },
+              {
+                "chord": "F",
+                "text": "here "
+              },
+              {
+                "chord": "F",
+                "text": "heal- ing ev- ery "
+              },
+              {
+                "chord": "C",
+                "text": "heart"
+              }
+            ],
+            [
+              {
+                "chord": "C",
+                "text": " I wor- ship "
+              },
+              {
+                "chord": "G",
+                "text": "You "
+              },
+              {
+                "chord": "G",
+                "text": " I wor- ship "
+              },
+              {
+                "chord": "Am",
+                "text": "You"
+              }
+            ]
+          ]
+        },
+        {
+          "label": "副歌",
+          "isChorus": true,
+          "lines": [
+            [
+              {
+                "chord": "Am",
+                "text": " You are "
+              },
+              {
+                "chord": "F",
+                "text": " Way mak- er "
+              },
+              {
+                "chord": "F",
+                "text": "Mir- a- cle Work- er "
+              },
+              {
+                "chord": "C",
+                "text": "Pro- mise Keep- er"
+              }
+            ],
+            [
+              {
+                "chord": "C",
+                "text": "Light in the dark- ness "
+              },
+              {
+                "chord": "G",
+                "text": " My God "
+              },
+              {
+                "chord": "G",
+                "text": "that is who You "
+              },
+              {
+                "chord": "Am",
+                "text": "are"
+              }
+            ]
+          ]
+        },
+        {
+          "label": "主歌 2",
+          "isChorus": false,
+          "lines": [
+            [
+              {
+                "chord": "Am",
+                "text": " You are "
+              },
+              {
+                "chord": "F",
+                "text": "here "
+              },
+              {
+                "chord": "F",
+                "text": "turn- ing lives a- "
+              },
+              {
+                "chord": "C",
+                "text": "round"
+              }
+            ],
+            [
+              {
+                "chord": "C",
+                "text": " I wor- ship "
+              },
+              {
+                "chord": "G",
+                "text": "You "
+              },
+              {
+                "chord": "G",
+                "text": " I wor- ship "
+              },
+              {
+                "chord": "Am",
+                "text": "You"
+              }
+            ],
+            [
+              {
+                "chord": "Am",
+                "text": " You are "
+              },
+              {
+                "chord": "F",
+                "text": "here "
+              },
+              {
+                "chord": "F",
+                "text": "mend- ing ev- ery "
+              },
+              {
+                "chord": "C",
+                "text": "heart"
+              }
+            ],
+            [
+              {
+                "chord": "C",
+                "text": " I wor- ship "
+              },
+              {
+                "chord": "G",
+                "text": "You "
+              },
+              {
+                "chord": "G",
+                "text": " I wor- ship "
+              },
+              {
+                "chord": "Am",
+                "text": "You"
+              }
+            ]
+          ]
+        },
+        {
+          "label": "副歌",
+          "isChorus": true,
+          "lines": [
+            [
+              {
+                "chord": "Am",
+                "text": " You are "
+              },
+              {
+                "chord": "F",
+                "text": " Way mak- er "
+              },
+              {
+                "chord": "F",
+                "text": "Mir- a- cle Work- er "
+              },
+              {
+                "chord": "C",
+                "text": "Pro- mise Keep- er"
+              }
+            ],
+            [
+              {
+                "chord": "C",
+                "text": "Light in the dark- ness "
+              },
+              {
+                "chord": "G",
+                "text": " My God "
+              },
+              {
+                "chord": "G",
+                "text": "that is who You "
+              },
+              {
+                "chord": "Am",
+                "text": "are"
+              }
+            ]
+          ]
+        },
+        {
+          "label": "bridge1",
+          "isChorus": false,
+          "lines": [
+            [
+              {
+                "chord": "Am",
+                "text": "That is who You "
+              },
+              {
+                "chord": "F",
+                "text": "are "
+              },
+              {
+                "chord": "F",
+                "text": "That is who You "
+              },
+              {
+                "chord": "C",
+                "text": "are"
+              }
+            ],
+            [
+              {
+                "chord": "C",
+                "text": "That is who You "
+              },
+              {
+                "chord": "G",
+                "text": "are "
+              },
+              {
+                "chord": "G",
+                "text": "That is who You "
+              },
+              {
+                "chord": "Am",
+                "text": "are"
+              }
+            ]
+          ]
+        },
+        {
+          "label": "bridge2",
+          "isChorus": false,
+          "lines": [
+            [
+              {
+                "chord": "F",
+                "text": "Ev- en when I don't "
+              },
+              {
+                "chord": "F",
+                "text": "see it You're work- ing "
+              },
+              {
+                "chord": "C",
+                "text": "Ev- en when I don't "
+              },
+              {
+                "chord": "C",
+                "text": "feel it You're work- ing"
+              }
+            ],
+            [
+              {
+                "chord": "G",
+                "text": " You nev- er stop You "
+              },
+              {
+                "chord": "G",
+                "text": "nev- er stop work- ing "
+              },
+              {
+                "chord": "Am",
+                "text": " You nev- er stop You "
+              },
+              {
+                "chord": "Am",
+                "text": "nev- er stop work- ing"
+              }
+            ]
+          ]
+        },
+        {
+          "label": "bridge2",
+          "isChorus": false,
+          "lines": [
+            [
+              {
+                "chord": "F",
+                "text": "Ev- en when I don't "
+              },
+              {
+                "chord": "F",
+                "text": "see it You're work- ing "
+              },
+              {
+                "chord": "C",
+                "text": "Ev- en when I don't "
+              },
+              {
+                "chord": "C",
+                "text": "feel it You're work- ing"
+              }
+            ],
+            [
+              {
+                "chord": "G",
+                "text": " You nev- er stop You "
+              },
+              {
+                "chord": "G",
+                "text": "nev- er stop work- ing "
+              },
+              {
+                "chord": "Am",
+                "text": " You nev- er stop You "
+              },
+              {
+                "chord": "Am",
+                "text": "nev- er stop work- ing"
+              }
+            ]
+          ]
+        },
+        {
+          "label": "副歌",
+          "isChorus": true,
+          "lines": [
+            [
+              {
+                "chord": "Am",
+                "text": " You are "
+              },
+              {
+                "chord": "F",
+                "text": " Way mak- er "
+              },
+              {
+                "chord": "F",
+                "text": "Mir- a- cle Work- er "
+              },
+              {
+                "chord": "C",
+                "text": "Pro- mise Keep- er"
+              }
+            ],
+            [
+              {
+                "chord": "C",
+                "text": "Light in the dark- ness "
+              },
+              {
+                "chord": "G",
+                "text": " My God "
+              },
+              {
+                "chord": "G",
+                "text": "that is who You "
+              },
+              {
+                "chord": "Am",
+                "text": "are"
+              }
+            ]
+          ]
+        },
+        {
+          "label": "結尾",
+          "isChorus": false,
+          "lines": [
+            [
+              {
+                "chord": "Am",
+                "text": "That is who You "
+              },
+              {
+                "chord": "F",
+                "text": "are "
+              },
+              {
+                "chord": "F",
+                "text": "That is who You "
+              },
+              {
+                "chord": "C",
+                "text": "are"
+              }
+            ],
+            [
+              {
+                "chord": "C",
+                "text": ""
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "24",
+      "title": "天使歌唱在高天 Angels We Have Heard on High",
+      "key": "F",
+      "timeSig": "4/4",
+      "bpm": 112,
+      "defaultCapo": 5,
+      "tags": [
+        "聖誕",
+        "經典"
+      ],
+      "strumVerse": "↓  ·  ↓  ↑  ·  ↑  ↓  ↑  (或 T 3 2 1 2 3 指彈)",
+      "strumChorus": "↓  ·  ↓  ↑  ↓  ↑  ↓  ↑  (長音推進，重拍 1、3)",
+      "notes": "【副歌第 1 句】與【副歌第 2 句】和弦可互換；C 調裡的 F 可改按 Fmaj7（xx3210）。",
+      "sourceFile": "scores/worship/24-天使歌唱在高天.tmd",
+      "chords": [
+        "F",
+        "C",
+        "Dm7",
+        "Gm7",
+        "Bb",
+        "F/C",
+        "F/A",
+        "D7",
+        "C7"
+      ],
+      "sections": [
+        {
+          "label": "第一段",
+          "isChorus": false,
+          "lines": [
+            [
+              {
+                "chord": "F",
+                "text": "天使歌唱"
+              },
+              {
+                "chord": "C",
+                "text": "在高"
+              },
+              {
+                "chord": "F",
+                "text": "天，　"
+              },
+              {
+                "chord": "F",
+                "text": "美妙歌聲"
+              },
+              {
+                "chord": "C",
+                "text": "遍平"
+              },
+              {
+                "chord": "F",
+                "text": "原；"
+              }
+            ],
+            [
+              {
+                "chord": "F",
+                "text": "四周山嶺"
+              },
+              {
+                "chord": "C",
+                "text": "發回"
+              },
+              {
+                "chord": "F",
+                "text": "聲，　"
+              },
+              {
+                "chord": "F",
+                "text": "響應天使"
+              },
+              {
+                "chord": "C",
+                "text": "歡樂"
+              },
+              {
+                "chord": "F",
+                "text": "音。"
+              }
+            ]
+          ]
+        },
+        {
+          "label": "副歌（×2）",
+          "isChorus": true,
+          "lines": [
+            [
+              {
+                "chord": "F",
+                "text": "榮~~ "
+              },
+              {
+                "chord": "Dm7",
+                "text": "~~ "
+              },
+              {
+                "chord": "Gm7",
+                "text": "~~ "
+              },
+              {
+                "chord": "C",
+                "text": "~~ "
+              },
+              {
+                "chord": "F",
+                "text": "~~ "
+              },
+              {
+                "chord": "Bb",
+                "text": "~~ "
+              },
+              {
+                "chord": "C",
+                "text": "耀，榮耀"
+              }
+            ],
+            [
+              {
+                "chord": "F",
+                "text": "歸至"
+              },
+              {
+                "chord": "Bb",
+                "text": "高真"
+              },
+              {
+                "chord": "F/C",
+                "text": "神"
+              },
+              {
+                "chord": "C",
+                "text": "！"
+              }
+            ],
+            [
+              {
+                "chord": "F/A",
+                "text": "榮~~ "
+              },
+              {
+                "chord": "D7",
+                "text": "~~ "
+              },
+              {
+                "chord": "Gm7",
+                "text": "~~ "
+              },
+              {
+                "chord": "C",
+                "text": "~~ "
+              },
+              {
+                "chord": "F/A",
+                "text": "~~ "
+              },
+              {
+                "chord": "Bb",
+                "text": "~~ "
+              },
+              {
+                "chord": "C",
+                "text": "耀，榮耀"
+              }
+            ],
+            [
+              {
+                "chord": "F/A",
+                "text": "歸至"
+              },
+              {
+                "chord": "Bb",
+                "text": "高真"
+              },
+              {
+                "chord": "F/C",
+                "text": "神"
+              },
+              {
+                "chord": "C7",
+                "text": "──"
+              },
+              {
+                "chord": "F",
+                "text": "！"
+              }
+            ]
+          ]
+        },
+        {
+          "label": "第二段",
+          "isChorus": false,
+          "lines": [
+            [
+              {
+                "chord": "F",
+                "text": "牧人有何"
+              },
+              {
+                "chord": "C",
+                "text": "大喜"
+              },
+              {
+                "chord": "F",
+                "text": "悅，　"
+              },
+              {
+                "chord": "F",
+                "text": "快樂歌聲"
+              },
+              {
+                "chord": "C",
+                "text": "不休"
+              },
+              {
+                "chord": "F",
+                "text": "歇？"
+              }
+            ],
+            [
+              {
+                "chord": "F",
+                "text": "有何喜訊"
+              },
+              {
+                "chord": "C",
+                "text": "感心"
+              },
+              {
+                "chord": "F",
+                "text": "弦，　"
+              },
+              {
+                "chord": "F",
+                "text": "齊發歌聲"
+              },
+              {
+                "chord": "C",
+                "text": "美難"
+              },
+              {
+                "chord": "F",
+                "text": "言？"
+              }
+            ]
+          ]
+        },
+        {
+          "label": "副歌（×2）",
+          "isChorus": true,
+          "lines": [
+            [
+              {
+                "chord": "F",
+                "text": "榮~~ "
+              },
+              {
+                "chord": "Dm7",
+                "text": "~~ "
+              },
+              {
+                "chord": "Gm7",
+                "text": "~~ "
+              },
+              {
+                "chord": "C",
+                "text": "~~ "
+              },
+              {
+                "chord": "F",
+                "text": "~~ "
+              },
+              {
+                "chord": "Bb",
+                "text": "~~ "
+              },
+              {
+                "chord": "C",
+                "text": "耀，榮耀"
+              }
+            ],
+            [
+              {
+                "chord": "F",
+                "text": "歸至"
+              },
+              {
+                "chord": "Bb",
+                "text": "高真"
+              },
+              {
+                "chord": "F/C",
+                "text": "神"
+              },
+              {
+                "chord": "C",
+                "text": "！"
+              }
+            ],
+            [
+              {
+                "chord": "F/A",
+                "text": "榮~~ "
+              },
+              {
+                "chord": "D7",
+                "text": "~~ "
+              },
+              {
+                "chord": "Gm7",
+                "text": "~~ "
+              },
+              {
+                "chord": "C",
+                "text": "~~ "
+              },
+              {
+                "chord": "F/A",
+                "text": "~~ "
+              },
+              {
+                "chord": "Bb",
+                "text": "~~ "
+              },
+              {
+                "chord": "C",
+                "text": "耀，榮耀"
+              }
+            ],
+            [
+              {
+                "chord": "F/A",
+                "text": "歸至"
+              },
+              {
+                "chord": "Bb",
+                "text": "高真"
+              },
+              {
+                "chord": "F/C",
+                "text": "神"
+              },
+              {
+                "chord": "C7",
+                "text": "──"
+              },
+              {
+                "chord": "F",
+                "text": "！"
+              }
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}
