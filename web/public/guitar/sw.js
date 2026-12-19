@@ -1,4 +1,4 @@
-const CACHE_NAME = "tmd-guitar-book-v3";
+const CACHE_NAME = "tmd-guitar-book-v4";
 const ASSETS = [
   "./",
   "./index.html",

@@ -558,6 +558,54 @@ body.wrap-lines .lyric-line {
   overflow-x: visible;
 }
 
+/* Strict 4-bar-per-row grid mode (nowrap, no wrapping inside cells) */
+.bar-grid-row {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2px 4px;
+  align-items: end;
+}
+
+.bar-cell {
+  min-width: 0;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: flex-end;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  border-left: 1.5px solid var(--line);
+  padding-left: 4px;
+}
+
+.bar-cell::-webkit-scrollbar {
+  display: none;
+}
+
+body.hide-bars .bar-cell {
+  border-left: none;
+  padding-left: 0;
+}
+
+.bar-cell .seg .ly {
+  font-size: clamp(8px, 2.7vw, var(--lyric-size));
+  letter-spacing: 0.01em;
+}
+
+.bar-cell .seg .ch {
+  font-size: clamp(7.5px, 2.1vw, var(--chord-size));
+}
+
+.bar-cell .seg .ch-sub {
+  font-size: clamp(7px, 1.8vw, calc(var(--chord-size) * 0.76));
+}
+
+.bar-cell .seg .ch-wrap {
+  padding-right: 2px;
+}
+
 .seg {
   flex: 0 0 auto;
   display: inline-flex;

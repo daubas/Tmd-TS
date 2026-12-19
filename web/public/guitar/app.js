@@ -80,6 +80,12 @@ const NOTATION_MODES = [
   { id: "both", label: "雙顯" },
 ];
 
+const LAYOUT_MODES = [
+  { id: "nowrap", label: "單行" },
+  { id: "grid4", label: "4小節" },
+  { id: "wrap", label: "折行" },
+];
+
 const state = {
   songs: [],
   filterTag: "全部",
@@ -90,7 +96,7 @@ const state = {
   fontSize: Number(localStorage.getItem("gb_fontSize")) || 17,
   theme: localStorage.getItem("gb_theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"),
   showBars: localStorage.getItem("gb_showBars") !== "0",
-  wrapLines: localStorage.getItem("gb_wrapLines") === "1",
+  layoutMode: localStorage.getItem("gb_layoutMode") || (localStorage.getItem("gb_wrapLines") === "1" ? "wrap" : "nowrap"),
   notationMode: localStorage.getItem("gb_notationMode") || "chord",
   fullscreen: false,
   scrolling: false,
@@ -133,12 +139,15 @@ function applyShowBars(show) {
   $("bars-btn").classList.toggle("active", show);
 }
 
-function applyWrapLines(wrap) {
-  state.wrapLines = wrap;
-  document.body.classList.toggle("wrap-lines", wrap);
-  localStorage.setItem("gb_wrapLines", wrap ? "1" : "0");
-  $("wrap-btn").textContent = wrap ? "折行" : "單行";
-  $("wrap-btn").classList.toggle("active", !wrap);
+function applyLayoutMode(mode) {
+  state.layoutMode = LAYOUT_MODES.some((m) => m.id === mode) ? mode : "nowrap";
+  document.body.classList.toggle("wrap-lines", state.layoutMode === "wrap");
+  document.body.classList.toggle("grid-4", state.layoutMode === "grid4");
+  localStorage.setItem("gb_layoutMode", state.layoutMode);
+  const meta = LAYOUT_MODES.find((m) => m.id === state.layoutMode) || LAYOUT_MODES[0];
+  $("wrap-btn").textContent = meta.label;
+  $("wrap-btn").classList.toggle("active", state.layoutMode !== "wrap");
+  if (state.currentSong) renderSongContent();
 }
 
 function applyNotationMode(mode) {
@@ -360,6 +369,26 @@ function renderChordLabelHtml(rawChord, shift, playKey, songKey) {
   return `<span class="ch-wrap"><span class="ch">${played}</span></span>`;
 }
 
+function groupSectionIntoBars(sec) {
+  const bars = [];
+  let current = null;
+  for (const line of sec.lines) {
+    const segs = Array.isArray(line) ? line : line.segments || [];
+    for (const seg of segs) {
+      if (seg.bar !== undefined && seg.bar !== null) {
+        current = { bar: seg.bar, segments: [seg] };
+        bars.push(current);
+      } else if (current) {
+        current.segments.push(seg);
+      } else {
+        current = { bar: null, segments: [seg] };
+        bars.push(current);
+      }
+    }
+  }
+  return bars;
+}
+
 function renderSongContent() {
   const song = state.currentSong;
   if (!song) return;
@@ -414,29 +443,65 @@ function renderSongContent() {
             ? `m.${sec.barStart}`
             : `m.${sec.barStart}–${sec.barEnd}`
           : "";
-      const linesHtml = sec.lines
-        .map((line) => {
-          const isObj = !Array.isArray(line);
-          const segs = isObj ? line.segments || [] : line;
-          const lineBar = isObj ? line.bar : null;
-          const segsHtml = segs
-            .map((seg, si) => {
-              const hasBar = si > 0 && seg.bar !== undefined && seg.bar !== null;
-              return `<span class="seg${hasBar ? " bar-start" : ""}">${renderChordLabelHtml(
-                seg.chord,
-                shift,
-                playKey,
-                song.key
-              )}<span class="ly">${seg.text}</span></span>`;
-            })
+      let linesHtml = "";
+      const hasPerBarMarkers =
+        state.layoutMode === "grid4" &&
+        sec.lines.some((line) => (Array.isArray(line) ? line : line.segments || []).some((s) => s.bar !== undefined && s.bar !== null));
+
+      if (hasPerBarMarkers) {
+        const bars = groupSectionIntoBars(sec);
+        const rows = [];
+        for (let i = 0; i < bars.length; i += 4) {
+          const chunk = bars.slice(i, i + 4);
+          const rowBar = chunk[0]?.bar ?? "";
+          const cellsHtml = chunk
+            .map(
+              (b) =>
+                `<div class="bar-cell">${b.segments
+                  .map(
+                    (seg) =>
+                      `<span class="seg">${renderChordLabelHtml(
+                        seg.chord,
+                        shift,
+                        playKey,
+                        song.key
+                      )}<span class="ly">${seg.text}</span></span>`
+                  )
+                  .join("")}</div>`
+            )
             .join("");
-          return `
+          rows.push(`
             <div class="lyric-row">
-              <span class="line-bar-num">${lineBar ? lineBar : ""}</span>
-              <div class="lyric-line">${segsHtml}</div>
-            </div>`;
-        })
-        .join("");
+              <span class="line-bar-num">${rowBar}</span>
+              <div class="bar-grid-row">${cellsHtml}</div>
+            </div>`);
+        }
+        linesHtml = rows.join("");
+      } else {
+        linesHtml = sec.lines
+          .map((line) => {
+            const isObj = !Array.isArray(line);
+            const segs = isObj ? line.segments || [] : line;
+            const lineBar = isObj ? line.bar : null;
+            const segsHtml = segs
+              .map((seg, si) => {
+                const hasBar = si > 0 && seg.bar !== undefined && seg.bar !== null;
+                return `<span class="seg${hasBar ? " bar-start" : ""}">${renderChordLabelHtml(
+                  seg.chord,
+                  shift,
+                  playKey,
+                  song.key
+                )}<span class="ly">${seg.text}</span></span>`;
+              })
+              .join("");
+            return `
+              <div class="lyric-row">
+                <span class="line-bar-num">${lineBar ? lineBar : ""}</span>
+                <div class="lyric-line">${segsHtml}</div>
+              </div>`;
+          })
+          .join("");
+      }
 
       return `
         <div class="section-block">
@@ -546,7 +611,7 @@ async function init() {
   applyTheme(state.theme);
   applyFontSize(state.fontSize);
   applyShowBars(state.showBars);
-  applyWrapLines(state.wrapLines);
+  applyLayoutMode(state.layoutMode);
   applyNotationMode(state.notationMode);
 
   const params = new URLSearchParams(location.search);
@@ -568,8 +633,10 @@ async function init() {
   $("theme-btn").addEventListener("click", () => applyTheme(state.theme === "dark" ? "light" : "dark"));
   $("bars-btn").addEventListener("click", () => applyShowBars(!state.showBars));
   $("wrap-btn").addEventListener("click", () => {
-    applyWrapLines(!state.wrapLines);
-    showToast(state.wrapLines ? "已切換：自動折行" : "已切換：單行不亂跳（可左右滑）");
+    const idx = LAYOUT_MODES.findIndex((m) => m.id === state.layoutMode);
+    const next = LAYOUT_MODES[(idx + 1) % LAYOUT_MODES.length];
+    applyLayoutMode(next.id);
+    showToast(`排版模式：${next.label}`);
   });
   $("notation-btn").addEventListener("click", () => {
     const idx = NOTATION_MODES.findIndex((m) => m.id === state.notationMode);
