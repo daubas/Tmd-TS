@@ -520,19 +520,19 @@ body.is-fullscreen .bottom-bar {
 .lyric-row {
   display: flex;
   align-items: flex-end;
-  gap: 6px;
+  gap: 4px;
   margin-bottom: 10px;
 }
 
 .line-bar-num {
-  flex: 0 0 22px;
+  flex: 0 0 18px;
   text-align: right;
   font-family: ui-monospace, "SF Mono", Menlo, monospace;
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 700;
   color: var(--muted);
   opacity: 0.72;
-  padding-bottom: 5px;
+  padding-bottom: 4px;
   user-select: none;
 }
 
@@ -540,22 +540,36 @@ body.is-fullscreen .bottom-bar {
   flex: 1;
   min-width: 0;
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
   align-items: flex-end;
-  gap: 0 1px;
+  gap: 0;
+}
+
+.lyric-line::-webkit-scrollbar {
+  display: none;
+}
+
+body.wrap-lines .lyric-line {
+  flex-wrap: wrap;
+  overflow-x: visible;
 }
 
 .seg {
+  flex: 0 0 auto;
   display: inline-flex;
   flex-direction: column;
   align-items: flex-start;
-  min-width: 0.9em;
+  min-width: 0;
 }
 
 .seg.bar-start {
   border-left: 1.5px solid var(--line);
-  padding-left: 5px;
-  margin-left: 4px;
+  padding-left: 4px;
+  margin-left: 3px;
 }
 
 body.hide-bars .section-bars,
@@ -572,10 +586,10 @@ body.hide-bars .seg.bar-start {
 .seg .ch-wrap {
   display: inline-flex;
   align-items: baseline;
-  gap: 3px;
-  line-height: 1.15;
-  min-height: 1.18em;
-  padding-right: 5px;
+  gap: 2px;
+  line-height: 1.12;
+  min-height: 1.15em;
+  padding-right: 3px;
   white-space: nowrap;
 }
 
@@ -592,7 +606,7 @@ body.hide-bars .seg.bar-start {
 
 .seg .ch-sub {
   font-family: ui-monospace, "SF Mono", Menlo, monospace;
-  font-size: calc(var(--chord-size) * 0.78);
+  font-size: calc(var(--chord-size) * 0.76);
   font-weight: 700;
   color: var(--num);
   opacity: 0.9;
@@ -600,8 +614,8 @@ body.hide-bars .seg.bar-start {
 
 .seg .ly {
   font-size: var(--lyric-size);
-  letter-spacing: 0.04em;
-  line-height: 1.38;
+  letter-spacing: 0.02em;
+  line-height: 1.35;
   white-space: pre;
 }
 

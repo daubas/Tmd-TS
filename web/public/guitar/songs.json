@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T14:40:58.979Z",
+  "generatedAt": "2026-12-19T14:49:28.585Z",
   "source": "Tmd-TS feat/guitar-mode (scores/worship/*.tmd)",
   "count": 17,
   "songs": [
@@ -6137,8 +6137,13 @@
                 },
                 {
                   "chord": "F",
-                  "text": "天，　"
-                },
+                  "text": "天，"
+                }
+              ]
+            },
+            {
+              "bar": 3,
+              "segments": [
                 {
                   "chord": "F",
                   "text": "美妙歌聲",
@@ -6170,8 +6175,13 @@
                 },
                 {
                   "chord": "F",
-                  "text": "聲，　"
-                },
+                  "text": "聲，"
+                }
+              ]
+            },
+            {
+              "bar": 7,
+              "segments": [
                 {
                   "chord": "F",
                   "text": "響應天使",
@@ -6344,8 +6354,13 @@
                 },
                 {
                   "chord": "F",
-                  "text": "悅，　"
-                },
+                  "text": "悅，"
+                }
+              ]
+            },
+            {
+              "bar": 24,
+              "segments": [
                 {
                   "chord": "F",
                   "text": "快樂歌聲",
@@ -6377,8 +6392,13 @@
                 },
                 {
                   "chord": "F",
-                  "text": "弦，　"
-                },
+                  "text": "弦，"
+                }
+              ]
+            },
+            {
+              "bar": 28,
+              "segments": [
                 {
                   "chord": "F",
                   "text": "齊發歌聲",

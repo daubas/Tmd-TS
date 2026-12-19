@@ -90,6 +90,7 @@ const state = {
   fontSize: Number(localStorage.getItem("gb_fontSize")) || 17,
   theme: localStorage.getItem("gb_theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"),
   showBars: localStorage.getItem("gb_showBars") !== "0",
+  wrapLines: localStorage.getItem("gb_wrapLines") === "1",
   notationMode: localStorage.getItem("gb_notationMode") || "chord",
   fullscreen: false,
   scrolling: false,
@@ -117,11 +118,12 @@ function applyTheme(theme) {
   $("theme-btn").textContent = theme === "dark" ? "淺色" : "深色";
 }
 
-function applyFontSize(size) {
-  state.fontSize = Math.max(13, Math.min(26, size));
+function applyFontSize(size, notify = false) {
+  state.fontSize = Math.max(9, Math.min(26, size));
   document.documentElement.style.setProperty("--lyric-size", `${state.fontSize}px`);
-  document.documentElement.style.setProperty("--chord-size", `${Math.max(11, Math.round(state.fontSize * 0.76))}px`);
+  document.documentElement.style.setProperty("--chord-size", `${Math.max(8, Math.round(state.fontSize * 0.76))}px`);
   localStorage.setItem("gb_fontSize", String(state.fontSize));
+  if (notify) showToast(`字級：${state.fontSize}px`);
 }
 
 function applyShowBars(show) {
@@ -129,6 +131,14 @@ function applyShowBars(show) {
   document.body.classList.toggle("hide-bars", !show);
   localStorage.setItem("gb_showBars", show ? "1" : "0");
   $("bars-btn").classList.toggle("active", show);
+}
+
+function applyWrapLines(wrap) {
+  state.wrapLines = wrap;
+  document.body.classList.toggle("wrap-lines", wrap);
+  localStorage.setItem("gb_wrapLines", wrap ? "1" : "0");
+  $("wrap-btn").textContent = wrap ? "折行" : "單行";
+  $("wrap-btn").classList.toggle("active", !wrap);
 }
 
 function applyNotationMode(mode) {
@@ -270,7 +280,7 @@ function renderListView() {
   $("list-view").classList.remove("hidden");
   $("song-view").classList.add("hidden");
   $("bottom-bar").classList.add("hidden");
-  ["back-btn", "bars-btn", "notation-btn", "wake-btn", "fs-btn"].forEach((id) =>
+  ["back-btn", "bars-btn", "wrap-btn", "notation-btn", "wake-btn", "fs-btn"].forEach((id) =>
     $(id).classList.add("hidden")
   );
 
@@ -452,7 +462,7 @@ function openSong(id) {
   $("list-view").classList.add("hidden");
   $("song-view").classList.remove("hidden");
   $("bottom-bar").classList.remove("hidden");
-  ["back-btn", "bars-btn", "notation-btn", "wake-btn", "fs-btn"].forEach((btnId) =>
+  ["back-btn", "bars-btn", "wrap-btn", "notation-btn", "wake-btn", "fs-btn"].forEach((btnId) =>
     $(btnId).classList.remove("hidden")
   );
   renderSongContent();
@@ -536,6 +546,7 @@ async function init() {
   applyTheme(state.theme);
   applyFontSize(state.fontSize);
   applyShowBars(state.showBars);
+  applyWrapLines(state.wrapLines);
   applyNotationMode(state.notationMode);
 
   const params = new URLSearchParams(location.search);
@@ -556,6 +567,10 @@ async function init() {
   });
   $("theme-btn").addEventListener("click", () => applyTheme(state.theme === "dark" ? "light" : "dark"));
   $("bars-btn").addEventListener("click", () => applyShowBars(!state.showBars));
+  $("wrap-btn").addEventListener("click", () => {
+    applyWrapLines(!state.wrapLines);
+    showToast(state.wrapLines ? "已切換：自動折行" : "已切換：單行不亂跳（可左右滑）");
+  });
   $("notation-btn").addEventListener("click", () => {
     const idx = NOTATION_MODES.findIndex((m) => m.id === state.notationMode);
     const next = NOTATION_MODES[(idx + 1) % NOTATION_MODES.length];
@@ -587,8 +602,8 @@ async function init() {
     state.capo = (state.capo + 1) % 12;
     renderSongContent();
   });
-  $("font-minus").addEventListener("click", () => applyFontSize(state.fontSize - 1));
-  $("font-plus").addEventListener("click", () => applyFontSize(state.fontSize + 1));
+  $("font-minus").addEventListener("click", () => applyFontSize(state.fontSize - 1, true));
+  $("font-plus").addEventListener("click", () => applyFontSize(state.fontSize + 1, true));
   $("scroll-btn").addEventListener("click", () => (state.scrolling ? stopAutoScroll() : startAutoScroll()));
   $("scroll-speed").addEventListener("input", (e) => {
     state.scrollSpeed = Number(e.target.value);

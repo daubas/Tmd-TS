@@ -84,7 +84,12 @@ const SONG_OVERRIDES = {
             segments: [
               { chord: "F", text: "天使歌唱", bar: 1 },
               { chord: "C", text: "在高", bar: 2 },
-              { chord: "F", text: "天，　" },
+              { chord: "F", text: "天，" },
+            ],
+          },
+          {
+            bar: 3,
+            segments: [
               { chord: "F", text: "美妙歌聲", bar: 3 },
               { chord: "C", text: "遍平", bar: 4 },
               { chord: "F", text: "原；" },
@@ -95,7 +100,12 @@ const SONG_OVERRIDES = {
             segments: [
               { chord: "F", text: "四周山嶺", bar: 5 },
               { chord: "C", text: "發回", bar: 6 },
-              { chord: "F", text: "聲，　" },
+              { chord: "F", text: "聲，" },
+            ],
+          },
+          {
+            bar: 7,
+            segments: [
               { chord: "F", text: "響應天使", bar: 7 },
               { chord: "C", text: "歡樂", bar: 8 },
               { chord: "F", text: "音。" },
@@ -121,7 +131,12 @@ const SONG_OVERRIDES = {
             segments: [
               { chord: "F", text: "牧人有何", bar: 22 },
               { chord: "C", text: "大喜", bar: 23 },
-              { chord: "F", text: "悅，　" },
+              { chord: "F", text: "悅，" },
+            ],
+          },
+          {
+            bar: 24,
+            segments: [
               { chord: "F", text: "快樂歌聲", bar: 24 },
               { chord: "C", text: "不休", bar: 25 },
               { chord: "F", text: "歇？" },
@@ -132,7 +147,12 @@ const SONG_OVERRIDES = {
             segments: [
               { chord: "F", text: "有何喜訊", bar: 26 },
               { chord: "C", text: "感心", bar: 27 },
-              { chord: "F", text: "弦，　" },
+              { chord: "F", text: "弦，" },
+            ],
+          },
+          {
+            bar: 28,
+            segments: [
               { chord: "F", text: "齊發歌聲", bar: 28 },
               { chord: "C", text: "美難", bar: 29 },
               { chord: "F", text: "言？" },
