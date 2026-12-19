@@ -5,9 +5,14 @@ const NOTE_TO_SEMI = {
   "F#": 6, Gb: 6, G: 7, "G#": 8, Ab: 8, A: 9, "A#": 10, Bb: 10, B: 11,
 };
 
+// Semitone offset from major tonic -> Nashville / Jianpu degree label
+const DEGREE_MAP = {
+  0: "1", 1: "#1", 2: "2", 3: "b3", 4: "3", 5: "4",
+  6: "#4", 7: "5", 8: "b6", 9: "6", 10: "b7", 11: "7",
+};
+
 // Standard 6-string guitar chord shapes [E6, A5, D4, G3, B2, e1], -1 = mute, 0 = open
 const SHAPES = {
-  // Major
   C:    { frets: [-1, 3, 2, 0, 1, 0], base: 1 },
   D:    { frets: [-1, -1, 0, 2, 3, 2], base: 1 },
   E:    { frets: [0, 2, 2, 1, 0, 0], base: 1 },
@@ -26,7 +31,6 @@ const SHAPES = {
   "D#": { frets: [-1, -1, 1, 3, 4, 3], base: 1 },
   "A#": { frets: [-1, 1, 3, 3, 3, 1], base: 1, barre: 1 },
 
-  // Minor
   Am:   { frets: [-1, 0, 2, 2, 1, 0], base: 1 },
   Bm:   { frets: [-1, 2, 4, 4, 3, 2], base: 2, barre: 2 },
   Cm:   { frets: [-1, 3, 5, 5, 4, 3], base: 3, barre: 3 },
@@ -39,7 +43,6 @@ const SHAPES = {
   "G#m":{ frets: [4, 6, 6, 4, 4, 4], base: 4, barre: 4 },
   Bbm:  { frets: [-1, 1, 3, 3, 2, 1], base: 1, barre: 1 },
 
-  // Dominant 7 & Minor 7 & Major 7
   C7:   { frets: [-1, 3, 2, 3, 1, 0], base: 1 },
   D7:   { frets: [-1, -1, 0, 2, 1, 2], base: 1 },
   E7:   { frets: [0, 2, 0, 1, 0, 0], base: 1 },
@@ -56,7 +59,6 @@ const SHAPES = {
   Gmaj7:{ frets: [3, 2, 0, 0, 0, 2], base: 1 },
   Dmaj7:{ frets: [-1, -1, 0, 2, 2, 2], base: 1 },
 
-  // Common Sus / Add / Slash
   Csus:  { frets: [-1, 3, 3, 0, 1, 1], base: 1 },
   Csus4: { frets: [-1, 3, 3, 0, 1, 1], base: 1 },
   Dsus4: { frets: [-1, -1, 0, 2, 3, 3], base: 1 },
@@ -72,6 +74,12 @@ const SHAPES = {
   "F/C": { frets: [-1, 3, 3, 2, 1, 1], base: 1 },
 };
 
+const NOTATION_MODES = [
+  { id: "chord", label: "和弦" },
+  { id: "number", label: "級數" },
+  { id: "both", label: "雙顯" },
+];
+
 const state = {
   songs: [],
   filterTag: "全部",
@@ -81,6 +89,9 @@ const state = {
   capo: 0,
   fontSize: Number(localStorage.getItem("gb_fontSize")) || 17,
   theme: localStorage.getItem("gb_theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"),
+  showBars: localStorage.getItem("gb_showBars") !== "0",
+  notationMode: localStorage.getItem("gb_notationMode") || "chord",
+  fullscreen: false,
   scrolling: false,
   scrollSpeed: Number(localStorage.getItem("gb_scrollSpeed")) || 28,
   scrollRaf: null,
@@ -113,10 +124,43 @@ function applyFontSize(size) {
   localStorage.setItem("gb_fontSize", String(state.fontSize));
 }
 
+function applyShowBars(show) {
+  state.showBars = show;
+  document.body.classList.toggle("hide-bars", !show);
+  localStorage.setItem("gb_showBars", show ? "1" : "0");
+  $("bars-btn").classList.toggle("active", show);
+}
+
+function applyNotationMode(mode) {
+  state.notationMode = mode;
+  localStorage.setItem("gb_notationMode", mode);
+  const meta = NOTATION_MODES.find((m) => m.id === mode) || NOTATION_MODES[0];
+  $("notation-btn").textContent = meta.label;
+  $("notation-btn").classList.toggle("active", mode !== "chord");
+  if (state.currentSong) renderSongContent();
+}
+
+function setFullscreen(on) {
+  state.fullscreen = on;
+  document.body.classList.toggle("is-fullscreen", on);
+  $("fs-exit-btn").classList.toggle("hidden", !on);
+  $("fs-btn").classList.toggle("active", on);
+
+  if (on) {
+    if (document.documentElement.requestFullscreen && !document.fullscreenElement) {
+      document.documentElement.requestFullscreen().catch(() => {});
+    }
+  } else {
+    if (document.exitFullscreen && document.fullscreenElement) {
+      document.exitFullscreen().catch(() => {});
+    }
+  }
+}
+
 function transposeNote(note, semitones, preferFlat) {
   const idx = NOTE_TO_SEMI[note];
   if (idx === undefined) return note;
-  const next = (idx + semitones % 12 + 12) % 12;
+  const next = (idx + (semitones % 12) + 12) % 12;
   return preferFlat ? CHROMATIC_FLAT[next] : CHROMATIC_SHARP[next];
 }
 
@@ -127,12 +171,35 @@ function shouldUseFlat(keyStr) {
 function transposeChord(chord, semitones, targetKey) {
   if (!chord || semitones === 0) return chord;
   const preferFlat = shouldUseFlat(targetKey);
-  const parts = chord.split("/");
-  return parts
+  return chord
+    .split("/")
+    .map((part) => {
+      const m = part.match(/^([A-G][#b]?)(.*)$/);
+      if (!m) return part;
+      return transposeNote(m[1], semitones, preferFlat) + m[2];
+    })
+    .join("/");
+}
+
+function chordToNumber(chord, songKey) {
+  if (!chord) return "";
+  const keyMatch = (songKey || "C").match(/^([A-G][#b]?)(m)?/i);
+  if (!keyMatch) return chord;
+  let tonicSemi = NOTE_TO_SEMI[keyMatch[1]];
+  if (tonicSemi === undefined) return chord;
+  // Relative major reference for minor keys
+  if (keyMatch[2]) tonicSemi = (tonicSemi + 3) % 12;
+
+  return chord
+    .split("/")
     .map((part, idx) => {
       const m = part.match(/^([A-G][#b]?)(.*)$/);
       if (!m) return part;
-      return transposeNote(m[1], semitones, preferFlat) + (idx === 0 ? m[2] : m[2]);
+      const rootSemi = NOTE_TO_SEMI[m[1]];
+      if (rootSemi === undefined) return part;
+      const diff = (rootSemi - tonicSemi + 12) % 12;
+      const deg = DEGREE_MAP[diff] || m[1];
+      return idx === 0 ? deg + m[2] : deg;
     })
     .join("/");
 }
@@ -141,7 +208,9 @@ function shapeForChord(chord) {
   if (SHAPES[chord]) return SHAPES[chord];
   const base = chord.split("/")[0];
   if (SHAPES[base]) return SHAPES[base];
-  const simp = base.replace(/(maj7|add9|sus4|sus2|sus|m7|7|9|11|13)$/i, (s) => (s.startsWith("m") && s !== "maj7" ? "m" : ""));
+  const simp = base.replace(/(maj7|add9|sus4|sus2|sus|m7|7|9|11|13)$/i, (s) =>
+    s.startsWith("m") && s !== "maj7" ? "m" : ""
+  );
   return SHAPES[simp] || null;
 }
 
@@ -195,13 +264,16 @@ function renderChordSvg(name) {
 function renderListView() {
   state.currentSong = null;
   stopAutoScroll();
+  if (state.fullscreen) setFullscreen(false);
+  document.body.classList.remove("in-song");
+
   $("list-view").classList.remove("hidden");
   $("song-view").classList.add("hidden");
   $("bottom-bar").classList.add("hidden");
-  $("back-btn").classList.add("hidden");
-  $("wake-btn").classList.add("hidden");
+  ["back-btn", "bars-btn", "notation-btn", "wake-btn", "fs-btn"].forEach((id) =>
+    $(id).classList.add("hidden")
+  );
 
-  // Tags
   const allTags = new Set(["全部"]);
   state.songs.forEach((s) => (s.tags || []).forEach((t) => allTags.add(t)));
   $("tag-row").innerHTML = [...allTags]
@@ -214,7 +286,6 @@ function renderListView() {
     });
   });
 
-  // Setlist banner
   const banner = $("setlist-banner");
   if (state.setIds && state.setIds.length) {
     banner.classList.remove("hidden");
@@ -247,12 +318,13 @@ function renderListView() {
   $("song-list").innerHTML = filtered
     .map((s) => {
       const playKey = s.defaultCapo > 0 ? transposeChord(s.key, -s.defaultCapo, "C") : s.key;
+      const barInfo = s.totalMeasures ? ` · ${s.totalMeasures} 小節` : "";
       return `
         <a class="song-card" href="#song=${encodeURIComponent(s.id)}">
           <span class="song-id">${s.id}</span>
           <div class="song-main">
             <div class="song-title">${s.title}</div>
-            <div class="song-sub">${s.timeSig} · ${s.bpm} BPM · ${s.chords.length} 個和弦</div>
+            <div class="song-sub">${s.timeSig} · ${s.bpm} BPM${barInfo}</div>
           </div>
           <div class="song-badges">
             <span class="key-badge">${s.key}</span>
@@ -262,6 +334,20 @@ function renderListView() {
       `;
     })
     .join("");
+}
+
+function renderChordLabelHtml(rawChord, shift, playKey, songKey) {
+  if (!rawChord) return `<span class="ch-wrap"></span>`;
+  const played = transposeChord(rawChord, shift, playKey);
+  const num = chordToNumber(rawChord, songKey);
+
+  if (state.notationMode === "number") {
+    return `<span class="ch-wrap"><span class="ch is-num">${num}</span></span>`;
+  }
+  if (state.notationMode === "both") {
+    return `<span class="ch-wrap"><span class="ch">${played}</span><span class="ch-sub">(${num})</span></span>`;
+  }
+  return `<span class="ch-wrap"><span class="ch">${played}</span></span>`;
 }
 
 function renderSongContent() {
@@ -279,6 +365,7 @@ function renderSongContent() {
       <span class="pill">Capo ${state.capo}（彈 ${playKey}）</span>
       <span class="pill">${song.timeSig}</span>
       <span class="pill">${song.bpm} BPM</span>
+      ${song.totalMeasures ? `<span class="pill">共 ${song.totalMeasures} 小節</span>` : ""}
     </div>
     <div class="strum-row">
       <div class="strum-card"><strong>主歌</strong><span class="strum-mono">${song.strumVerse}</span></div>
@@ -287,43 +374,69 @@ function renderSongContent() {
     ${song.notes ? `<div class="song-note">※ ${song.notes}</div>` : ""}
   `;
 
-  const uniquePlayChords = [];
+  const uniqueChords = [];
   const seen = new Set();
   for (const c of song.chords) {
     const tc = transposeChord(c, shift, playKey);
     if (!seen.has(tc)) {
       seen.add(tc);
-      uniquePlayChords.push(tc);
+      uniqueChords.push({ raw: c, played: tc, num: chordToNumber(c, song.key) });
     }
   }
 
-  $("chord-summary-title").textContent = `和弦指法表（Play ${playKey} · ${uniquePlayChords.length} 個）`;
-  $("chord-strip").innerHTML = uniquePlayChords
-    .map((c) => `<div class="chord-card"><div class="cname">${c}</div>${renderChordSvg(c)}</div>`)
+  $("chord-summary-title").textContent = `和弦指法表（Play ${playKey} · ${uniqueChords.length} 個）`;
+  $("chord-strip").innerHTML = uniqueChords
+    .map(
+      (item) => `
+      <div class="chord-card">
+        <div class="cname">${item.played}</div>
+        ${state.notationMode !== "chord" ? `<div class="cnum">${item.num}</div>` : ""}
+        ${renderChordSvg(item.played)}
+      </div>`
+    )
     .join("");
 
   $("lyrics-sheet").innerHTML = song.sections
-    .map(
-      (sec) => `
-      <div class="section-block">
-        <span class="section-label">${sec.label}</span>
-        <div class="section-body ${sec.isChorus ? "chorus" : ""}">
-          ${sec.lines
-            .map(
-              (line) => `
-              <div class="lyric-line">
-                ${line
-                  .map((seg) => {
-                    const ch = seg.chord ? transposeChord(seg.chord, shift, playKey) : "";
-                    return `<span class="seg"><span class="ch">${ch}</span><span class="ly">${seg.text}</span></span>`;
-                  })
-                  .join("")}
-              </div>`
-            )
-            .join("")}
-        </div>
-      </div>`
-    )
+    .map((sec) => {
+      const rangeText =
+        sec.barStart && sec.barEnd
+          ? sec.barStart === sec.barEnd
+            ? `m.${sec.barStart}`
+            : `m.${sec.barStart}–${sec.barEnd}`
+          : "";
+      const linesHtml = sec.lines
+        .map((line) => {
+          const isObj = !Array.isArray(line);
+          const segs = isObj ? line.segments || [] : line;
+          const lineBar = isObj ? line.bar : null;
+          const segsHtml = segs
+            .map((seg, si) => {
+              const hasBar = si > 0 && seg.bar !== undefined && seg.bar !== null;
+              return `<span class="seg${hasBar ? " bar-start" : ""}">${renderChordLabelHtml(
+                seg.chord,
+                shift,
+                playKey,
+                song.key
+              )}<span class="ly">${seg.text}</span></span>`;
+            })
+            .join("");
+          return `
+            <div class="lyric-row">
+              <span class="line-bar-num">${lineBar ? lineBar : ""}</span>
+              <div class="lyric-line">${segsHtml}</div>
+            </div>`;
+        })
+        .join("");
+
+      return `
+        <div class="section-block">
+          <div class="section-head">
+            <span class="section-label">${sec.label}</span>
+            ${rangeText ? `<span class="section-bars">${rangeText}</span>` : ""}
+          </div>
+          <div class="section-body ${sec.isChorus ? "chorus" : ""}">${linesHtml}</div>
+        </div>`;
+    })
     .join("");
 }
 
@@ -335,11 +448,13 @@ function openSong(id) {
   }
   state.currentSong = song;
   state.capo = song.defaultCapo || 0;
+  document.body.classList.add("in-song");
   $("list-view").classList.add("hidden");
   $("song-view").classList.remove("hidden");
   $("bottom-bar").classList.remove("hidden");
-  $("back-btn").classList.remove("hidden");
-  $("wake-btn").classList.remove("hidden");
+  ["back-btn", "bars-btn", "notation-btn", "wake-btn", "fs-btn"].forEach((btnId) =>
+    $(btnId).classList.remove("hidden")
+  );
   renderSongContent();
   window.scrollTo(0, 0);
 }
@@ -420,6 +535,8 @@ function syncRoute() {
 async function init() {
   applyTheme(state.theme);
   applyFontSize(state.fontSize);
+  applyShowBars(state.showBars);
+  applyNotationMode(state.notationMode);
 
   const params = new URLSearchParams(location.search);
   const setParam = params.get("set");
@@ -438,6 +555,27 @@ async function init() {
     renderListView();
   });
   $("theme-btn").addEventListener("click", () => applyTheme(state.theme === "dark" ? "light" : "dark"));
+  $("bars-btn").addEventListener("click", () => applyShowBars(!state.showBars));
+  $("notation-btn").addEventListener("click", () => {
+    const idx = NOTATION_MODES.findIndex((m) => m.id === state.notationMode);
+    const next = NOTATION_MODES[(idx + 1) % NOTATION_MODES.length];
+    applyNotationMode(next.id);
+    showToast(`顯示模式：${next.label}`);
+  });
+  $("fs-btn").addEventListener("click", () => setFullscreen(!state.fullscreen));
+  $("fs-exit-btn").addEventListener("click", () => setFullscreen(false));
+  document.addEventListener("fullscreenchange", () => {
+    if (!document.fullscreenElement && state.fullscreen) {
+      document.body.classList.remove("is-fullscreen");
+      $("fs-exit-btn").classList.add("hidden");
+      $("fs-btn").classList.remove("active");
+      state.fullscreen = false;
+    }
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && state.fullscreen) setFullscreen(false);
+  });
+
   $("back-btn").addEventListener("click", () => { location.hash = ""; });
   $("wake-btn").addEventListener("click", toggleWakeLock);
 
