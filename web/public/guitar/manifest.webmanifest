@@ -1,0 +1,17 @@
+{
+  "name": "TMD 吉他彈唱本",
+  "short_name": "吉他彈唱",
+  "description": "由 Tmd-TS 驅動的手機優先吉他彈唱譜與 Capo 換算工具",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#faf9f6",
+  "theme_color": "#9a3412",
+  "icons": [
+    {
+      "src": "../pwa-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
