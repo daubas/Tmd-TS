@@ -7,7 +7,9 @@ const require = createRequire(import.meta.url);
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const tmdRoot = path.resolve(__dirname, "..");
 const repoRoot = path.resolve(tmdRoot, "..");
-const worshipDir = path.join(repoRoot, "scores", "worship");
+const worshipDir = process.env.WORSHIP_DIR
+  ? path.resolve(process.env.WORSHIP_DIR)
+  : path.join(repoRoot, "scores", "worship");
 const outDir = path.join(tmdRoot, "web", "public", "guitar");
 const distGuitarDir = path.join(tmdRoot, "web", "dist", "guitar");
 
@@ -166,6 +168,110 @@ const SONG_OVERRIDES = {
         barStart: 30,
         barEnd: 42,
         lines: buildAngelsChorus(30),
+      },
+    ],
+  },
+  "25": {
+    tags: ["讚美", "輕快", "12/27"],
+    defaultCapo: 0,
+    totalMeasures: 32,
+    strumVerse: "↓  ·  ↓  ↑  ·  ↑  ↓  ↑  (♩=150 輕快推進)",
+    strumChorus: "↓  ·  ↓  ↑  ↓  ↑  ↓  ↑  (重拍 1、3 強調切分)",
+    notes: "弱起 2 拍「揚聲」；原譜 1=F 已依新生命影片轉寫為 C 調（可與 #03《榮耀神羔羊》同調銜接）。新生命精簡版和弦：Verse C | Am | Dm7 | G（×2）、Pre-Chorus Em | Am | Dm7 | G | Em Am | Dm G | C | C、Chorus Dm G | C Am | Dm G | C | Dm G | C G/B Am G | Dm G | C。",
+    sections: [
+      {
+        label: "主歌",
+        isChorus: false,
+        barStart: 1,
+        barEnd: 15,
+        lines: [
+          {
+            bar: 1,
+            segments: [
+              { chord: "", text: "揚聲 " },
+              { chord: "C", text: "歡呼 ", bar: 1 },
+              { chord: "C/E", text: "讚美 ", bar: 2 },
+              { chord: "F", text: "稱頌我的 ", bar: 3 },
+              { chord: "G", text: "王，", bar: 4 },
+            ],
+          },
+          {
+            bar: 5,
+            segments: [
+              { chord: "", text: "高聲 " },
+              { chord: "C", text: "頌揚 ", bar: 5 },
+              { chord: "C/E", text: "歡唱 ", bar: 6 },
+              { chord: "F", text: "哈利路亞", bar: 7 },
+              { chord: "G", text: "，", bar: 8 },
+            ],
+          },
+          {
+            bar: 9,
+            segments: [
+              { chord: "", text: "來到 " },
+              { chord: "E", text: "主寶 ", bar: 9 },
+              { chord: "Am", text: "座前 ", bar: 10 },
+              { chord: "Dm", text: "尊崇讚美祂", bar: 11 },
+              { chord: "G", text: "，", bar: 12 },
+            ],
+          },
+          {
+            bar: 13,
+            segments: [
+              { chord: "", text: "我們 " },
+              { chord: "C/E", text: "歡呼 ", bar: 13 },
+              { chord: "F", text: "喜樂來 " },
+              { chord: "G", text: "到神的面 ", bar: 14 },
+              { chord: "C", text: "前。", bar: 15 },
+            ],
+          },
+        ],
+      },
+      {
+        label: "副歌",
+        isChorus: true,
+        barStart: 16,
+        barEnd: 31,
+        lines: [
+          {
+            bar: 16,
+            segments: [
+              { chord: "C", text: "你是創造 ", bar: 16 },
+              { chord: "F", text: "主，", bar: 17 },
+              { chord: "G/F", text: "你施行拯 ", bar: 18 },
+              { chord: "Em", text: "救，", bar: 19 },
+            ],
+          },
+          {
+            bar: 20,
+            segments: [
+              { chord: "Am", text: "你已救贖 ", bar: 20 },
+              { chord: "Dm", text: "我，你是主 ", bar: 21 },
+              { chord: "F/G", text: "最大的醫 ", bar: 22 },
+              { chord: "Gm", text: "生。", bar: 23 },
+            ],
+          },
+          {
+            bar: 24,
+            segments: [
+              { chord: "C", text: "你是豐盛 ", bar: 24 },
+              { chord: "F", text: "之主，", bar: 25 },
+              { chord: "G/F", text: "你是我的 ", bar: 26 },
+              { chord: "Em", text: "牧者引領 ", bar: 27 },
+            ],
+          },
+          {
+            bar: 28,
+            segments: [
+              { chord: "Am", text: "我，耶穌 ", bar: 28 },
+              { chord: "Dm", text: "我", bar: 29 },
+              { chord: "C/E", text: "─ " },
+              { chord: "F", text: "君 " },
+              { chord: "G", text: "王，我讚美 ", bar: 30 },
+              { chord: "C", text: "你。", bar: 31 },
+            ],
+          },
+        ],
       },
     ],
   },
