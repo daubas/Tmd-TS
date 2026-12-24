@@ -1,5 +1,6 @@
 import { NOTE_TO_SEMI, shapeForChord, transposeChord } from "./chords.js";
 import { BeatPlayer, buildTimeline, strum, voicing } from "./player.js";
+import { setNeighbors } from "./setlist.js";
 
 // Semitone offset from major tonic -> Nashville / Jianpu degree label
 const DEGREE_MAP = {
@@ -424,6 +425,16 @@ function renderSongContent() {
   markBar(state.barIndex);
 }
 
+function renderSetNav() {
+  const { prev, next } = setNeighbors(state.setIds, state.songs, state.currentSong.id);
+  const link = (song, cls, hint) =>
+    song
+      ? `<a class="set-link ${cls}" href="#song=${encodeURIComponent(song.id)}"><small>${hint}</small><span>${song.title}</span></a>`
+      : "";
+  $("set-nav").innerHTML = link(prev, "prev", "← 上一首") + link(next, "next", "下一首 →");
+  $("set-nav").classList.toggle("hidden", !prev && !next);
+}
+
 function openSong(id) {
   const song = state.songs.find((s) => s.id === id);
   if (!song) {
@@ -444,6 +455,7 @@ function openSong(id) {
     $(btnId).classList.remove("hidden")
   );
   renderSongContent();
+  renderSetNav();
   window.scrollTo(0, 0);
 }
 

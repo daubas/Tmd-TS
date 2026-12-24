@@ -773,6 +773,42 @@ body.hide-bars .seg.bar-start {
 
 .hidden { display: none !important; }
 
+.set-nav {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.set-link {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.set-link.next {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  text-align: right;
+}
+
+.set-link small,
+.set-link span {
+  display: block;
+}
+
+.set-link small {
+  color: var(--muted);
+}
+
+.set-link span {
+  font-weight: 700;
+}
+
 .setlist-banner {
   background: var(--accent-soft);
   border: 1px solid var(--accent);
@@ -832,7 +868,7 @@ body.hide-bars .seg.bar-start {
 
 @media print {
   @page { size: A4 portrait; margin: 10mm 12mm; }
-  .topbar, .bottom-bar, .toast, .fs-exit-btn { display: none !important; }
+  .topbar, .bottom-bar, .toast, .fs-exit-btn, .set-nav { display: none !important; }
   body { background: #fff !important; color: #000 !important; }
   .container { max-width: 100%; padding: 0; }
   .song-header, .chord-panel, .lyrics-sheet {
