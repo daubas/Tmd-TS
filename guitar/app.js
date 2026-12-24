@@ -64,6 +64,7 @@ const beatPlayer = new BeatPlayer({
   onEnd: () => {
     renderBeatButton();
     markBar(0);
+    $("set-nav").scrollIntoView({ block: "end", behavior: scrollBehavior() });
   },
 });
 
@@ -482,10 +483,12 @@ function showBeat(beat, beats, countIn) {
   $("beat-dots").innerHTML = Array.from({ length: beats }, (_, i) => `<i class="${i === beat ? "on" : ""}"></i>`).join("");
 }
 
+const scrollBehavior = () => (matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth");
+
 /** Keeps the current row a third of the way down, moving only when the row changes. */
 function followBar() {
   const el = $("lyrics-sheet").querySelector(".is-now");
-  const behavior = matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+  const behavior = scrollBehavior();
   const line = el.closest(".lyric-line");
   if (line) {
     const offset = el.getBoundingClientRect().left - line.getBoundingClientRect().left;

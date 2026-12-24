@@ -779,6 +779,12 @@ body.hide-bars .seg.bar-start {
   margin-top: 14px;
 }
 
+/* Keeps scrollIntoView clear of the fixed bottom bar, which wraps to two rows on phones. */
+.set-nav,
+.set-link {
+  scroll-margin-bottom: calc(110px + var(--safe-bottom));
+}
+
 .set-link {
   flex: 1 1 0;
   min-width: 0;
