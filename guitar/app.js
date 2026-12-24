@@ -1,77 +1,10 @@
-const CHROMATIC_SHARP = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
-const CHROMATIC_FLAT  = ["C", "Db", "D", "Eb", "E", "F", "Gb", "G", "Ab", "A", "Bb", "B"];
-const NOTE_TO_SEMI = {
-  C: 0, "C#": 1, Db: 1, D: 2, "D#": 3, Eb: 3, E: 4, F: 5,
-  "F#": 6, Gb: 6, G: 7, "G#": 8, Ab: 8, A: 9, "A#": 10, Bb: 10, B: 11,
-};
+import { NOTE_TO_SEMI, shapeForChord, transposeChord } from "./chords.js";
+import { BeatPlayer, buildTimeline, strum, voicing } from "./player.js";
 
 // Semitone offset from major tonic -> Nashville / Jianpu degree label
 const DEGREE_MAP = {
   0: "1", 1: "#1", 2: "2", 3: "b3", 4: "3", 5: "4",
   6: "#4", 7: "5", 8: "b6", 9: "6", 10: "b7", 11: "7",
-};
-
-// Standard 6-string guitar chord shapes [E6, A5, D4, G3, B2, e1], -1 = mute, 0 = open
-const SHAPES = {
-  C:    { frets: [-1, 3, 2, 0, 1, 0], base: 1 },
-  D:    { frets: [-1, -1, 0, 2, 3, 2], base: 1 },
-  E:    { frets: [0, 2, 2, 1, 0, 0], base: 1 },
-  F:    { frets: [1, 3, 3, 2, 1, 1], base: 1, barre: 1 },
-  G:    { frets: [3, 2, 0, 0, 0, 3], base: 1 },
-  A:    { frets: [-1, 0, 2, 2, 2, 0], base: 1 },
-  B:    { frets: [-1, 2, 4, 4, 4, 2], base: 2, barre: 2 },
-  Bb:   { frets: [-1, 1, 3, 3, 3, 1], base: 1, barre: 1 },
-  Eb:   { frets: [-1, -1, 1, 3, 4, 3], base: 1 },
-  Ab:   { frets: [4, 6, 6, 5, 4, 4], base: 4, barre: 4 },
-  Db:   { frets: [-1, 4, 6, 6, 6, 4], base: 4, barre: 4 },
-  "F#": { frets: [2, 4, 4, 3, 2, 2], base: 2, barre: 2 },
-  Gb:   { frets: [2, 4, 4, 3, 2, 2], base: 2, barre: 2 },
-  "C#": { frets: [-1, 4, 6, 6, 6, 4], base: 4, barre: 4 },
-  "G#": { frets: [4, 6, 6, 5, 4, 4], base: 4, barre: 4 },
-  "D#": { frets: [-1, -1, 1, 3, 4, 3], base: 1 },
-  "A#": { frets: [-1, 1, 3, 3, 3, 1], base: 1, barre: 1 },
-
-  Am:   { frets: [-1, 0, 2, 2, 1, 0], base: 1 },
-  Bm:   { frets: [-1, 2, 4, 4, 3, 2], base: 2, barre: 2 },
-  Cm:   { frets: [-1, 3, 5, 5, 4, 3], base: 3, barre: 3 },
-  Dm:   { frets: [-1, -1, 0, 2, 3, 1], base: 1 },
-  Em:   { frets: [0, 2, 2, 0, 0, 0], base: 1 },
-  Fm:   { frets: [1, 3, 3, 1, 1, 1], base: 1, barre: 1 },
-  Gm:   { frets: [3, 5, 5, 3, 3, 3], base: 3, barre: 3 },
-  "F#m":{ frets: [2, 4, 4, 2, 2, 2], base: 2, barre: 2 },
-  "C#m":{ frets: [-1, 4, 6, 6, 5, 4], base: 4, barre: 4 },
-  "G#m":{ frets: [4, 6, 6, 4, 4, 4], base: 4, barre: 4 },
-  Bbm:  { frets: [-1, 1, 3, 3, 2, 1], base: 1, barre: 1 },
-
-  C7:   { frets: [-1, 3, 2, 3, 1, 0], base: 1 },
-  D7:   { frets: [-1, -1, 0, 2, 1, 2], base: 1 },
-  E7:   { frets: [0, 2, 0, 1, 0, 0], base: 1 },
-  G7:   { frets: [3, 2, 0, 0, 0, 1], base: 1 },
-  A7:   { frets: [-1, 0, 2, 0, 2, 0], base: 1 },
-  B7:   { frets: [-1, 2, 1, 2, 0, 2], base: 1 },
-  Am7:  { frets: [-1, 0, 2, 0, 1, 0], base: 1 },
-  Bm7:  { frets: [-1, 2, 4, 2, 3, 2], base: 2, barre: 2 },
-  Dm7:  { frets: [-1, -1, 0, 2, 1, 1], base: 1 },
-  Em7:  { frets: [0, 2, 0, 0, 0, 0], base: 1 },
-  Gm7:  { frets: [3, 5, 3, 3, 3, 3], base: 3, barre: 3 },
-  Fmaj7:{ frets: [-1, -1, 3, 2, 1, 0], base: 1 },
-  Cmaj7:{ frets: [-1, 3, 2, 0, 0, 0], base: 1 },
-  Gmaj7:{ frets: [3, 2, 0, 0, 0, 2], base: 1 },
-  Dmaj7:{ frets: [-1, -1, 0, 2, 2, 2], base: 1 },
-
-  Csus:  { frets: [-1, 3, 3, 0, 1, 1], base: 1 },
-  Csus4: { frets: [-1, 3, 3, 0, 1, 1], base: 1 },
-  Dsus4: { frets: [-1, -1, 0, 2, 3, 3], base: 1 },
-  Gsus4: { frets: [3, 3, 0, 0, 1, 3], base: 1 },
-  Asus4: { frets: [-1, 0, 2, 2, 3, 0], base: 1 },
-  "C/E": { frets: [0, 3, 2, 0, 1, 0], base: 1 },
-  "C/G": { frets: [3, 3, 2, 0, 1, 0], base: 1 },
-  "G/B": { frets: [-1, 2, 0, 0, 3, 3], base: 1 },
-  "G/F": { frets: [1, -1, 0, 0, 0, 3], base: 1 },
-  "D/F#":{ frets: [2, -1, 0, 2, 3, 2], base: 1 },
-  "D/A": { frets: [-1, 0, 0, 2, 3, 2], base: 1 },
-  "F/A": { frets: [-1, 0, 3, 2, 1, 1], base: 1 },
-  "F/C": { frets: [-1, 3, 3, 2, 1, 1], base: 1 },
 };
 
 const NOTATION_MODES = [
@@ -104,10 +37,34 @@ const state = {
   scrollRaf: null,
   scrollLastTs: 0,
   scrollCarry: 0,
+  timeline: null,
+  barIndex: 0,
   wakeLock: null,
 };
 
 const $ = (id) => document.getElementById(id);
+
+let audioCtx = null;
+/** Must be called from a tap: browsers keep audio suspended until then. */
+function audio() {
+  audioCtx ??= new AudioContext();
+  if (audioCtx.state !== "running") audioCtx.resume();
+  return audioCtx;
+}
+
+const beatPlayer = new BeatPlayer({
+  onBeat: ({ index, beat, beats, countIn }) => {
+    showBeat(beat, beats, countIn);
+    if (beat === 0) {
+      markBar(index);
+      followBar();
+    }
+  },
+  onEnd: () => {
+    renderBeatButton();
+    markBar(0);
+  },
+});
 
 function showToast(msg) {
   const el = $("toast");
@@ -176,30 +133,6 @@ function setFullscreen(on) {
   }
 }
 
-function transposeNote(note, semitones, preferFlat) {
-  const idx = NOTE_TO_SEMI[note];
-  if (idx === undefined) return note;
-  const next = (idx + (semitones % 12) + 12) % 12;
-  return preferFlat ? CHROMATIC_FLAT[next] : CHROMATIC_SHARP[next];
-}
-
-function shouldUseFlat(keyStr) {
-  return /^(F|Bb|Eb|Ab|Db|Gb|Dm|Gm|Cm|Fm)/i.test(keyStr || "");
-}
-
-function transposeChord(chord, semitones, targetKey) {
-  if (!chord || semitones === 0) return chord;
-  const preferFlat = shouldUseFlat(targetKey);
-  return chord
-    .split("/")
-    .map((part) => {
-      const m = part.match(/^([A-G][#b]?)(.*)$/);
-      if (!m) return part;
-      return transposeNote(m[1], semitones, preferFlat) + m[2];
-    })
-    .join("/");
-}
-
 function chordToNumber(chord, songKey) {
   if (!chord) return "";
   const keyMatch = (songKey || "C").match(/^([A-G][#b]?)(m)?/i);
@@ -221,16 +154,6 @@ function chordToNumber(chord, songKey) {
       return idx === 0 ? deg + m[2] : deg;
     })
     .join("/");
-}
-
-function shapeForChord(chord) {
-  if (SHAPES[chord]) return SHAPES[chord];
-  const base = chord.split("/")[0];
-  if (SHAPES[base]) return SHAPES[base];
-  const simp = base.replace(/(maj7|add9|sus4|sus2|sus|m7|7|9|11|13)$/i, (s) =>
-    s.startsWith("m") && s !== "maj7" ? "m" : ""
-  );
-  return SHAPES[simp] || null;
 }
 
 function renderChordSvg(name) {
@@ -283,6 +206,7 @@ function renderChordSvg(name) {
 function renderListView() {
   state.currentSong = null;
   stopAutoScroll();
+  stopBeat();
   if (state.fullscreen) setFullscreen(false);
   document.body.classList.remove("in-song");
 
@@ -343,7 +267,7 @@ function renderListView() {
           <span class="song-id">${s.id}</span>
           <div class="song-main">
             <div class="song-title">${s.title}</div>
-            <div class="song-sub">${s.timeSig} · ${s.bpm} BPM${barInfo}</div>
+            <div class="song-sub">${s.album ? `${s.album} · ` : ""}${s.timeSig} · ${s.bpm} BPM${barInfo}</div>
           </div>
           <div class="song-badges">
             <span class="key-badge">${s.key}</span>
@@ -369,24 +293,28 @@ function renderChordLabelHtml(rawChord, shift, playKey, songKey) {
   return `<span class="ch-wrap"><span class="ch">${played}</span></span>`;
 }
 
-function groupSectionIntoBars(sec) {
-  const bars = [];
-  let current = null;
-  for (const line of sec.lines) {
-    const segs = Array.isArray(line) ? line : line.segments || [];
-    for (const seg of segs) {
-      if (seg.bar !== undefined && seg.bar !== null) {
-        current = { bar: seg.bar, segments: [seg] };
-        bars.push(current);
-      } else if (current) {
-        current.segments.push(seg);
-      } else {
-        current = { bar: null, segments: [seg] };
-        bars.push(current);
-      }
-    }
+/** Rows of four measures; a pickup sits alone at the end of its own row, as it would on paper. */
+function gridRows(bars) {
+  const rows = [];
+  const pickup = bars[0]?.bar === null ? 1 : 0;
+  if (pickup) rows.push([bars[0]]);
+  for (let i = pickup; i < bars.length; i += 4) rows.push(bars.slice(i, i + 4));
+  return rows;
+}
+
+/** Display lines: the segments of all measures, broken where a segment asks for it. */
+function phraseLines(bars) {
+  const lines = [];
+  for (const bar of bars) {
+    bar.segments.forEach((seg, i) => {
+      if (seg.br || lines.length === 0) lines.push({ bar: null, segments: [] });
+      const line = lines.at(-1);
+      const startsBar = i === 0 && bar.bar !== null;
+      if (startsBar) line.bar ??= bar.bar;
+      line.segments.push({ seg, index: bar.index, divider: startsBar && line.segments.length > 0 });
+    });
   }
-  return bars;
+  return lines;
 }
 
 function renderSongContent() {
@@ -427,13 +355,17 @@ function renderSongContent() {
   $("chord-strip").innerHTML = uniqueChords
     .map(
       (item) => `
-      <div class="chord-card">
+      <button type="button" class="chord-card" data-chord="${item.played}" aria-label="播放 ${item.played} 和弦">
         <div class="cname">${item.played}</div>
         ${state.notationMode !== "chord" ? `<div class="cnum">${item.num}</div>` : ""}
         ${renderChordSvg(item.played)}
-      </div>`
+      </button>`
     )
     .join("");
+
+  const segHtml = (seg, attrs = `class="seg"`) =>
+    `<span ${attrs}>${renderChordLabelHtml(seg.chord, shift, playKey, song.key)}<span class="ly">${seg.text}</span></span>`;
+  let barIndex = 0;
 
   $("lyrics-sheet").innerHTML = song.sections
     .map((sec) => {
@@ -443,65 +375,41 @@ function renderSongContent() {
             ? `m.${sec.barStart}`
             : `m.${sec.barStart}–${sec.barEnd}`
           : "";
-      let linesHtml = "";
-      const hasPerBarMarkers =
-        state.layoutMode === "grid4" &&
-        sec.lines.some((line) => (Array.isArray(line) ? line : line.segments || []).some((s) => s.bar !== undefined && s.bar !== null));
-
-      if (hasPerBarMarkers) {
-        const bars = groupSectionIntoBars(sec);
-        const rows = [];
-        for (let i = 0; i < bars.length; i += 4) {
-          const chunk = bars.slice(i, i + 4);
-          const rowBar = chunk[0]?.bar ?? "";
-          const cellsHtml = chunk
-            .map(
-              (b) =>
-                `<div class="bar-cell">${b.segments
-                  .map(
-                    (seg) =>
-                      `<span class="seg">${renderChordLabelHtml(
-                        seg.chord,
-                        shift,
-                        playKey,
-                        song.key
-                      )}<span class="ly">${seg.text}</span></span>`
-                  )
-                  .join("")}</div>`
-            )
-            .join("");
-          rows.push(`
-            <div class="lyric-row">
-              <span class="line-bar-num">${rowBar}</span>
-              <div class="bar-grid-row">${cellsHtml}</div>
-            </div>`);
-        }
-        linesHtml = rows.join("");
-      } else {
-        linesHtml = sec.lines
-          .map((line) => {
-            const isObj = !Array.isArray(line);
-            const segs = isObj ? line.segments || [] : line;
-            const lineBar = isObj ? line.bar : null;
-            const segsHtml = segs
-              .map((seg, si) => {
-                const hasBar = si > 0 && seg.bar !== undefined && seg.bar !== null;
-                return `<span class="seg${hasBar ? " bar-start" : ""}">${renderChordLabelHtml(
-                  seg.chord,
-                  shift,
-                  playKey,
-                  song.key
-                )}<span class="ly">${seg.text}</span></span>`;
-              })
+      const bars = sec.bars.map((bar) => ({ ...bar, index: barIndex++ }));
+      const row = (bar, body) => `
+        <div class="lyric-row">
+          <span class="line-bar-num">${bar ?? ""}</span>
+          ${body}
+        </div>`;
+      const linesHtml =
+        state.layoutMode === "grid4"
+          ? gridRows(bars)
+              .map((cells) =>
+                row(
+                  cells[0].bar,
+                  `<div class="bar-grid-row">${cells
+                    .map(
+                      (b) =>
+                        `<div class="bar-cell${b.bar === null ? " pickup" : ""}" data-bi="${b.index}">${b.segments
+                          .map((seg) => segHtml(seg))
+                          .join("")}</div>`
+                    )
+                    .join("")}</div>`
+                )
+              )
+              .join("")
+          : phraseLines(bars)
+              .map((line) =>
+                row(
+                  line.bar,
+                  `<div class="lyric-line">${line.segments
+                    .map(({ seg, index, divider }) =>
+                      segHtml(seg, `class="seg${divider ? " bar-start" : ""}" data-bi="${index}"`)
+                    )
+                    .join("")}</div>`
+                )
+              )
               .join("");
-            return `
-              <div class="lyric-row">
-                <span class="line-bar-num">${lineBar ? lineBar : ""}</span>
-                <div class="lyric-line">${segsHtml}</div>
-              </div>`;
-          })
-          .join("");
-      }
 
       return `
         <div class="section-block">
@@ -513,6 +421,7 @@ function renderSongContent() {
         </div>`;
     })
     .join("");
+  markBar(state.barIndex);
 }
 
 function openSong(id) {
@@ -521,7 +430,11 @@ function openSong(id) {
     renderListView();
     return;
   }
+  stopAutoScroll();
+  stopBeat();
   state.currentSong = song;
+  state.timeline = buildTimeline(song);
+  state.barIndex = 0;
   state.capo = song.defaultCapo || 0;
   document.body.classList.add("in-song");
   $("list-view").classList.add("hidden");
@@ -532,6 +445,62 @@ function openSong(id) {
   );
   renderSongContent();
   window.scrollTo(0, 0);
+}
+
+function playChord(card) {
+  strum(audio(), voicing(shapeForChord(card.dataset.chord), state.capo));
+  card.classList.remove("ringing");
+  void card.offsetWidth; // restart the animation on repeated taps
+  card.classList.add("ringing");
+}
+
+/** Makes a measure current: where the beat is now, or where it will start. */
+function markBar(index) {
+  state.barIndex = index;
+  const sheet = $("lyrics-sheet");
+  sheet.querySelectorAll(".is-now").forEach((el) => el.classList.remove("is-now"));
+  sheet.querySelectorAll(`[data-bi="${index}"]`).forEach((el) => el.classList.add("is-now"));
+  const last = state.currentSong.totalMeasures;
+  $("beat-pos").textContent = `${state.timeline.bars[index].bar ?? "弱起"}/${last}`;
+  if (!beatPlayer.playing) showBeat(-1, state.timeline.bars[index].beats.length, false);
+}
+
+function showBeat(beat, beats, countIn) {
+  $("beat-dots").classList.toggle("count-in", countIn);
+  $("beat-dots").innerHTML = Array.from({ length: beats }, (_, i) => `<i class="${i === beat ? "on" : ""}"></i>`).join("");
+}
+
+/** Keeps the current row a third of the way down, moving only when the row changes. */
+function followBar() {
+  const el = $("lyrics-sheet").querySelector(".is-now");
+  const behavior = matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+  const line = el.closest(".lyric-line");
+  if (line) {
+    const offset = el.getBoundingClientRect().left - line.getBoundingClientRect().left;
+    if (offset < 0 || offset > line.clientWidth * 0.6) line.scrollTo({ left: line.scrollLeft + offset - 8, behavior });
+  }
+  const row = el.closest(".lyric-row");
+  if (row === followBar.row) return;
+  followBar.row = row;
+  window.scrollTo({ top: window.scrollY + row.getBoundingClientRect().top - window.innerHeight * 0.33, behavior });
+}
+
+function renderBeatButton() {
+  $("beat-btn").classList.toggle("active", beatPlayer.playing);
+  $("beat-btn").textContent = beatPlayer.playing ? "暫停" : "節拍";
+}
+
+function startBeat() {
+  stopAutoScroll();
+  followBar.row = null;
+  beatPlayer.start(audio(), state.timeline, state.barIndex);
+  renderBeatButton();
+}
+
+function stopBeat() {
+  if (!beatPlayer.playing) return;
+  beatPlayer.stop();
+  renderBeatButton();
 }
 
 function stepScroll(ts) {
@@ -554,6 +523,7 @@ function stepScroll(ts) {
 
 function startAutoScroll() {
   if (state.scrolling) return;
+  stopBeat();
   state.scrolling = true;
   state.scrollLastTs = 0;
   state.scrollCarry = 0;
@@ -676,8 +646,28 @@ async function init() {
     state.scrollSpeed = Number(e.target.value);
     localStorage.setItem("gb_scrollSpeed", String(state.scrollSpeed));
   });
-  $("lyrics-sheet").addEventListener("click", () => {
-    if (state.scrolling) stopAutoScroll();
+  $("lyrics-sheet").addEventListener("click", (e) => {
+    if (state.scrolling || beatPlayer.playing) {
+      stopAutoScroll();
+      stopBeat();
+      return;
+    }
+    const bar = e.target.closest("[data-bi]");
+    if (bar) markBar(Number(bar.dataset.bi));
+  });
+  $("chord-strip").addEventListener("click", (e) => {
+    const card = e.target.closest(".chord-card");
+    if (card) playChord(card);
+  });
+  $("beat-btn").addEventListener("click", () => (beatPlayer.playing ? stopBeat() : startBeat()));
+  $("click-btn").addEventListener("click", () => {
+    beatPlayer.setMuted(!beatPlayer.muted);
+    $("click-btn").classList.toggle("active", !beatPlayer.muted);
+    $("click-btn").setAttribute("aria-pressed", String(!beatPlayer.muted));
+  });
+  // Background tabs throttle timers, which would drop clicks.
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) stopBeat();
   });
 
   window.addEventListener("hashchange", syncRoute);

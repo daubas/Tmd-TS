@@ -38,7 +38,7 @@
       <div class="chip-row" id="tag-row"></div>
       <div class="list-meta">
         <span id="list-count">載入中...</span>
-        <span>來源：scores/worship/*.tmd</span>
+        <span>來源：worship、glow-poetry-tmd</span>
       </div>
       <div class="song-list" id="song-list"></div>
     </section>
@@ -50,12 +50,12 @@
       <details class="chord-panel" id="chord-panel" open>
         <summary>
           <span id="chord-summary-title">和弦指法表</span>
-          <span style="font-size:12px;color:var(--muted);">點擊收合</span>
+          <span style="font-size:12px;color:var(--muted);">點圖卡聽和弦</span>
         </summary>
         <div class="chord-strip" id="chord-strip"></div>
       </details>
 
-      <div class="lyrics-sheet" id="lyrics-sheet" title="點擊歌詞可暫停自動捲動"></div>
+      <div class="lyrics-sheet" id="lyrics-sheet" title="點小節設定起點；播放中點一下暫停"></div>
     </section>
   </main>
 
@@ -64,6 +64,12 @@
 
   <!-- Mobile Sticky Thumb Bar -->
   <nav class="bottom-bar hidden" id="bottom-bar" aria-label="彈唱控制列">
+    <div class="bar-group beat-group">
+      <button type="button" class="bar-btn" id="beat-btn" title="節拍器＋鎖拍捲動（先數一小節）">節拍</button>
+      <button type="button" class="bar-btn active" id="click-btn" title="節拍器聲音" aria-pressed="true">聲音</button>
+      <span class="beat-dots" id="beat-dots" aria-hidden="true"></span>
+      <span class="bar-val" id="beat-pos"></span>
+    </div>
     <div class="bar-group">
       <button type="button" class="bar-btn" id="capo-minus" title="降 Capo">C-</button>
       <span class="bar-val" id="capo-val">原調</span>
@@ -80,6 +86,6 @@
   </nav>
 
   <div class="toast" id="toast"></div>
-  <script src="./app.js"></script>
+  <script type="module" src="./app.js"></script>
 </body>
 </html>
