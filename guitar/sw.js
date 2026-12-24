@@ -10,9 +10,10 @@ const ASSETS = [
   "./manifest.webmanifest",
 ];
 
+// No skipWaiting: a new version takes over once open pages close, never in the middle of a load.
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS.map((url) => new Request(url, { cache: "reload" })))).then(() => self.skipWaiting())
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS.map((url) => new Request(url, { cache: "reload" }))))
   );
 });
 
